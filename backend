@@ -1,0 +1,54 @@
+# VERBIT — Backend Handoff & System Specification
+
+## 1. System Overview
+VERBIT is a multi-page earning and workspace platform built with HTML5, Tailwind CSS, Lucide Icons, and Vanilla JavaScript on the frontend. It consists of a user-facing workspace (violet `#8055FF` theme, `Plus Jakarta Sans`), an unlock/payment page, and a black-and-white Admin Operations Panel.
+
+All monetary values are stored and displayed in **USD** on the user side, with a fixed site reference conversion rate of **$1 = ₦1,000** for NGN equivalents where applicable. All frontend views are built to avoid hardcoded live balances or fake records, binding directly to backend/database state and callback hooks.
+
+## 2. Frontend Routes & State Contracts
+
+| Route / File | Role | State Object & Render Hook | Frontend Action Hooks |
+| :--- | :--- | :--- | :--- |
+| `pages/dashboard/index.html` | Main dashboard, swipeable wallet cards, live activity feed, history table, payout toast feed | `window.VERBIT_STATE`, `renderDashboard(nextState)` | `window.pushPayoutToast({ user, amountUsd, wallet })`, `window.pushLiveActivity(eventObj)` |
+| `pages/dashboard/snaps.html` | Snap KPIs, image upload studio (max 5MB, JPG/PNG/WEBP), approved/pending table | `window.VERBIT_SNAPS_STATE`, `window.renderSnapsPage(nextState)` | `window.onSnapSubmit({ file, caption, rewardUsd })` |
+| `pages/dashboard/jobs.html` | Remote job marketplace (USD-only), category filters, apply & submit modal | Demo UI state in current build (replace with API/Firestore) | Apply & deliverable submission endpoints |
+| `pages/dashboard/chat.html` | Reply Partner inbox, 25-char minimum guard, workflow stages (`open` → `in_review` → `completed`) | `window.VERBIT_CHAT_STATE`, `window.renderChatWorkspace(nextState)` | `window.onReplySubmit({ threadId, text })` |
+| `pages/dashboard/mystery-box.html` | Daily Mystery Vault with 3 selectable crates (`A`, `B`, `C`), 24h cooldown, claim history | `window.VERBIT_VAULT_STATE`, `window.renderVaultPage(nextState)` | `window.onMysteryBoxClaim({ crate, rewardUsd })` |
+| `pages/dashboard/leaderboard.html` | Rank summary, leader gap, $200k weekly prize progress, 50k/100k 2× milestones, search | `window.VERBIT_LEADERBOARD_STATE`, `window.renderLeaderboardPage(nextState)` | `window.onLeaderboardPeriodChange(period)` |
+| `pages/dashboard/withdrawals.html` | **Three separated** payout forms (`snaps`, `reply_partner`, `remote`), history filter, success modal | `window.VERBIT_PAYOUT_STATE`, `window.renderWithdrawalsPage(nextState)` | `window.onWithdrawalSubmit({ wallet, amountUsd, bankName, accountNumber, accountName })` |
+| `pages/dashboard/settings.html` | Default payout account, profile & remote access toggle, alerts/theme prefs, password & session control | `window.VERBIT_SETTINGS_STATE`, `window.renderSettingsPage(nextState)` | `window.onSavePayoutAccount`, `window.onSaveProfileSettings`, `window.onChangePassword`, `window.onSignOutAllDevices` |
+| Unlock page (`unlock-workspace.html`) | Official bank details, copy actions, no-OPay warning, receipt upload (max 5MB, image/PDF) | `window.VERBIT_UNLOCK_STATE`, `window.renderUnlockPage(nextState)` | `window.onUnlockProofSubmit({ senderName, senderBank, receiptFile })` |
+| `pages/admin/index.html` | 8-module admin console (overview, gateway config, payments, jobs, applications, snaps, replies, withdrawals, rates & security) | `window.VERBIT_ADMIN_STATE`, `window.renderAdminPanel(nextState)` | `onSaveGatewayConfig`, `onVerifyPayment`, `onPublishJob`, `onDeleteJob`, `onReviewApplication`, `onReviewSnap`, `onSavePartnerPrompt`, `onReviewReply`, `onReviewWithdrawal`, `onSaveRatesConfig`, `onChangeAdminPassword`, `onRevokeAdminSessions` |
+
+## 3. Core Business Rules & Data Integrity
+* **Server-authoritative wallets:** Never credit wallets on the client after snap upload, reply submission, or vault claim. Only credit after backend validation/admin approval (except atomic server-verified vault claims if designed that way).
+* **Separate payout wallets:** Maintain independent balances for `snapsUsd`, `replyPartnerUsd`, and `remoteUsd`. Enforce `amountUsd >= minWithdrawUsd` and `amountUsd <= walletBalance`, and validate 10-digit numeric account numbers server-side.
+* **Unlock payment rules:** Store gateway config (`bankName`, `accountNumber`, `accountName`, `amountUsd`, `warningText`) centrally. Reject or flag OPay submissions according to policy, store uploaded receipts in object storage, and unlock the user's workspace only when an admin approves the payment.
+* **Reply Partner lifecycle:** Threads move `open` → `in_review` on user submission. Admin approval credits `replyPartnerUsd`; requesting revision returns the thread to `open` with reviewer feedback.
+* **Configurable rates:** Persist `mysteryBoxUsd` (default `5`), `snapRewardUsd` (default `2`), `minWithdrawUsd` (default `5`), and `jobTiers` (default `10, 20, 30`) so both user pages and admin tables read the same values.
+* **Leaderboard & live feed:** Compute ranks, leader gaps, milestone statuses (`50k`, `100k` 2×), and weekly `$200,000` prize progress server-side. Stream recent withdrawals/activations for the dashboard ticker and toast feed (sanitize all strings; avoid exposing PII).
+
+## 4. Recommended Backend Deliverables
+* **Auth & RBAC:** Session/token auth with `user` and `admin` roles, password change, and session revocation (`../auth/login.html` redirect on logout/revoke).
+* **Database & Storage:** Collections/tables for `users`, `wallets`, `gatewayConfig`, `ratesConfig`, `unlockPayments`, `remoteJobs`, `jobApplications`, `snaps`, `partnerThreads`, `partnerReplies`, `vaultClaims`, `withdrawals`, and `adminAuditLog`, plus private receipt/snap storage with MIME and 5MB size checks.
+* **Transactions & Idempotency:** Atomic transactions for approvals, deletions, and withdrawals (prevent double-payouts or race conditions), plus immutable audit log entries for every admin decision.
+* **API / Realtime Layer:** REST/RPC endpoints matching the hooks above, plus SSE/WebSocket/listeners for dashboard sync and live activity feeds.
+
+
+
+
+
+
+
+
+
+
+
+
+
+Important thing you must do:
+The user will activate dashboard but you will use the word( unlock workspace not activated dashboard ).
+if they upload anything from the user side let it show on the admin dashboard
+They user should be earning on dashboard.
+Anything configurable in the admin dashboard should be working.
+Admin should be able to add task for each of the section
