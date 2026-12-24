@@ -48,7 +48,8 @@ All monetary values are stored and displayed in **USD** on the user side, with a
 
 Important thing you must do:
 The user will activate dashboard but you will use the word( unlock workspace not activated dashboard ).
-if they upload anything from the user side let it show on the admin dashboard
+if they upload anything from the user side let it show on the admin dashboard.
+the user is allowed to upload maxi of 5 snap in a day
 They user should be earning on dashboard.
 Anything configurable in the admin dashboard should be working.
 Admin should be able to add task for each of the section
