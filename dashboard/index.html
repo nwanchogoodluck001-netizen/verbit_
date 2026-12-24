@@ -1,0 +1,972 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>VERBIT Dashboard — Earnings &amp; Payouts</title>
+
+    <!-- Google Fonts: Bold Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap"
+        rel="stylesheet" />
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+                    },
+                    colors: {
+                        verbit: {
+                            primary: '#8055FF',
+                            deep: '#5425B8',
+                            soft: '#C4A7FF',
+                            tint: '#F3EEFF',
+                            white: '#FFFFFF',
+                            darkCanvas: '#0D091A',
+                            darkCard: '#191230',
+                            darkBorder: '#31235A',
+                        },
+                    },
+                },
+            },
+        };
+    </script>
+
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <style>
+        .tabular-nums {
+            font-variant-numeric: tabular-nums;
+        }
+
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+
+        /* Wallet Card Layout matching reference structure */
+        .wallet-card {
+            scroll-snap-align: start;
+            flex: 0 0 88%;
+        }
+
+        @media (min-width: 640px) {
+            .wallet-card {
+                flex: 0 0 360px;
+            }
+        }
+
+        @media (min-width: 1280px) {
+            .wallet-card {
+                flex: 0 0 calc((100% - 2rem) / 3);
+            }
+        }
+
+        @keyframes toast-in {
+            from {
+                opacity: 0;
+                transform: translateY(14px) scale(0.98);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        .toast-enter {
+            animation: toast-in 0.28s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .toast-enter {
+                animation: none;
+            }
+        }
+    </style>
+</head>
+
+<body
+    class="bg-verbit-tint dark:bg-verbit-darkCanvas text-verbit-deep dark:text-white font-sans font-semibold antialiased selection:bg-verbit-primary selection:text-white">
+
+    <!-- ===================== MOBILE SIDEBAR BACKDROP ===================== -->
+    <div id="sidebarBackdrop" class="fixed inset-0 z-40 bg-verbit-darkCanvas/65 backdrop-blur-sm hidden lg:hidden"
+        aria-hidden="true"></div>
+
+    <!-- ===================== SIDE NAVBAR (DESKTOP FIXED + MOBILE DRAWER) ===================== -->
+    <aside id="sideNavbar" aria-label="Primary Navigation"
+        class="fixed top-0 left-0 z-50 h-screen w-72 -translate-x-full lg:translate-x-0 transition-transform duration-300 ease-out bg-verbit-white dark:bg-verbit-darkCard border-r border-verbit-soft/50 dark:border-verbit-darkBorder flex flex-col justify-between px-4 py-6">
+        <div>
+            <!-- Brand Header -->
+            <div class="flex items-center justify-between px-2 mb-7">
+                <a href="#dashboard" data-nav="dashboard" class="flex items-center gap-3 group">
+                    <div
+                        class="w-10 h-10 rounded-2xl bg-gradient-to-br from-verbit-primary to-verbit-deep flex items-center justify-center text-white shadow-lg shadow-verbit-primary/25">
+                        <i data-lucide="zap" class="w-5 h-5 fill-white"></i>
+                    </div>
+                    <div>
+                        <span class="text-xl font-extrabold tracking-tight block leading-none">VERBIT</span>
+                        <span class="text-[11px] font-bold text-verbit-primary tracking-wider uppercase">Member
+                            Hub</span>
+                    </div>
+                </a>
+                <button id="closeDrawerBtn" type="button" aria-label="Close navigation menu"
+                    class="lg:hidden p-2 rounded-xl text-verbit-deep dark:text-verbit-soft hover:bg-verbit-tint dark:hover:bg-verbit-darkBorder/60">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+
+            <!-- Required Nav Links -->
+            <nav class="space-y-1.5" aria-label="Main menu">
+                <a href="#dashboard" data-nav="dashboard" aria-current="page"
+                    class="nav-item flex items-center gap-3 px-3.5 py-3 rounded-2xl text-sm font-bold bg-verbit-primary text-white shadow-md shadow-verbit-primary/25">
+                    <i data-lucide="layout-dashboard" class="w-4 h-4 shrink-0"></i>
+                    <span>Dashboard</span>
+                </a>
+                <a href="../dashboard/snaps.html" data-nav="snaps"
+                    class="nav-item flex items-center gap-3 px-3.5 py-3 rounded-2xl text-sm font-bold text-verbit-deep/80 dark:text-verbit-soft hover:bg-verbit-tint dark:hover:bg-verbit-darkBorder/60 transition-colors">
+                    <i data-lucide="camera" class="w-4 h-4 shrink-0"></i>
+                    <span>VERBIT Snaps</span>
+                </a>
+                <a href="../dashboard/jobs.html" data-nav="remote"
+                    class="nav-item flex items-center gap-3 px-3.5 py-3 rounded-2xl text-sm font-bold text-verbit-deep/80 dark:text-verbit-soft hover:bg-verbit-tint dark:hover:bg-verbit-darkBorder/60 transition-colors">
+                    <i data-lucide="laptop" class="w-4 h-4 shrink-0"></i>
+                    <span>VERBIT Remote</span>
+                </a>
+                <a href="../dashboard/chat.html" data-nav="reply-partner"
+                    class="nav-item flex items-center gap-3 px-3.5 py-3 rounded-2xl text-sm font-bold text-verbit-deep/80 dark:text-verbit-soft hover:bg-verbit-tint dark:hover:bg-verbit-darkBorder/60 transition-colors">
+                    <i data-lucide="message-square-heart" class="w-4 h-4 shrink-0"></i>
+                    <span>Reply Partner</span>
+                </a>
+                <a href="../dashboard/mystery-box.html" data-nav="mystery-vault"
+                    class="nav-item flex items-center gap-3 px-3.5 py-3 rounded-2xl text-sm font-bold text-verbit-deep/80 dark:text-verbit-soft hover:bg-verbit-tint dark:hover:bg-verbit-darkBorder/60 transition-colors">
+                    <i data-lucide="vault" class="w-4 h-4 shrink-0"></i>
+                    <span>Mystery Vault</span>
+                </a>
+                <a href="../dashboard/leaderboard.html" data-nav="leaderboard"
+                    class="nav-item flex items-center gap-3 px-3.5 py-3 rounded-2xl text-sm font-bold text-verbit-deep/80 dark:text-verbit-soft hover:bg-verbit-tint dark:hover:bg-verbit-darkBorder/60 transition-colors">
+                    <i data-lucide="trophy" class="w-4 h-4 shrink-0"></i>
+                    <span>Leaderboard</span>
+                </a>
+                <a href="../dashboard/withdrawals.html" data-nav="payout"
+                    class="nav-item flex items-center gap-3 px-3.5 py-3 rounded-2xl text-sm font-bold text-verbit-deep/80 dark:text-verbit-soft hover:bg-verbit-tint dark:hover:bg-verbit-darkBorder/60 transition-colors">
+                    <i data-lucide="wallet" class="w-4 h-4 shrink-0"></i>
+                    <span>Payout</span>
+                </a>
+                <a href="/dashboard/setting.html" data-nav="settings"
+                    class="nav-item flex items-center gap-3 px-3.5 py-3 rounded-2xl text-sm font-bold text-verbit-deep/80 dark:text-verbit-soft hover:bg-verbit-tint dark:hover:bg-verbit-darkBorder/60 transition-colors">
+                    <i data-lucide="settings" class="w-4 h-4 shrink-0"></i>
+                    <span>Settings</span>
+                </a>
+            </nav>
+        </div>
+
+        <!-- Logout Action -->
+        <div class="pt-4 border-t border-verbit-soft/40 dark:border-verbit-darkBorder">
+            <button id="logoutBtn" type="button"
+                class="w-full flex items-center gap-3 px-3.5 py-3 rounded-2xl text-sm font-extrabold text-red-600 dark:text-red-400 hover:bg-red-50 dark:hover:bg-red-950/40 transition-colors">
+                <i data-lucide="log-out" class="w-4 h-4 shrink-0"></i>
+                <span>Logout</span>
+            </button>
+        </div>
+    </aside>
+
+    <!-- ===================== MAIN SHELL ===================== -->
+    <div class="lg:pl-72 min-h-screen flex flex-col">
+
+        <!-- TOP HEADER -->
+        <header
+            class="sticky top-0 z-30 bg-verbit-white/90 dark:bg-verbit-darkCard/90 backdrop-blur-md border-b border-verbit-soft/50 dark:border-verbit-darkBorder px-4 sm:px-6 lg:px-8 py-3.5">
+            <div class="max-w-7xl mx-auto flex items-center justify-between gap-3">
+                <div class="flex items-center gap-3">
+                    <button id="openDrawerBtn" type="button" aria-label="Open side navigation"
+                        class="lg:hidden p-2.5 rounded-2xl bg-verbit-tint dark:bg-verbit-darkBorder/60 text-verbit-deep dark:text-verbit-soft hover:bg-verbit-soft/40 transition-colors">
+                        <i data-lucide="menu" class="w-5 h-5"></i>
+                    </button>
+                    <div>
+                        <p class="text-[11px] font-extrabold uppercase tracking-widest text-verbit-primary">VERBIT
+                            Wallet</p>
+                        <h2 class="text-base sm:text-lg font-extrabold tracking-tight leading-tight">Dashboard</h2>
+                    </div>
+                </div>
+
+                <div class="flex items-center gap-2 sm:gap-3">
+                    <!-- Conversion Rate Badge -->
+                    <div
+                        class="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-verbit-tint dark:bg-verbit-darkBorder/70 border border-verbit-soft/60 dark:border-verbit-darkBorder text-xs font-extrabold tabular-nums">
+                        <span class="w-2 h-2 rounded-full bg-verbit-primary"></span>
+                        <span>$1 = ₦1,000</span>
+                    </div>
+
+                    <!-- Stream Status Pill -->
+                    <button id="feedToggleBtn" type="button" title="Toggle live payout pop-up feed"
+                        class="inline-flex items-center gap-1.5 px-3 py-2 rounded-full bg-verbit-tint dark:bg-verbit-darkBorder/70 border border-verbit-soft/60 dark:border-verbit-darkBorder text-xs font-bold text-verbit-deep dark:text-verbit-soft hover:border-verbit-primary transition-colors">
+                        <i data-lucide="bell-ring" class="w-3.5 h-3.5 text-verbit-primary"></i>
+                        <span id="feedStatusLabel" class="hidden md:inline">Alerts On</span>
+                    </button>
+
+                    <!-- Light / Dark Mode Toggle -->
+                    <button id="themeToggleBtn" type="button" aria-label="Toggle light or dark mode"
+                        class="p-2.5 rounded-full bg-verbit-tint dark:bg-verbit-darkBorder/70 border border-verbit-soft/60 dark:border-verbit-darkBorder text-verbit-deep dark:text-verbit-soft hover:border-verbit-primary transition-colors">
+                        <i id="themeIcon" data-lucide="moon" class="w-4 h-4"></i>
+                    </button>
+
+                    <!-- User Profile Chip -->
+                    <div
+                        class="flex items-center gap-2 pl-1.5 pr-3 py-1 rounded-full bg-verbit-deep text-white shadow-sm">
+                        <div class="w-7 h-7 rounded-full bg-verbit-primary flex items-center justify-center text-xs font-extrabold"
+                            id="userAvatarInitials">G</div>
+                        <span id="headerUsername" class="text-xs font-extrabold tracking-tight">Guzy</span>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- PAGE CONTENT -->
+        <main id="dashboard" class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 pt-6 pb-28 lg:pb-12 space-y-8">
+
+            <!-- GREETING + RATE SUMMARY -->
+            <section class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+                <div>
+                    <h1 id="greetingHeading" class="text-2xl sm:text-3xl lg:text-4xl font-extrabold tracking-tight">
+                        Good evening, Guzy
+                    </h1>
+                    <!-- <p class="text-sm font-semibold text-verbit-deep/70 dark:text-verbit-soft/80 mt-1">
+                        Fixed site rate: <span class="font-extrabold text-verbit-primary tabular-nums">$1 =
+                            ₦1,000</span> • All balances update from your live account state.
+                    </p> -->
+                </div>
+                <div
+                    class="inline-flex items-center gap-2 self-start md:self-auto px-4 py-2 rounded-2xl bg-verbit-white dark:bg-verbit-darkCard border border-verbit-soft/60 dark:border-verbit-darkBorder text-xs font-extrabold tabular-nums shadow-sm">
+                    <i data-lucide="refresh-cw" class="w-3.5 h-3.5 text-verbit-primary"></i>
+                    <span id="syncStatusText">Awaiting live sync</span>
+                </div>
+            </section>
+
+
+
+            <!-- SWIPEABLE WALLET CARDS SLIDESHOW (UPLOADED CARD STRUCTURE) -->
+            <section aria-label="Earnings Wallets" class="space-y-4">
+                <div class="flex items-center justify-between">
+                    <h2 class="text-lg font-extrabold tracking-tight">Balance Cards</h2>
+                    <div class="flex items-center gap-2">
+                        <button id="prevCardBtn" type="button" aria-label="Previous wallet card"
+                            class="w-9 h-9 rounded-full bg-verbit-white dark:bg-verbit-darkCard border border-verbit-soft/60 dark:border-verbit-darkBorder flex items-center justify-center hover:border-verbit-primary transition-colors">
+                            <i data-lucide="chevron-left" class="w-4 h-4"></i>
+                        </button>
+                        <button id="nextCardBtn" type="button" aria-label="Next wallet card"
+                            class="w-9 h-9 rounded-full bg-verbit-white dark:bg-verbit-darkCard border border-verbit-soft/60 dark:border-verbit-darkBorder flex items-center justify-center hover:border-verbit-primary transition-colors">
+                            <i data-lucide="chevron-right" class="w-4 h-4"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <div id="walletCarousel"
+                    class="flex gap-4 overflow-x-auto no-scrollbar snap-x snap-mandatory scroll-smooth pb-2"
+                    role="region" aria-roledescription="carousel" aria-label="Swipeable earning wallets">
+                    <!-- Card 1: Total Earnings -->
+                    <article
+                        class="wallet-card rounded-[28px] p-6 sm:p-7 bg-gradient-to-br from-verbit-deep via-verbit-primary to-[#6738F5] text-white shadow-xl shadow-verbit-primary/25 min-h-[228px] flex flex-col justify-between relative overflow-hidden">
+                        <div class="pointer-events-none absolute -right-10 -top-10 w-40 h-40 rounded-full bg-white/10">
+                        </div>
+                        <div class="flex items-center justify-between relative z-10">
+                            <div
+                                class="w-12 h-12 rounded-2xl bg-white/15 backdrop-blur-sm border border-white/20 flex items-center justify-center">
+                                <i data-lucide="wallet" class="w-6 h-6 text-white"></i>
+                            </div>
+                            <div
+                                class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white/15 border border-white/20 text-xs font-extrabold tracking-wide">
+                                <span>$ USD</span>
+                                <i data-lucide="chevron-down" class="w-3.5 h-3.5 opacity-80"></i>
+                            </div>
+                        </div>
+                        <div class="relative z-10 mt-8">
+                            <p class="text-sm font-bold text-white/85 tracking-wide">Total Earnings</p>
+                            <p id="cardTotalUsd"
+                                class="text-3xl sm:text-4xl font-extrabold tracking-tight tabular-nums mt-1">$0.00</p>
+                            <p id="cardTotalNgn" class="text-xs font-bold text-verbit-tint/90 tabular-nums mt-1">₦0</p>
+                        </div>
+                    </article>
+
+                    <!-- Card 2: Snaps Earnings -->
+                    <article
+                        class="wallet-card rounded-[28px] p-6 sm:p-7 bg-gradient-to-br from-[#3A178A] to-verbit-deep text-white shadow-xl shadow-verbit-deep/20 min-h-[228px] flex flex-col justify-between relative overflow-hidden">
+                        <div
+                            class="pointer-events-none absolute -right-10 -bottom-12 w-44 h-44 rounded-full bg-verbit-primary/25">
+                        </div>
+                        <div class="flex items-center justify-between relative z-10">
+                            <div
+                                class="w-12 h-12 rounded-2xl bg-white/15 backdrop-blur-sm border border-white/20 flex items-center justify-center">
+                                <i data-lucide="camera" class="w-6 h-6 text-verbit-soft"></i>
+                            </div>
+                            <div
+                                class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white/15 border border-white/20 text-xs font-extrabold tracking-wide">
+                                <span>$ USD • $2/Snap</span>
+                            </div>
+                        </div>
+                        <div class="relative z-10 mt-8">
+                            <p class="text-sm font-bold text-verbit-soft tracking-wide">Snaps Earnings</p>
+                            <p id="cardSnapsUsd"
+                                class="text-3xl sm:text-4xl font-extrabold tracking-tight tabular-nums mt-1">$0.00</p>
+                            <p id="cardSnapsNgn" class="text-xs font-bold text-white/75 tabular-nums mt-1">₦0</p>
+                        </div>
+                    </article>
+
+                    <!-- Card 3: Remote Earnings -->
+                    <article
+                        class="wallet-card rounded-[28px] p-6 sm:p-7 bg-gradient-to-br from-[#5425B8] via-[#6F43EC] to-[#9873FF] text-white shadow-xl shadow-verbit-primary/20 min-h-[228px] flex flex-col justify-between relative overflow-hidden">
+                        <div
+                            class="pointer-events-none absolute -left-12 -bottom-12 w-40 h-40 rounded-full bg-white/10">
+                        </div>
+                        <div class="flex items-center justify-between relative z-10">
+                            <div
+                                class="w-12 h-12 rounded-2xl bg-white/15 backdrop-blur-sm border border-white/20 flex items-center justify-center">
+                                <i data-lucide="laptop" class="w-6 h-6 text-white"></i>
+                            </div>
+                            <div
+                                class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white/15 border border-white/20 text-xs font-extrabold tracking-wide">
+                                <span>$ USD • Remote</span>
+                            </div>
+                        </div>
+                        <div class="relative z-10 mt-8">
+                            <p class="text-sm font-bold text-white/85 tracking-wide">Remote Earnings</p>
+                            <p id="cardRemoteUsd"
+                                class="text-3xl sm:text-4xl font-extrabold tracking-tight tabular-nums mt-1">$0.00</p>
+                            <p id="cardRemoteNgn" class="text-xs font-bold text-verbit-tint/90 tabular-nums mt-1">₦0</p>
+                        </div>
+                    </article>
+
+                    <!-- Card 4: Rewards & Vault -->
+                    <article
+                        class="wallet-card rounded-[28px] p-6 sm:p-7 bg-verbit-white dark:bg-verbit-darkCard border-2 border-verbit-primary/50 text-verbit-deep dark:text-white shadow-lg min-h-[228px] flex flex-col justify-between relative overflow-hidden">
+                        <div class="flex items-center justify-between">
+                            <div
+                                class="w-12 h-12 rounded-2xl bg-verbit-tint dark:bg-verbit-darkBorder flex items-center justify-center text-verbit-primary">
+                                <i data-lucide="sparkles" class="w-6 h-6"></i>
+                            </div>
+                            <div
+                                class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-verbit-tint dark:bg-verbit-darkBorder text-xs font-extrabold text-verbit-primary">
+                                <span>$ USD • Vault</span>
+                            </div>
+                        </div>
+                        <div class="mt-8">
+                            <p class="text-sm font-bold text-verbit-deep/70 dark:text-verbit-soft tracking-wide">Rewards
+                                &amp; Raises</p>
+                            <p id="cardRewardsUsd"
+                                class="text-3xl sm:text-4xl font-extrabold tracking-tight tabular-nums mt-1">$0.00</p>
+                            <p id="cardRewardsNgn" class="text-xs font-bold text-verbit-primary tabular-nums mt-1">₦0
+                            </p>
+                        </div>
+                    </article>
+                </div>
+
+                <!-- Pagination Dots -->
+                <div id="walletDots" class="flex items-center justify-center gap-2 pt-1"></div>
+            </section>
+
+
+            <!-- ===================== LIVE ACTIVITY TICKER BOX ===================== -->
+            <section aria-label="Live Platform Activity"
+                class="rounded-3xl bg-verbit-white dark:bg-verbit-darkCard border border-verbit-soft/70 dark:border-verbit-darkBorder p-4 sm:p-5 shadow-sm">
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                    <div class="flex items-center gap-2">
+                        <span class="relative flex h-2.5 w-2.5">
+                            <span
+                                class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+                            <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-500"></span>
+                        </span>
+                        <h2
+                            class="text-xs sm:text-sm font-extrabold uppercase tracking-wider text-verbit-deep dark:text-verbit-soft">
+                            Live Activity Feed
+                        </h2>
+                    </div>
+            
+                    <div class="flex items-center gap-2">
+                        <span id="liveActivityMeta" class="text-[11px] font-bold text-verbit-primary tabular-nums">
+                            Realtime Stream
+                        </span>
+                        <button id="liveActivityPauseBtn" type="button"
+                            class="px-2.5 py-1 rounded-full bg-verbit-tint dark:bg-verbit-darkBorder text-[11px] font-extrabold text-verbit-deep dark:text-verbit-soft hover:border-verbit-primary transition-colors">
+                            Pause
+                        </button>
+                    </div>
+                </div>
+            
+                <!-- Rotating Spotlight Box -->
+                <div id="liveActivityStage" aria-live="polite"
+                    class="rounded-2xl bg-verbit-tint/75 dark:bg-verbit-darkCanvas border border-verbit-soft/60 dark:border-verbit-darkBorder px-4 py-3.5 flex items-center justify-between gap-3 min-h-[60px]">
+                    <div class="flex items-center gap-3 min-w-0">
+                        <div id="liveActivityIconWrap"
+                            class="w-9 h-9 rounded-xl bg-verbit-primary text-white flex items-center justify-center shrink-0">
+                            <i id="liveActivityIcon" data-lucide="arrow-up-right" class="w-4 h-4"></i>
+                        </div>
+                        <div class="min-w-0">
+                            <p id="liveActivityText" class="text-xs sm:text-sm font-extrabold truncate">
+                                Waiting for live withdrawals and activations...
+                            </p>
+                            <p id="liveActivitySub"
+                                class="text-[11px] font-bold text-verbit-deep/65 dark:text-verbit-soft/75 tabular-nums">
+                                Synced at $1 = ₦1,000
+                            </p>
+                        </div>
+                    </div>
+                    <span id="liveActivityTime" class="text-[11px] font-extrabold text-verbit-primary shrink-0">Live</span>
+                </div>
+            
+                <!-- Compact Recent Strip (Scrollable on Mobile) -->
+                <div id="liveActivityChips" class="flex items-center gap-2 overflow-x-auto no-scrollbar mt-3 pt-1"></div>
+            </section>
+
+
+            <!-- WAYS TO EARN -->
+            <section aria-labelledby="waysHeading" class="space-y-4">
+                <div class="flex items-center justify-between">
+                    <h2 id="waysHeading" class="text-lg sm:text-xl font-extrabold tracking-tight">Ways to Earn</h2>
+                    <span class="text-xs font-extrabold text-verbit-primary uppercase tracking-wider">Phone &amp;
+                        Data</span>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-5 gap-4">
+                    <a href="../dashboard/snaps.html"
+                        class="group rounded-3xl p-5 bg-verbit-white dark:bg-verbit-darkCard border border-verbit-soft/60 dark:border-verbit-darkBorder hover:border-verbit-primary transition-all shadow-sm">
+                        <div
+                            class="w-11 h-11 rounded-2xl bg-verbit-tint dark:bg-verbit-darkBorder text-verbit-primary flex items-center justify-center mb-4 group-hover:bg-verbit-primary group-hover:text-white transition-colors">
+                            <i data-lucide="camera" class="w-5 h-5"></i>
+                        </div>
+                        <h3 class="text-base font-extrabold">VERBIT Snaps</h3>
+                        <p class="text-xs font-semibold text-verbit-deep/70 dark:text-verbit-soft/75 mt-1">Upload snaps
+                            to earn $2 per snap.</p>
+                    </a>
+
+                    <a href="../dashboard/chat.html"
+                        class="group rounded-3xl p-5 bg-verbit-white dark:bg-verbit-darkCard border border-verbit-soft/60 dark:border-verbit-darkBorder hover:border-verbit-primary transition-all shadow-sm">
+                        <div
+                            class="w-11 h-11 rounded-2xl bg-verbit-tint dark:bg-verbit-darkBorder text-verbit-primary flex items-center justify-center mb-4 group-hover:bg-verbit-primary group-hover:text-white transition-colors">
+                            <i data-lucide="message-square-heart" class="w-5 h-5"></i>
+                        </div>
+                        <h3 class="text-base font-extrabold">Reply Partner</h3>
+                        <p class="text-xs font-semibold text-verbit-deep/70 dark:text-verbit-soft/75 mt-1">Chat to earn
+                            active engagement bonuses.</p>
+                    </a>
+
+                    <a href="../dashboard/jobs.html"
+                        class="group rounded-3xl p-5 bg-verbit-white dark:bg-verbit-darkCard border border-verbit-soft/60 dark:border-verbit-darkBorder hover:border-verbit-primary transition-all shadow-sm">
+                        <div
+                            class="w-11 h-11 rounded-2xl bg-verbit-tint dark:bg-verbit-darkBorder text-verbit-primary flex items-center justify-center mb-4 group-hover:bg-verbit-primary group-hover:text-white transition-colors">
+                            <i data-lucide="laptop" class="w-5 h-5"></i>
+                        </div>
+                        <h3 class="text-base font-extrabold">VERBIT Remote</h3>
+                        <p class="text-xs font-semibold text-verbit-deep/70 dark:text-verbit-soft/75 mt-1">$10, $20
+                            &amp; $30 mobile tech jobs.</p>
+                    </a>
+
+                    <a href="../dashboard/mystery-box.html"
+                        class="group rounded-3xl p-5 bg-verbit-white dark:bg-verbit-darkCard border border-verbit-soft/60 dark:border-verbit-darkBorder hover:border-verbit-primary transition-all shadow-sm">
+                        <div
+                            class="w-11 h-11 rounded-2xl bg-verbit-tint dark:bg-verbit-darkBorder text-verbit-primary flex items-center justify-center mb-4 group-hover:bg-verbit-primary group-hover:text-white transition-colors">
+                            <i data-lucide="gift" class="w-5 h-5"></i>
+                        </div>
+                        <h3 class="text-base font-extrabold">Mystery Vault</h3>
+                        <p class="text-xs font-semibold text-verbit-deep/70 dark:text-verbit-soft/75 mt-1">Daily $5
+                            mystery box claim.</p>
+                    </a>
+
+                    <a href="../dashboard/leaderboard.html"
+                        class="group rounded-3xl p-5 bg-verbit-white dark:bg-verbit-darkCard border border-verbit-soft/60 dark:border-verbit-darkBorder hover:border-verbit-primary transition-all shadow-sm">
+                        <div
+                            class="w-11 h-11 rounded-2xl bg-verbit-tint dark:bg-verbit-darkBorder text-verbit-primary flex items-center justify-center mb-4 group-hover:bg-verbit-primary group-hover:text-white transition-colors">
+                            <i data-lucide="trophy" class="w-5 h-5"></i>
+                        </div>
+                        <h3 class="text-base font-extrabold">Leaderboard</h3>
+                        <p class="text-xs font-semibold text-verbit-deep/70 dark:text-verbit-soft/75 mt-1">50k/100k 2×
+                            &amp; $200k weekly prize.</p>
+                    </a>
+                </div>
+            </section>
+
+            <!-- EARNING & PAYOUT HISTORY TABLE -->
+            <section aria-labelledby="historyHeading"
+                class="rounded-3xl bg-verbit-white dark:bg-verbit-darkCard border border-verbit-soft/60 dark:border-verbit-darkBorder shadow-sm overflow-hidden">
+                <div
+                    class="px-6 py-5 border-b border-verbit-soft/40 dark:border-verbit-darkBorder flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                    <div>
+                        <h2 id="historyHeading" class="text-lg sm:text-xl font-extrabold tracking-tight">Earning &amp;
+                            Payout History</h2>
+                        <p class="text-xs font-semibold text-verbit-deep/65 dark:text-verbit-soft/75 mt-0.5">
+                            Converted automatically at $1 = ₦1,000.
+                        </p>
+                    </div>
+                    <a href="../dashboard/withdrawals.html"
+                        class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-full bg-verbit-primary text-white text-xs font-extrabold hover:bg-verbit-deep transition-colors">
+                        <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+                        Request Payout
+                    </a>
+                </div>
+
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left border-collapse min-w-[680px]">
+                        <thead>
+                            <tr
+                                class="bg-verbit-tint/80 dark:bg-verbit-darkBorder/40 text-[11px] font-extrabold uppercase tracking-wider text-verbit-deep/75 dark:text-verbit-soft">
+                                <th class="py-3.5 px-6">Type / Source</th>
+                                <th class="py-3.5 px-4">Wallet</th>
+                                <th class="py-3.5 px-4">Amount (USD)</th>
+                                <th class="py-3.5 px-4">NGN (×1,000)</th>
+                                <th class="py-3.5 px-4">Status</th>
+                                <th class="py-3.5 px-6 text-right">Date</th>
+                            </tr>
+                        </thead>
+                        <tbody id="historyTableBody"
+                            class="divide-y divide-verbit-soft/30 dark:divide-verbit-darkBorder text-sm font-bold">
+                            <!-- Populated strictly from VERBIT_STATE.history; no demo rows -->
+                        </tbody>
+                    </table>
+                </div>
+
+                <div id="historyEmptyState" class="py-12 px-6 text-center">
+                    <div
+                        class="w-12 h-12 rounded-2xl bg-verbit-tint dark:bg-verbit-darkBorder text-verbit-primary flex items-center justify-center mx-auto mb-3">
+                        <i data-lucide="receipt-text" class="w-6 h-6"></i>
+                    </div>
+                    <p class="text-sm font-extrabold">No earnings or payouts recorded yet</p>
+                    <p class="text-xs font-semibold text-verbit-deep/65 dark:text-verbit-soft/75 mt-1">
+                        Connected records from your account will appear here automatically.
+                    </p>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- ===================== FIXED BOTTOM NAVBAR (SMALL SCREENS) ===================== -->
+    <nav aria-label="Mobile Quick Navigation"
+        class="lg:hidden fixed bottom-0 inset-x-0 z-40 bg-verbit-white/95 dark:bg-verbit-darkCard/95 backdrop-blur-md border-t border-verbit-soft/60 dark:border-verbit-darkBorder px-2 py-2 shadow-2xl">
+        <div class="grid grid-cols-5 gap-1 max-w-xl mx-auto">
+            <a href="#dashboard"
+                class="flex flex-col items-center justify-center py-1.5 rounded-2xl text-[11px] font-extrabold bg-verbit-tint dark:bg-verbit-darkBorder text-verbit-primary">
+                <i data-lucide="layout-dashboard" class="w-4 h-4 mb-0.5"></i>
+                <span>Home</span>
+            </a>
+            <a href="../dashboard/snaps.html"
+                class="flex flex-col items-center justify-center py-1.5 rounded-2xl text-[11px] font-bold text-verbit-deep/75 dark:text-verbit-soft">
+                <i data-lucide="camera" class="w-4 h-4 mb-0.5"></i>
+                <span>Snaps</span>
+            </a>
+            <a href="../dashboard/jobs.html"
+                class="flex flex-col items-center justify-center py-1.5 rounded-2xl text-[11px] font-bold text-verbit-deep/75 dark:text-verbit-soft">
+                <i data-lucide="laptop" class="w-4 h-4 mb-0.5"></i>
+                <span>Remote</span>
+            </a>
+            <a href="../dashboard/mystery-box.html"
+                class="flex flex-col items-center justify-center py-1.5 rounded-2xl text-[11px] font-bold text-verbit-deep/75 dark:text-verbit-soft">
+                <i data-lucide="vault" class="w-4 h-4 mb-0.5"></i>
+                <span>Vault</span>
+            </a>
+            <a href="../dashboard/withdrawals.html"
+                class="flex flex-col items-center justify-center py-1.5 rounded-2xl text-[11px] font-bold text-verbit-deep/75 dark:text-verbit-soft">
+                <i data-lucide="wallet" class="w-4 h-4 mb-0.5"></i>
+                <span>Payout</span>
+            </a>
+        </div>
+    </nav>
+
+    <!-- ===================== AUTOMATIC PAYOUT POP-UP CONTAINER ===================== -->
+    <div id="payoutToastHost" aria-live="polite" aria-atomic="false"
+        class="fixed top-20 right-4 z-50 w-[calc(100vw-2rem)] max-w-sm space-y-2.5 pointer-events-none"></div>
+
+    <!-- ===================== DASHBOARD CONTROLLER ===================== -->
+    <script>
+        const USD_TO_NGN_RATE = 1000;
+
+        // Live-ready state container (intentionally empty of demo/mock numbers)
+        window.VERBIT_STATE = {
+            user: {
+                name: 'Guzy',
+                synced: false,
+            },
+            wallets: {
+                totalUsd: 0,
+                snapsUsd: 0,
+                remoteUsd: 0,
+                rewardsUsd: 0,
+            },
+            history: [],         // Populate via window.renderDashboard() from Firestore/API
+            livePayoutFeed: [],  // Push live events via window.pushPayoutToast({ user, amountUsd, wallet })
+            alertsEnabled: true,
+        };
+
+        function formatUSD(value) {
+            const num = Number(value) || 0;
+            return new Intl.NumberFormat('en-US', {
+                style: 'currency',
+                currency: 'USD',
+                minimumFractionDigits: 2,
+                maximumFractionDigits: 2,
+            }).format(num);
+        }
+
+        function usdToNgn(usdValue) {
+            const ngn = (Number(usdValue) || 0) * USD_TO_NGN_RATE;
+            return '₦' + new Intl.NumberFormat('en-NG', {
+                maximumFractionDigits: 0,
+            }).format(ngn);
+        }
+
+        function getTimeGreeting() {
+            const hour = new Date().getHours();
+            if (hour < 12) return 'Good morning';
+            if (hour < 18) return 'Good afternoon';
+            return 'Good evening';
+        }
+
+        function escapeHtml(str) {
+            return String(str)
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;');
+        }
+
+        function renderDashboard(nextState = {}) {
+            if (nextState.user) Object.assign(window.VERBIT_STATE.user, nextState.user);
+            if (nextState.wallets) Object.assign(window.VERBIT_STATE.wallets, nextState.wallets);
+            if (Array.isArray(nextState.history)) window.VERBIT_STATE.history = nextState.history;
+
+            const { user, wallets, history } = window.VERBIT_STATE;
+            const displayName = (user.name || 'Guzy').trim();
+
+            document.getElementById('headerUsername').textContent = displayName;
+            document.getElementById('userAvatarInitials').textContent = displayName.charAt(0).toUpperCase() || 'V';
+            document.getElementById('greetingHeading').textContent = `${getTimeGreeting()}, ${displayName}`;
+            document.getElementById('syncStatusText').textContent = user.synced ? 'Live account synced' : 'Awaiting live sync';
+
+            const setCard = (usdId, ngnId, val) => {
+                document.getElementById(usdId).textContent = formatUSD(val);
+                document.getElementById(ngnId).textContent = usdToNgn(val);
+            };
+
+            setCard('cardTotalUsd', 'cardTotalNgn', wallets.totalUsd);
+            setCard('cardSnapsUsd', 'cardSnapsNgn', wallets.snapsUsd);
+            setCard('cardRemoteUsd', 'cardRemoteNgn', wallets.remoteUsd);
+            setCard('cardRewardsUsd', 'cardRewardsNgn', wallets.rewardsUsd);
+
+            const tbody = document.getElementById('historyTableBody');
+            const emptyState = document.getElementById('historyEmptyState');
+
+            if (!history.length) {
+                tbody.innerHTML = '';
+                emptyState.classList.remove('hidden');
+                return;
+            }
+
+            emptyState.classList.add('hidden');
+            tbody.innerHTML = history.map((item) => `
+        <tr class="hover:bg-verbit-tint/50 dark:hover:bg-verbit-darkBorder/30 transition-colors">
+          <td class="py-4 px-6 font-extrabold">${escapeHtml(item.source || 'Account Activity')}</td>
+          <td class="py-4 px-4 text-verbit-deep/75 dark:text-verbit-soft">${escapeHtml(item.wallet || 'Main')}</td>
+          <td class="py-4 px-4 tabular-nums font-extrabold">${formatUSD(item.amountUsd)}</td>
+          <td class="py-4 px-4 tabular-nums text-verbit-primary font-extrabold">${usdToNgn(item.amountUsd)}</td>
+          <td class="py-4 px-4">
+            <span class="inline-flex px-2.5 py-1 rounded-full text-xs font-extrabold bg-verbit-tint dark:bg-verbit-darkBorder text-verbit-primary">
+              ${escapeHtml(item.status || 'Recorded')}
+            </span>
+          </td>
+          <td class="py-4 px-6 text-right text-xs font-bold text-verbit-deep/70 dark:text-verbit-soft/75">${escapeHtml(item.date || '')}</td>
+        </tr>
+      `).join('');
+        }
+
+        // Automatic Payout Pop-Up Feed (event-driven; no hardcoded fake entries)
+        function pushPayoutToast({ user, amountUsd, wallet }) {
+            if (!window.VERBIT_STATE.alertsEnabled) return;
+            if (!user || !amountUsd) return;
+
+            const host = document.getElementById('payoutToastHost');
+            const toast = document.createElement('div');
+            const walletText = wallet ? ` from ${escapeHtml(wallet)}` : '';
+
+            toast.className = 'toast-enter pointer-events-auto rounded-2xl bg-verbit-deep text-white border border-verbit-soft/40 px-4 py-3.5 shadow-2xl flex items-center gap-3';
+            toast.innerHTML = `
+        <div class="w-9 h-9 rounded-xl bg-verbit-primary flex items-center justify-center shrink-0">
+          <i data-lucide="arrow-up-right" class="w-4 h-4 text-white"></i>
+        </div>
+        <div class="min-w-0 flex-1">
+          <p class="text-xs font-extrabold leading-snug truncate">
+            ${escapeHtml(user)} withdrew ${formatUSD(amountUsd)}${walletText}
+          </p>
+          <p class="text-[11px] font-bold text-verbit-soft tabular-nums">
+            ${usdToNgn(amountUsd)} • Live Payout
+          </p>
+        </div>
+        <button type="button" aria-label="Dismiss notification" class="text-white/70 hover:text-white p-1">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      `;
+
+            const removeToast = () => toast.remove();
+            toast.querySelector('button').addEventListener('click', removeToast);
+            host.prepend(toast);
+            lucide.createIcons();
+
+            let timer = setTimeout(removeToast, 5000);
+            toast.addEventListener('mouseenter', () => clearTimeout(timer));
+            toast.addEventListener('mouseleave', () => { timer = setTimeout(removeToast, 2500); });
+
+            while (host.children.length > 3) {
+                host.lastElementChild.remove();
+            }
+        }
+
+        window.pushPayoutToast = pushPayoutToast;
+
+        // Drain any queued live events from backend/Firestore stream
+        function consumePayoutQueue() {
+            const queue = window.VERBIT_STATE.livePayoutFeed;
+            if (!Array.isArray(queue) || !queue.length) return;
+            while (queue.length) {
+                pushPayoutToast(queue.shift());
+            }
+        }
+
+        // Theme Toggle (Light / Dark persisted)
+        const root = document.documentElement;
+        const themeBtn = document.getElementById('themeToggleBtn');
+        const themeIcon = document.getElementById('themeIcon');
+
+        function applyTheme(mode) {
+            const isDark = mode === 'dark';
+            root.classList.toggle('dark', isDark);
+            localStorage.setItem('verbit_theme', isDark ? 'dark' : 'light');
+            themeIcon.setAttribute('data-lucide', isDark ? 'sun' : 'moon');
+            lucide.createIcons();
+        }
+
+        applyTheme(localStorage.getItem('verbit_theme') || 'light');
+        themeBtn.addEventListener('click', () => {
+            applyTheme(root.classList.contains('dark') ? 'light' : 'dark');
+        });
+
+        // Alerts Toggle
+        const feedToggleBtn = document.getElementById('feedToggleBtn');
+        const feedStatusLabel = document.getElementById('feedStatusLabel');
+        feedToggleBtn.addEventListener('click', () => {
+            window.VERBIT_STATE.alertsEnabled = !window.VERBIT_STATE.alertsEnabled;
+            feedStatusLabel.textContent = window.VERBIT_STATE.alertsEnabled ? 'Alerts On' : 'Alerts Off';
+        });
+
+        // Mobile Side Drawer Controls
+        const sideNavbar = document.getElementById('sideNavbar');
+        const sidebarBackdrop = document.getElementById('sidebarBackdrop');
+        const openDrawer = () => {
+            sideNavbar.classList.remove('-translate-x-full');
+            sidebarBackdrop.classList.remove('hidden');
+        };
+        const closeDrawer = () => {
+            sideNavbar.classList.add('-translate-x-full');
+            sidebarBackdrop.classList.add('hidden');
+        };
+        document.getElementById('openDrawerBtn').addEventListener('click', openDrawer);
+        document.getElementById('closeDrawerBtn').addEventListener('click', closeDrawer);
+        sidebarBackdrop.addEventListener('click', closeDrawer);
+
+        // Swipeable Wallet Card Carousel Controls
+        const carousel = document.getElementById('walletCarousel');
+        const cards = Array.from(carousel.querySelectorAll('.wallet-card'));
+        const dotsWrap = document.getElementById('walletDots');
+
+        cards.forEach((_, idx) => {
+            const dot = document.createElement('button');
+            dot.type = 'button';
+            dot.ariaLabel = `Go to wallet card ${idx + 1}`;
+            dot.className = `h-2 rounded-full transition-all ${idx === 0 ? 'w-7 bg-verbit-primary' : 'w-2 bg-verbit-soft'}`;
+            dot.addEventListener('click', () => {
+                carousel.scrollTo({ left: idx * (cards[0].offsetWidth + 16), behavior: 'smooth' });
+            });
+            dotsWrap.appendChild(dot);
+        });
+
+        function syncDots() {
+            const step = cards[0].offsetWidth + 16;
+            const activeIdx = Math.min(cards.length - 1, Math.max(0, Math.round(carousel.scrollLeft / step)));
+            Array.from(dotsWrap.children).forEach((dot, idx) => {
+                dot.className = `h-2 rounded-full transition-all ${idx === activeIdx ? 'w-7 bg-verbit-primary' : 'w-2 bg-verbit-soft'}`;
+            });
+        }
+
+        carousel.addEventListener('scroll', syncDots, { passive: true });
+        document.getElementById('prevCardBtn').addEventListener('click', () => {
+            carousel.scrollBy({ left: -(cards[0].offsetWidth + 16), behavior: 'smooth' });
+        });
+        document.getElementById('nextCardBtn').addEventListener('click', () => {
+            carousel.scrollBy({ left: cards[0].offsetWidth + 16, behavior: 'smooth' });
+        });
+
+        // Logout hook
+        document.getElementById('logoutBtn').addEventListener('click', () => {
+            window.location.href = '../auth/login.html';
+        });
+
+        // Initial render
+        lucide.createIcons();
+        renderDashboard();
+        setInterval(consumePayoutQueue, 1200);
+    </script>
+
+<script>
+    (function () {
+        const RATE = typeof USD_TO_NGN_RATE === 'number' ? USD_TO_NGN_RATE : 1000;
+        const INTERVAL_MS = 3200;
+        const FIRE_TOAST_TOO = false; // set true to also pop the corner toast
+
+        const NAMES = [
+            'Chemeri', 'Smart', 'Chidera', 'Ema', 'Goodluck', 'Adaeze', 'Tobi', 'Zainab',
+            'Kelechi', 'Favour', 'Daniel', 'Amaka', 'Ifeanyi', 'Peace', 'Andrew', 'Ngozi',
+            'Samuel', 'Blessing', 'Victor', 'Precious', 'David', 'Chioma', 'Emmanuel', 'Halima',
+            'Obinna', 'Ruth', 'Kingsley', 'Joy', 'Somto', 'Miriam', 'Uche', 'Esther',
+            'Chinedu', 'Faith', 'Ebuka', 'Deborah', 'Jude', 'mary', 'Samson', 'Oluchi',
+            'Henry', 'Grace', 'Lotanna', 'Hanna', 'Collins', 'Victoria', 'Bright', 'Naomi',
+            'Ebenezer', 'Chinonso'
+        ].map((n) => n[0].toUpperCase() + n.slice(1));
+
+        const AMOUNTS_USD = [10, 15, 20, 25, 30, 40, 50, 75, 100, 150];
+        const WALLETS = ['Snap wallet', 'Remote wallet', 'Reply Partner'];
+        const TIME_LABELS = ['Just now', '1m ago', '2m ago', '4m ago', '6m ago', '9m ago'];
+
+        // Build 50 varied activity items deterministically
+        const FEED_50 = NAMES.map((user, i) => {
+            const mod = i % 5;
+            const time = TIME_LABELS[i % TIME_LABELS.length];
+            if (mod === 3) {
+                return { type: 'activation', user, time };
+            }
+            if (mod === 4) {
+                const amountUsd = AMOUNTS_USD[i % AMOUNTS_USD.length];
+                const jobType = i % 2 === 0 ? 'Remote job' : 'Reply Partner';
+                return { type: 'job_earned', user, amountUsd, jobType, time };
+            }
+            const amountUsd = AMOUNTS_USD[i % AMOUNTS_USD.length];
+            const wallet = WALLETS[i % WALLETS.length];
+            return { type: 'withdrawal', user, amountUsd, wallet, time };
+        });
+
+        let index = 0;
+        let paused = false;
+
+        function escapeHtml(v) {
+            return String(v ?? '').replace(/[&<>"']/g, (m) => ({
+                '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;',
+            }[m]));
+        }
+
+        function formatUsd(n) {
+            return '$' + new Intl.NumberFormat('en-US', {
+                minimumFractionDigits: n % 1 === 0 ? 0 : 2,
+                maximumFractionDigits: 2,
+            }).format(n);
+        }
+
+        function formatNgn(usd) {
+            return '₦' + new Intl.NumberFormat('en-NG', { maximumFractionDigits: 0 }).format(usd * RATE);
+        }
+
+        function describe(ev) {
+            if (ev.type === 'activation') {
+                return {
+                    icon: 'user-check',
+                    headline: `${ev.user} just activated account`,
+                    sub: 'Workspace unlocked',
+                    time: ev.time,
+                };
+            }
+            if (ev.type === 'job_earned') {
+                return {
+                    icon: 'briefcase',
+                    headline: `${ev.user} earned ${formatUsd(ev.amountUsd)} from ${ev.jobType}`,
+                    sub: `${formatNgn(ev.amountUsd)} equiv.`,
+                    time: ev.time,
+                };
+            }
+            return {
+                icon: 'arrow-up-right',
+                headline: `${ev.user} just withdrew ${formatUsd(ev.amountUsd)} from ${ev.wallet}`,
+                sub: `${formatNgn(ev.amountUsd)} equiv.`,
+                time: ev.time,
+            };
+        }
+
+        function renderAt(i) {
+            const ev = FEED_50[i % FEED_50.length];
+            const view = describe(ev);
+
+            const textEl = document.getElementById('liveActivityText');
+            const subEl = document.getElementById('liveActivitySub');
+            const timeEl = document.getElementById('liveActivityTime');
+            const iconEl = document.getElementById('liveActivityIcon');
+            const chipsEl = document.getElementById('liveActivityChips');
+
+            if (!textEl) return;
+
+            textEl.textContent = view.headline;
+            subEl.textContent = view.sub;
+            timeEl.textContent = `${view.time} • ${(i % FEED_50.length) + 1}/50`;
+
+            if (iconEl) {
+                iconEl.setAttribute('data-lucide', view.icon);
+                if (window.lucide && typeof window.lucide.createIcons === 'function') {
+                    window.lucide.createIcons();
+                }
+            }
+
+            if (chipsEl) {
+                const preview = [];
+                for (let k = 0; k < 6; k++) {
+                    preview.push(describe(FEED_50[(i + k) % FEED_50.length]));
+                }
+                chipsEl.innerHTML = preview.map((p) => (
+                    `<span class="px-3 py-1 rounded-full bg-verbit-tint dark:bg-verbit-darkBorder text-[11px] font-bold text-verbit-deep dark:text-verbit-soft whitespace-nowrap">${escapeHtml(p.headline)}</span>`
+                )).join('');
+            }
+
+            if (FIRE_TOAST_TOO && typeof window.pushPayoutToast === 'function' && ev.type === 'withdrawal') {
+                window.pushPayoutToast({ user: ev.user, amountUsd: ev.amountUsd, wallet: ev.wallet });
+            }
+        }
+
+        const pauseBtn = document.getElementById('liveActivityPauseBtn');
+        if (pauseBtn) {
+            pauseBtn.addEventListener('click', () => {
+                paused = !paused;
+                pauseBtn.textContent = paused ? 'Resume' : 'Pause';
+                const meta = document.getElementById('liveActivityMeta');
+                if (meta) meta.textContent = paused ? 'Paused' : '50-Item Loop';
+            });
+        }
+
+        const meta = document.getElementById('liveActivityMeta');
+        if (meta) meta.textContent = '50-Item Loop';
+
+        renderAt(0);
+        const timer = setInterval(() => {
+            if (paused) return;
+            index = (index + 1) % FEED_50.length;
+            renderAt(index);
+        }, INTERVAL_MS);
+
+        window.addEventListener('beforeunload', () => clearInterval(timer));
+    })();
+</script>
+
+</body>
+
+</html>

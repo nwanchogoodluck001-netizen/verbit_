@@ -1,0 +1,769 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>VERBIT — Mystery Vault ($5 Daily Claim)</title>
+
+    <!-- Google Fonts: Bold Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap"
+        rel="stylesheet" />
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+                    },
+                    colors: {
+                        verbit: {
+                            primary: '#8055FF',
+                            deep: '#5425B8',
+                            soft: '#C4A7FF',
+                            tint: '#F3EEFF',
+                            white: '#FFFFFF',
+                            darkCanvas: '#0D091A',
+                            darkCard: '#191230',
+                            darkBorder: '#31235A',
+                        },
+                    },
+                },
+            },
+        };
+    </script>
+
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <style>
+        .tabular-nums {
+            font-variant-numeric: tabular-nums;
+        }
+
+        @keyframes vault-unlock {
+            0% {
+                transform: scale(1) rotate(0deg);
+            }
+
+            20% {
+                transform: scale(1.06) rotate(-7deg);
+            }
+
+            40% {
+                transform: scale(1.08) rotate(7deg);
+            }
+
+            60% {
+                transform: scale(1.05) rotate(-4deg);
+            }
+
+            80% {
+                transform: scale(1.12) rotate(3deg);
+            }
+
+            100% {
+                transform: scale(1) rotate(0deg);
+            }
+        }
+
+        .vault-unlock-anim {
+            animation: vault-unlock 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        @keyframes toast-in {
+            from {
+                opacity: 0;
+                transform: translateY(-10px) scale(0.98);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        .toast-enter {
+            animation: toast-in 0.25s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+
+            .vault-unlock-anim,
+            .toast-enter {
+                animation: none;
+            }
+        }
+    </style>
+</head>
+
+<body
+    class="bg-verbit-tint dark:bg-verbit-darkCanvas text-verbit-deep dark:text-white font-sans font-semibold antialiased selection:bg-verbit-primary selection:text-white">
+
+    <!-- MOBILE SIDEBAR BACKDROP -->
+    <div id="sidebarBackdrop" class="fixed inset-0 z-40 bg-verbit-darkCanvas/65 backdrop-blur-sm hidden lg:hidden"
+        aria-hidden="true"></div>
+
+    <!-- SIDE NAVBAR -->
+    <aside id="sideNavbar" aria-label="Primary Navigation"
+        class="fixed top-0 left-0 z-50 h-screen w-72 -translate-x-full lg:translate-x-0 transition-transform duration-300 ease-out bg-verbit-white dark:bg-verbit-darkCard border-r border-verbit-soft/50 dark:border-verbit-darkBorder flex flex-col justify-between px-4 py-6">
+        <div>
+            <div class="flex items-center justify-between px-2 mb-7">
+                <a href="./index.html" class="flex items-center gap-3">
+                    <div
+                        class="w-10 h-10 rounded-2xl bg-gradient-to-br from-verbit-primary to-verbit-deep flex items-center justify-center text-white shadow-lg shadow-verbit-primary/25">
+                        <i data-lucide="zap" class="w-5 h-5 fill-white"></i>
+                    </div>
+                    <div>
+                        <span class="text-xl font-extrabold tracking-tight block leading-none">VERBIT</span>
+                        <span class="text-[11px] font-bold text-verbit-primary tracking-wider uppercase">Member
+                            Hub</span>
+                    </div>
+                </a>
+                <button id="closeDrawerBtn" type="button" aria-label="Close navigation menu"
+                    class="lg:hidden p-2 rounded-xl text-verbit-deep dark:text-verbit-soft hover:bg-verbit-tint dark:hover:bg-verbit-darkBorder/60">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+
+            <nav class="space-y-1.5" aria-label="Main menu">
+                <a href="./index.html"
+                    class="flex items-center gap-3 px-3.5 py-3 rounded-2xl text-sm font-bold text-verbit-deep/80 dark:text-verbit-soft hover:bg-verbit-tint dark:hover:bg-verbit-darkBorder/60 transition-colors">
+                    <i data-lucide="layout-dashboard" class="w-4 h-4 shrink-0"></i>
+                    <span>Dashboard</span>
+                </a>
+                <a href="./snaps.html"
+                    class="flex items-center gap-3 px-3.5 py-3 rounded-2xl text-sm font-bold text-verbit-deep/80 dark:text-verbit-soft hover:bg-verbit-tint dark:hover:bg-verbit-darkBorder/60 transition-colors">
+                    <i data-lucide="camera" class="w-4 h-4 shrink-0"></i>
+                    <span>VERBIT Snaps</span>
+                </a>
+                <a href="./jobs.html"
+                    class="flex items-center gap-3 px-3.5 py-3 rounded-2xl text-sm font-bold text-verbit-deep/80 dark:text-verbit-soft hover:bg-verbit-tint dark:hover:bg-verbit-darkBorder/60 transition-colors">
+                    <i data-lucide="laptop" class="w-4 h-4 shrink-0"></i>
+                    <span>VERBIT Remote</span>
+                </a>
+                <a href="./chat.html"
+                    class="flex items-center gap-3 px-3.5 py-3 rounded-2xl text-sm font-bold text-verbit-deep/80 dark:text-verbit-soft hover:bg-verbit-tint dark:hover:bg-verbit-darkBorder/60 transition-colors">
+                    <i data-lucide="message-square-heart" class="w-4 h-4 shrink-0"></i>
+                    <span>Reply Partner</span>
+                </a>
+                <a href="./mystery-box.html" aria-current="page"
+                    class="flex items-center gap-3 px-3.5 py-3 rounded-2xl text-sm font-bold bg-verbit-primary text-white shadow-md shadow-verbit-primary/25">
+                    <i data-lucide="vault" class="w-4 h-4 shrink-0"></i>
+                    <span>Mystery Vault</span>
+                </a>
+                <a href="./leaderboard.html"
+                    class="flex items-center gap-3 px-3.5 py-3 rounded-2xl text-sm font-bold text-verbit-deep/80 dark:text-verbit-soft hover:bg-verbit-tint dark:hover:bg-verbit-darkBorder/60 transition-colors">
+                    <i data-lucide="trophy" class="w-4 h-4 shrink-0"></i>
+                    <span>Leaderboard</span>
+                </a>
+                <a href="./withdrawals.html"
+                    class="flex items-center gap-3 px-3.5 py-3 rounded-2xl text-sm font-bold text-verbit-deep/80 dark:text-verbit-soft hover:bg-verbit-tint dark:hover:bg-verbit-darkBorder/60 transition-colors">
+                    <i data-lucide="wallet" class="w-4 h-4 shrink-0"></i>
+                    <span>Payout</span>
+                </a>
+                <a href="./index.html#settings"
+                    class="flex items-center gap-3 px-3.5 py-3 rounded-2xl text-sm font-bold text-verbit-deep/80 dark:text-verbit-soft hover:bg-verbit-tint dark:hover:bg-verbit-darkBorder/60 transition-colors">
+                    <i data-lucide="settings" class="w-4 h-4 shrink-0"></i>
+                    <span>Settings</span>
+                </a>
+            </nav>
+        </div>
+
+        <div class="pt-4 border-t border-verbit-soft/40 dark:border-verbit-darkBorder">
+            <button id="logoutBtn" type="button"
+                class="w-full flex items-center gap-3 px-3.5 py-3 rounded-2xl text-sm font-extrabold text-red-600 dark:text-red-400 hover:bg-red-50 dark:hover:bg-red-950/40 transition-colors">
+                <i data-lucide="log-out" class="w-4 h-4 shrink-0"></i>
+                <span>Logout</span>
+            </button>
+        </div>
+    </aside>
+
+    <!-- MAIN SHELL -->
+    <div class="lg:pl-72 min-h-screen flex flex-col">
+
+        <!-- TOP HEADER -->
+        <header
+            class="sticky top-0 z-30 bg-verbit-white/90 dark:bg-verbit-darkCard/90 backdrop-blur-md border-b border-verbit-soft/50 dark:border-verbit-darkBorder px-4 sm:px-6 lg:px-8 py-3.5">
+            <div class="max-w-7xl mx-auto flex items-center justify-between gap-3">
+                <div class="flex items-center gap-3">
+                    <button id="openDrawerBtn" type="button" aria-label="Open side navigation"
+                        class="lg:hidden p-2.5 rounded-2xl bg-verbit-tint dark:bg-verbit-darkBorder/60 text-verbit-deep dark:text-verbit-soft hover:bg-verbit-soft/40 transition-colors">
+                        <i data-lucide="menu" class="w-5 h-5"></i>
+                    </button>
+                    <div>
+                        <p class="text-[11px] font-extrabold uppercase tracking-widest text-verbit-primary">$5.00 Daily
+                            Drop</p>
+                        <h2 class="text-base sm:text-lg font-extrabold tracking-tight leading-tight">Mystery Vault</h2>
+                    </div>
+                </div>
+
+                <div class="flex items-center gap-2 sm:gap-3">
+                    <div
+                        class="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-verbit-tint dark:bg-verbit-darkBorder/70 border border-verbit-soft/60 dark:border-verbit-darkBorder text-xs font-extrabold tabular-nums">
+                        <span class="w-2 h-2 rounded-full bg-verbit-primary"></span>
+                        <span>$1 = ₦1,000</span>
+                    </div>
+
+                    <button id="feedToggleBtn" type="button" title="Toggle live payout pop-up feed"
+                        class="inline-flex items-center gap-1.5 px-3 py-2 rounded-full bg-verbit-tint dark:bg-verbit-darkBorder/70 border border-verbit-soft/60 dark:border-verbit-darkBorder text-xs font-bold text-verbit-deep dark:text-verbit-soft hover:border-verbit-primary transition-colors">
+                        <i data-lucide="bell-ring" class="w-3.5 h-3.5 text-verbit-primary"></i>
+                        <span id="feedStatusLabel" class="hidden md:inline">Alerts On</span>
+                    </button>
+
+                    <button id="themeToggleBtn" type="button" aria-label="Toggle light or dark mode"
+                        class="p-2.5 rounded-full bg-verbit-tint dark:bg-verbit-darkBorder/70 border border-verbit-soft/60 dark:border-verbit-darkBorder text-verbit-deep dark:text-verbit-soft hover:border-verbit-primary transition-colors">
+                        <i id="themeIcon" data-lucide="moon" class="w-4 h-4"></i>
+                    </button>
+
+                    <div
+                        class="flex items-center gap-2 pl-1.5 pr-3 py-1 rounded-full bg-verbit-deep text-white shadow-sm">
+                        <div class="w-7 h-7 rounded-full bg-verbit-primary flex items-center justify-center text-xs font-extrabold"
+                            id="userAvatarInitials">G</div>
+                        <span id="headerUsername" class="text-xs font-extrabold tracking-tight">Guzy</span>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- PAGE CONTENT -->
+        <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 pt-6 pb-28 lg:pb-12 space-y-8">
+
+            <!-- GREETING & SYNC BAR -->
+            <section class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+                <div>
+                    <h1 id="greetingHeading" class="text-2xl sm:text-3xl lg:text-4xl font-extrabold tracking-tight">
+                        Good evening, Guzy
+                    </h1>
+                    <p class="text-sm font-semibold text-verbit-deep/70 dark:text-verbit-soft/80 mt-1">
+                        Daily Mystery Vault claim: <span class="font-extrabold text-verbit-primary tabular-nums">$5.00
+                         
+                    </p>
+                </div>
+                <div
+                    class="inline-flex items-center gap-2 self-start md:self-auto px-4 py-2 rounded-2xl bg-verbit-white dark:bg-verbit-darkCard border border-verbit-soft/60 dark:border-verbit-darkBorder text-xs font-extrabold tabular-nums shadow-sm">
+                    <i data-lucide="refresh-cw" class="w-3.5 h-3.5 text-verbit-primary"></i>
+                    <span id="syncStatusText">Awaiting live sync</span>
+                </div>
+            </section>
+
+            <!-- 3 TOP RECORD CARDS (NO STREAK) -->
+            <section aria-label="Vault Records" class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                <article
+                    class="rounded-[28px] p-6 bg-gradient-to-br from-verbit-deep via-verbit-primary to-[#6738F5] text-white shadow-xl shadow-verbit-primary/20 flex flex-col justify-between min-h-[164px]">
+                    <div class="flex items-center justify-between">
+                        <div
+                            class="w-11 h-11 rounded-2xl bg-white/15 border border-white/20 flex items-center justify-center">
+                            <i data-lucide="badge-dollar-sign" class="w-5 h-5"></i>
+                        </div>
+                        <span
+                            class="px-3 py-1 rounded-full bg-white/15 border border-white/20 text-xs font-extrabold">Vault
+                            Total</span>
+                    </div>
+                    <div class="mt-6">
+                        <p class="text-xs font-bold uppercase tracking-wider text-white/80">Total Vault Claims</p>
+                        <p id="metricTotalUsd" class="text-3xl sm:text-4xl font-extrabold tabular-nums mt-1">$0.00</p>
+                        <p id="metricTotalNgn" class="text-xs font-bold text-verbit-tint/90 tabular-nums mt-0.5">₦0</p>
+                    </div>
+                </article>
+
+                <article
+                    class="rounded-[28px] p-6 bg-verbit-white dark:bg-verbit-darkCard border border-verbit-soft/70 dark:border-verbit-darkBorder shadow-sm flex flex-col justify-between min-h-[164px]">
+                    <div class="flex items-center justify-between">
+                        <div
+                            class="w-11 h-11 rounded-2xl bg-verbit-tint dark:bg-verbit-darkBorder text-verbit-primary flex items-center justify-center">
+                            <i data-lucide="package-check" class="w-5 h-5"></i>
+                        </div>
+                        <span
+                            class="px-3 py-1 rounded-full bg-verbit-tint dark:bg-verbit-darkBorder text-verbit-primary text-xs font-extrabold">All
+                            Time</span>
+                    </div>
+                    <div class="mt-6">
+                        <p
+                            class="text-xs font-bold uppercase tracking-wider text-verbit-deep/65 dark:text-verbit-soft/75">
+                            Boxes Opened</p>
+                        <p id="metricBoxesOpened" class="text-3xl sm:text-4xl font-extrabold tabular-nums mt-1">0</p>
+                        <p class="text-xs font-bold text-verbit-deep/65 dark:text-verbit-soft/75 mt-0.5">Individual
+                            $5.00 drops</p>
+                    </div>
+                </article>
+
+                <article
+                    class="rounded-[28px] p-6 bg-verbit-white dark:bg-verbit-darkCard border border-verbit-soft/70 dark:border-verbit-darkBorder shadow-sm flex flex-col justify-between min-h-[164px]">
+                    <div class="flex items-center justify-between">
+                        <div
+                            class="w-11 h-11 rounded-2xl bg-verbit-tint dark:bg-verbit-darkBorder text-verbit-deep dark:text-verbit-soft flex items-center justify-center">
+                            <i data-lucide="timer" class="w-5 h-5 text-verbit-primary"></i>
+                        </div>
+                        <span id="vaultStatusBadge"
+                            class="px-3 py-1 rounded-full bg-verbit-tint dark:bg-verbit-darkBorder text-verbit-primary text-xs font-extrabold">Ready
+                            to Claim</span>
+                    </div>
+                    <div class="mt-6">
+                        <p
+                            class="text-xs font-bold uppercase tracking-wider text-verbit-deep/65 dark:text-verbit-soft/75">
+                            Vault Status</p>
+                        <p id="vaultCountdown" class="text-3xl sm:text-4xl font-extrabold tabular-nums mt-1">Available
+                        </p>
+                        <p id="vaultCycleNote"
+                            class="text-xs font-bold text-verbit-deep/65 dark:text-verbit-soft/75 mt-0.5">1 claim every
+                            24 hours</p>
+                    </div>
+                </article>
+            </section>
+
+            <!-- VAULT DECK: 3 PICKABLE MYSTERY CRATES + REVEAL STAGE -->
+            <section aria-label="Mystery Vault Crates"
+                class="rounded-[32px] bg-gradient-to-br from-verbit-deep via-[#3D1893] to-verbit-primary text-white p-6 sm:p-10 shadow-2xl shadow-verbit-primary/20 relative overflow-hidden space-y-7">
+                <div
+                    class="pointer-events-none absolute -right-24 -top-24 w-72 h-72 rounded-full border border-verbit-soft/25">
+                </div>
+
+                <div class="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-4">
+                    <div>
+                        <div
+                            class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-white/15 border border-white/20 text-xs font-extrabold mb-2">
+                            <i data-lucide="sparkles" class="w-3.5 h-3.5 text-verbit-soft"></i>
+                            <span id="revealLabel">Daily Vault Drop</span>
+                        </div>
+                        <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight">Choose One Mystery Crate</h2>
+                        <p class="text-xs sm:text-sm font-bold text-verbit-tint/90 mt-1 tabular-nums">
+                            Every crate holds a different daily reveal and pays <span id="vaultRewardText">$5.00
+                                </span>.
+                        </p>
+                    </div>
+                    <div
+                        class="rounded-2xl bg-white/10 border border-white/20 px-4 py-3 text-left md:text-right tabular-nums">
+                        <p class="text-[10px] font-extrabold uppercase tracking-wider text-verbit-soft">Selected Crate
+                        </p>
+                        <p id="selectedCrateLabel" class="text-sm font-extrabold">Crate A</p>
+                    </div>
+                </div>
+
+                <!-- 3 Selectable Crates -->
+                <div class="relative z-10 grid grid-cols-1 sm:grid-cols-3 gap-4" role="radiogroup"
+                    aria-label="Select a mystery crate">
+                    <button type="button" data-crate="A" aria-checked="true" role="radio"
+                        class="crate-card text-left rounded-3xl p-5 bg-white/20 border-2 border-white transition-all flex flex-col justify-between min-h-[156px]">
+                        <div class="flex items-center justify-between">
+                            <span class="px-2.5 py-1 rounded-full bg-white/15 text-[11px] font-extrabold">CRATE A</span>
+                            <i data-lucide="gift" class="w-5 h-5 text-white"></i>
+                        </div>
+                        <div class="mt-6">
+                            <p class="text-base font-extrabold">Cipher Box</p>
+                            <p class="text-xs font-bold text-verbit-tint/85 mt-0.5 tabular-nums">$5.00</p>
+                        </div>
+                    </button>
+
+                    <button type="button" data-crate="B" aria-checked="false" role="radio"
+                        class="crate-card text-left rounded-3xl p-5 bg-white/10 border border-white/25 hover:bg-white/15 transition-all flex flex-col justify-between min-h-[156px]">
+                        <div class="flex items-center justify-between">
+                            <span class="px-2.5 py-1 rounded-full bg-white/15 text-[11px] font-extrabold">CRATE B</span>
+                            <i data-lucide="package" class="w-5 h-5 text-verbit-soft"></i>
+                        </div>
+                        <div class="mt-6">
+                            <p class="text-base font-extrabold">Pulse Box</p>
+                            <p class="text-xs font-bold text-verbit-tint/85 mt-0.5 tabular-nums">$5.00</p>
+                        </div>
+                    </button>
+
+                    <button type="button" data-crate="C" aria-checked="false" role="radio"
+                        class="crate-card text-left rounded-3xl p-5 bg-white/10 border border-white/25 hover:bg-white/15 transition-all flex flex-col justify-between min-h-[156px]">
+                        <div class="flex items-center justify-between">
+                            <span class="px-2.5 py-1 rounded-full bg-white/15 text-[11px] font-extrabold">CRATE C</span>
+                            <i data-lucide="gem" class="w-5 h-5 text-verbit-soft"></i>
+                        </div>
+                        <div class="mt-6">
+                            <p class="text-base font-extrabold">Prism Box</p>
+                            <p class="text-xs font-bold text-verbit-tint/85 mt-0.5 tabular-nums">$5.00</p>
+                        </div>
+                    </button>
+                </div>
+
+                <!-- Action Row -->
+                <div
+                    class="relative z-10 flex flex-col sm:flex-row items-center justify-between gap-4 pt-2 border-t border-white/15">
+                    <div id="claimFeedback"
+                        class="hidden w-full sm:w-auto flex-1 rounded-2xl px-4 py-3 text-xs font-extrabold bg-white/15 border border-white/25 text-white">
+                    </div>
+                    <div class="flex items-center gap-3 w-full sm:w-auto ml-auto">
+                        <div id="vaultEmblem"
+                            class="w-12 h-12 rounded-2xl bg-white/15 border border-white/30 flex items-center justify-center shrink-0">
+                            <i data-lucide="lock-open" class="w-5 h-5 text-white"></i>
+                        </div>
+                        <button id="claimVaultBtn" type="button"
+                            class="flex-1 sm:flex-initial px-8 py-4 rounded-full bg-white text-verbit-deep text-sm font-extrabold hover:bg-verbit-tint transition-all shadow-xl disabled:opacity-60 disabled:cursor-not-allowed">
+                            <span id="claimVaultLabel">Unlock Selected Crate ($5.00)</span>
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- MYSTERY CLAIM HISTORY TABLE -->
+            <section aria-labelledby="historyHeading"
+                class="rounded-3xl bg-verbit-white dark:bg-verbit-darkCard border border-verbit-soft/70 dark:border-verbit-darkBorder shadow-sm overflow-hidden">
+                <div class="px-6 py-5 border-b border-verbit-soft/40 dark:border-verbit-darkBorder">
+                    <h2 id="historyHeading" class="text-lg sm:text-xl font-extrabold tracking-tight">Mystery Claim
+                        History</h2>
+                    <p class="text-xs font-semibold text-verbit-deep/65 dark:text-verbit-soft/75 mt-0.5">
+                        Recorded vault claims converted at $1.
+                    </p>
+                </div>
+
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left border-collapse min-w-[680px]">
+                        <thead>
+                            <tr
+                                class="bg-verbit-tint/80 dark:bg-verbit-darkBorder/40 text-[11px] font-extrabold uppercase tracking-wider text-verbit-deep/75 dark:text-verbit-soft">
+                                <th class="py-3.5 px-6">Claim ID</th>
+                                <th class="py-3.5 px-4">Crate / Reveal</th>
+                                <th class="py-3.5 px-4">Reward (USD)</th>
+                                <th class="py-3.5 px-4">NGN (×1,000)</th>
+                                <th class="py-3.5 px-4">Status</th>
+                                <th class="py-3.5 px-6 text-right">Claimed At</th>
+                            </tr>
+                        </thead>
+                        <tbody id="vaultHistoryBody"
+                            class="divide-y divide-verbit-soft/30 dark:divide-verbit-darkBorder text-sm font-bold">
+                        </tbody>
+                    </table>
+                </div>
+
+                <div id="vaultHistoryEmpty" class="py-12 px-6 text-center">
+                    <div
+                        class="w-12 h-12 rounded-2xl bg-verbit-tint dark:bg-verbit-darkBorder text-verbit-primary flex items-center justify-center mx-auto mb-3">
+                        <i data-lucide="package-open" class="w-6 h-6"></i>
+                    </div>
+                    <p class="text-sm font-extrabold">No mystery box claims yet</p>
+                    <p class="text-xs font-semibold text-verbit-deep/65 dark:text-verbit-soft/75 mt-1">
+                        Claimed vault rewards from your account will appear here automatically.
+                    </p>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- FIXED BOTTOM NAVBAR (SMALL SCREENS) -->
+    <nav aria-label="Mobile Quick Navigation"
+        class="lg:hidden fixed bottom-0 inset-x-0 z-40 bg-verbit-white/95 dark:bg-verbit-darkCard/95 backdrop-blur-md border-t border-verbit-soft/60 dark:border-verbit-darkBorder px-2 py-2 shadow-2xl">
+        <div class="grid grid-cols-5 gap-1 max-w-xl mx-auto">
+            <a href="./index.html"
+                class="flex flex-col items-center justify-center py-1.5 rounded-2xl text-[11px] font-bold text-verbit-deep/75 dark:text-verbit-soft">
+                <i data-lucide="layout-dashboard" class="w-4 h-4 mb-0.5"></i>
+                <span>Home</span>
+            </a>
+            <a href="./snaps.html"
+                class="flex flex-col items-center justify-center py-1.5 rounded-2xl text-[11px] font-bold text-verbit-deep/75 dark:text-verbit-soft">
+                <i data-lucide="camera" class="w-4 h-4 mb-0.5"></i>
+                <span>Snaps</span>
+            </a>
+            <a href="./jobs.html"
+                class="flex flex-col items-center justify-center py-1.5 rounded-2xl text-[11px] font-bold text-verbit-deep/75 dark:text-verbit-soft">
+                <i data-lucide="laptop" class="w-4 h-4 mb-0.5"></i>
+                <span>Remote</span>
+            </a>
+            <a href="./mystery-box.html" aria-current="page"
+                class="flex flex-col items-center justify-center py-1.5 rounded-2xl text-[11px] font-extrabold bg-verbit-tint dark:bg-verbit-darkBorder text-verbit-primary">
+                <i data-lucide="vault" class="w-4 h-4 mb-0.5"></i>
+                <span>Vault</span>
+            </a>
+            <a href="./withdrawals.html"
+                class="flex flex-col items-center justify-center py-1.5 rounded-2xl text-[11px] font-bold text-verbit-deep/75 dark:text-verbit-soft">
+                <i data-lucide="wallet" class="w-4 h-4 mb-0.5"></i>
+                <span>Payout</span>
+            </a>
+        </div>
+    </nav>
+
+    <!-- AUTOMATIC PAYOUT POP-UP HOST -->
+    <div id="payoutToastHost" aria-live="polite" aria-atomic="false"
+        class="fixed top-20 right-4 z-50 w-[calc(100vw-2rem)] max-w-sm space-y-2.5 pointer-events-none"></div>
+
+    <script>
+        const USD_TO_NGN_RATE = 1000;
+        const DAILY_VAULT_REWARD_USD = 5;
+
+        // Live-ready state container (no hardcoded demo figures or claim rows)
+        window.VERBIT_VAULT_STATE = {
+            user: { name: 'Guzy', synced: false },
+            summary: { totalClaimedUsd: 0, boxesOpened: 0 },
+            vault: {
+                claimedToday: false,
+                nextClaimAt: null,
+                revealLabel: 'Daily Vault Drop',
+                rewardUsd: DAILY_VAULT_REWARD_USD,
+                selectedCrate: 'A',
+            },
+            history: [],         // { id, crate, theme, rewardUsd, status, claimedAt }
+            livePayoutFeed: [],  // { user, amountUsd, wallet }
+            alertsEnabled: true,
+        };
+
+        let isClaiming = false;
+
+        function formatUSD(v) {
+            return new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD', minimumFractionDigits: 2 }).format(Number(v) || 0);
+        }
+
+        function usdToNgn(v) {
+            return '₦' + new Intl.NumberFormat('en-NG', { maximumFractionDigits: 0 }).format((Number(v) || 0) * USD_TO_NGN_RATE);
+        }
+
+        function getGreeting() {
+            const h = new Date().getHours();
+            return h < 12 ? 'Good morning' : h < 18 ? 'Good afternoon' : 'Good evening';
+        }
+
+        function escapeHtml(str) {
+            return String(str ?? '')
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;');
+        }
+
+        function formatCountdown(nextClaimAt) {
+            if (!nextClaimAt) return null;
+            const targetMs = typeof nextClaimAt === 'number' ? nextClaimAt : Date.parse(nextClaimAt);
+            if (Number.isNaN(targetMs)) return null;
+            const diffSec = Math.floor((targetMs - Date.now()) / 1000);
+            if (diffSec <= 0) return null;
+            const hrs = String(Math.floor(diffSec / 3600)).padStart(2, '0');
+            const mins = String(Math.floor((diffSec % 3600) / 60)).padStart(2, '0');
+            const secs = String(diffSec % 60).padStart(2, '0');
+            return `${hrs}:${mins}:${secs}`;
+        }
+
+        function syncCrateSelection() {
+            const selected = window.VERBIT_VAULT_STATE.vault.selectedCrate || 'A';
+            document.getElementById('selectedCrateLabel').textContent = `Crate ${selected}`;
+            document.querySelectorAll('.crate-card').forEach((card) => {
+                const active = card.dataset.crate === selected;
+                card.setAttribute('aria-checked', String(active));
+                card.className = active
+                    ? 'crate-card text-left rounded-3xl p-5 bg-white/20 border-2 border-white transition-all flex flex-col justify-between min-h-[156px]'
+                    : 'crate-card text-left rounded-3xl p-5 bg-white/10 border border-white/25 hover:bg-white/15 transition-all flex flex-col justify-between min-h-[156px]';
+            });
+        }
+
+        document.querySelectorAll('.crate-card').forEach((card) => {
+            card.addEventListener('click', () => {
+                window.VERBIT_VAULT_STATE.vault.selectedCrate = card.dataset.crate;
+                syncCrateSelection();
+            });
+        });
+
+        function renderVaultPage(nextState = {}) {
+            const state = window.VERBIT_VAULT_STATE;
+            if (nextState.user) Object.assign(state.user, nextState.user);
+            if (nextState.summary) Object.assign(state.summary, nextState.summary);
+            if (nextState.vault) Object.assign(state.vault, nextState.vault);
+            if (Array.isArray(nextState.history)) state.history = nextState.history;
+
+            const displayName = (state.user.name || 'Guzy').trim();
+            document.getElementById('headerUsername').textContent = displayName;
+            document.getElementById('userAvatarInitials').textContent = displayName.charAt(0).toUpperCase() || 'V';
+            document.getElementById('greetingHeading').textContent = `${getGreeting()}, ${displayName}`;
+            document.getElementById('syncStatusText').textContent = state.user.synced ? 'Live account synced' : 'Awaiting live sync';
+
+            const totalUsd = Number(state.summary.totalClaimedUsd) || 0;
+            const boxesOpened = Number(state.summary.boxesOpened ?? state.history.length) || 0;
+            const rewardUsd = Number(state.vault.rewardUsd) || DAILY_VAULT_REWARD_USD;
+
+            document.getElementById('metricTotalUsd').textContent = formatUSD(totalUsd);
+            document.getElementById('metricTotalNgn').textContent = usdToNgn(totalUsd);
+            document.getElementById('metricBoxesOpened').textContent = String(boxesOpened);
+            document.getElementById('revealLabel').textContent = state.vault.revealLabel || 'Daily Vault Drop';
+            document.getElementById('vaultRewardText').textContent = `${formatUSD(rewardUsd)} (${usdToNgn(rewardUsd)})`;
+
+            syncCrateSelection();
+
+            const countdown = formatCountdown(state.vault.nextClaimAt);
+            const isLocked = Boolean(state.vault.claimedToday) || Boolean(countdown);
+
+            const statusBadge = document.getElementById('vaultStatusBadge');
+            const countdownEl = document.getElementById('vaultCountdown');
+            const claimBtn = document.getElementById('claimVaultBtn');
+            const claimLabel = document.getElementById('claimVaultLabel');
+
+            if (countdown) {
+                statusBadge.textContent = 'Claimed Today';
+                countdownEl.textContent = countdown;
+                claimBtn.disabled = true;
+                claimLabel.textContent = `Next Drop in ${countdown}`;
+            } else if (state.vault.claimedToday) {
+                statusBadge.textContent = 'Claimed Today';
+                countdownEl.textContent = 'Locked';
+                claimBtn.disabled = true;
+                claimLabel.textContent = 'Already Claimed Today';
+            } else {
+                statusBadge.textContent = 'Ready to Claim';
+                countdownEl.textContent = 'Available';
+                claimBtn.disabled = isClaiming;
+                claimLabel.textContent = isClaiming ? 'Unlocking Crate...' : `Unlock Selected Crate (${formatUSD(rewardUsd)})`;
+            }
+
+            document.getElementById('vaultCycleNote').textContent = isLocked ? 'Cooldown active' : '1 claim every 24 hours';
+
+            // History table
+            const tbody = document.getElementById('vaultHistoryBody');
+            const emptyEl = document.getElementById('vaultHistoryEmpty');
+            if (!state.history.length) {
+                tbody.innerHTML = '';
+                emptyEl.classList.remove('hidden');
+            } else {
+                emptyEl.classList.add('hidden');
+                tbody.innerHTML = state.history.map((row) => `
+          <tr class="hover:bg-verbit-tint/40 dark:hover:bg-verbit-darkBorder/25 transition-colors">
+            <td class="py-4 px-6 font-extrabold tabular-nums">${escapeHtml(row.id || '')}</td>
+            <td class="py-4 px-4">${escapeHtml(row.crate ? `Crate ${row.crate}` : (row.theme || 'Daily Vault Drop'))}</td>
+            <td class="py-4 px-4 tabular-nums font-extrabold">${formatUSD(row.rewardUsd ?? rewardUsd)}</td>
+            <td class="py-4 px-4 tabular-nums text-verbit-primary font-extrabold">${usdToNgn(row.rewardUsd ?? rewardUsd)}</td>
+            <td class="py-4 px-4">
+              <span class="inline-flex px-3 py-1 rounded-full text-xs font-extrabold bg-verbit-tint dark:bg-verbit-darkBorder text-verbit-primary">
+                ${escapeHtml(row.status || 'Claimed')}
+              </span>
+            </td>
+            <td class="py-4 px-6 text-right text-xs font-bold text-verbit-deep/70 dark:text-verbit-soft/75">${escapeHtml(row.claimedAt || '')}</td>
+          </tr>
+        `).join('');
+            }
+
+            lucide.createIcons();
+        }
+
+        window.renderVaultPage = renderVaultPage;
+
+        const claimFeedback = document.getElementById('claimFeedback');
+        document.getElementById('claimVaultBtn').addEventListener('click', async () => {
+            const state = window.VERBIT_VAULT_STATE;
+            if (isClaiming || state.vault.claimedToday || formatCountdown(state.vault.nextClaimAt)) return;
+
+            const emblem = document.getElementById('vaultEmblem');
+            emblem.classList.remove('vault-unlock-anim');
+            void emblem.offsetWidth;
+            emblem.classList.add('vault-unlock-anim');
+
+            isClaiming = true;
+            claimFeedback.classList.add('hidden');
+            renderVaultPage();
+
+            try {
+                const payload = {
+                    crate: state.vault.selectedCrate || 'A',
+                    rewardUsd: Number(state.vault.rewardUsd) || DAILY_VAULT_REWARD_USD,
+                };
+                if (typeof window.onMysteryBoxClaim === 'function') {
+                    await window.onMysteryBoxClaim(payload);
+                    claimFeedback.textContent = `Crate ${payload.crate} claim confirmed by server. Balances will sync shortly.`;
+                } else {
+                    claimFeedback.textContent = `Crate ${payload.crate} selected. Connect window.onMysteryBoxClaim to persist your $5.00 claim.`;
+                }
+                claimFeedback.classList.remove('hidden');
+            } catch (err) {
+                claimFeedback.textContent = err?.message || 'Unable to unlock crate right now.';
+                claimFeedback.classList.remove('hidden');
+            } finally {
+                isClaiming = false;
+                renderVaultPage();
+            }
+        });
+
+        setInterval(() => {
+            if (window.VERBIT_VAULT_STATE.vault.nextClaimAt) {
+                renderVaultPage();
+            }
+        }, 1000);
+
+        // Payout Pop-Up Toast Feed
+        function pushPayoutToast({ user, amountUsd, wallet }) {
+            if (!window.VERBIT_VAULT_STATE.alertsEnabled || !user || !amountUsd) return;
+            const host = document.getElementById('payoutToastHost');
+            const toast = document.createElement('div');
+            const walletText = wallet ? ` from ${escapeHtml(wallet)}` : '';
+
+            toast.className = 'toast-enter pointer-events-auto rounded-2xl bg-verbit-deep text-white border border-verbit-soft/40 px-4 py-3.5 shadow-2xl flex items-center gap-3';
+            toast.innerHTML = `
+        <div class="w-9 h-9 rounded-xl bg-verbit-primary flex items-center justify-center shrink-0">
+          <i data-lucide="arrow-up-right" class="w-4 h-4 text-white"></i>
+        </div>
+        <div class="min-w-0 flex-1">
+          <p class="text-xs font-extrabold leading-snug truncate">${escapeHtml(user)} withdrew ${formatUSD(amountUsd)}${walletText}</p>
+          <p class="text-[11px] font-bold text-verbit-soft tabular-nums">${usdToNgn(amountUsd)} • Live Payout</p>
+        </div>
+        <button type="button" aria-label="Dismiss notification" class="text-white/70 hover:text-white p-1">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      `;
+
+            const removeToast = () => toast.remove();
+            toast.querySelector('button').addEventListener('click', removeToast);
+            host.prepend(toast);
+            lucide.createIcons();
+
+            let timer = setTimeout(removeToast, 5000);
+            toast.addEventListener('mouseenter', () => clearTimeout(timer));
+            toast.addEventListener('mouseleave', () => { timer = setTimeout(removeToast, 2500); });
+            while (host.children.length > 3) host.lastElementChild.remove();
+        }
+
+        window.pushPayoutToast = pushPayoutToast;
+
+        function consumePayoutQueue() {
+            const queue = window.VERBIT_VAULT_STATE.livePayoutFeed;
+            if (!Array.isArray(queue) || !queue.length) return;
+            while (queue.length) pushPayoutToast(queue.shift());
+        }
+
+        // Theme & alerts toggles
+        const root = document.documentElement;
+        const themeIcon = document.getElementById('themeIcon');
+        function applyTheme(mode) {
+            const isDark = mode === 'dark';
+            root.classList.toggle('dark', isDark);
+            localStorage.setItem('verbit_theme', isDark ? 'dark' : 'light');
+            themeIcon.setAttribute('data-lucide', isDark ? 'sun' : 'moon');
+            lucide.createIcons();
+        }
+        applyTheme(localStorage.getItem('verbit_theme') || 'light');
+        document.getElementById('themeToggleBtn').addEventListener('click', () => {
+            applyTheme(root.classList.contains('dark') ? 'light' : 'dark');
+        });
+
+        const feedStatusLabel = document.getElementById('feedStatusLabel');
+        document.getElementById('feedToggleBtn').addEventListener('click', () => {
+            window.VERBIT_VAULT_STATE.alertsEnabled = !window.VERBIT_VAULT_STATE.alertsEnabled;
+            feedStatusLabel.textContent = window.VERBIT_VAULT_STATE.alertsEnabled ? 'Alerts On' : 'Alerts Off';
+        });
+
+        // Mobile drawer
+        const sideNavbar = document.getElementById('sideNavbar');
+        const sidebarBackdrop = document.getElementById('sidebarBackdrop');
+        document.getElementById('openDrawerBtn').addEventListener('click', () => {
+            sideNavbar.classList.remove('-translate-x-full');
+            sidebarBackdrop.classList.remove('hidden');
+        });
+        const closeDrawer = () => {
+            sideNavbar.classList.add('-translate-x-full');
+            sidebarBackdrop.classList.add('hidden');
+        };
+        document.getElementById('closeDrawerBtn').addEventListener('click', closeDrawer);
+        sidebarBackdrop.addEventListener('click', closeDrawer);
+
+        document.getElementById('logoutBtn').addEventListener('click', () => {
+            window.location.href = '../auth/login.html';
+        });
+
+        lucide.createIcons();
+        renderVaultPage();
+        setInterval(consumePayoutQueue, 1200);
+    </script>
+</body>
+
+</html>

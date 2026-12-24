@@ -1,0 +1,539 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>VERBIT — Unlock Your Workspace</title>
+
+    <!-- Google Fonts: Bold Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap"
+        rel="stylesheet" />
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+                    },
+                    colors: {
+                        verbit: {
+                            primary: '#8055FF',
+                            deep: '#5425B8',
+                            soft: '#C4A7FF',
+                            tint: '#F3EEFF',
+                            white: '#FFFFFF',
+                            darkCanvas: '#0D091A',
+                            darkCard: '#191230',
+                            darkBorder: '#31235A',
+                        },
+                    },
+                },
+            },
+        };
+    </script>
+
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <style>
+        .tabular-nums {
+            font-variant-numeric: tabular-nums;
+        }
+
+        @keyframes modal-in {
+            from {
+                opacity: 0;
+                transform: translateY(12px) scale(0.97);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        .modal-enter {
+            animation: modal-in 0.25s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .modal-enter {
+                animation: none;
+            }
+        }
+    </style>
+</head>
+
+<body
+    class="bg-verbit-tint dark:bg-verbit-darkCanvas text-verbit-deep dark:text-white font-sans font-semibold antialiased selection:bg-verbit-primary selection:text-white min-h-screen flex flex-col">
+
+    <!-- TOP HEADER -->
+    <header
+        class="sticky top-0 z-30 bg-verbit-white/90 dark:bg-verbit-darkCard/90 backdrop-blur-md border-b border-verbit-soft/50 dark:border-verbit-darkBorder px-4 sm:px-6 lg:px-8 py-3.5">
+        <div class="max-w-5xl mx-auto flex items-center justify-between gap-3">
+            <a href="../dashboard/index.html" class="flex items-center gap-2.5 sm:gap-3">
+                <div
+                    class="w-10 h-10 rounded-2xl bg-gradient-to-br from-verbit-primary to-verbit-deep flex items-center justify-center text-white shadow-lg shadow-verbit-primary/25 shrink-0">
+                    <i data-lucide="zap" class="w-5 h-5 fill-white"></i>
+                </div>
+                <div>
+                    <span class="text-lg sm:text-xl font-extrabold tracking-tight block leading-none">VERBIT</span>
+                    <span
+                        class="text-[10px] sm:text-[11px] font-bold text-verbit-primary tracking-wider uppercase">Workspace
+                        Access</span>
+                </div>
+            </a>
+
+            <div class="flex items-center gap-2 sm:gap-3">
+                <a href="../dashboard/index.html"
+                    class="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-verbit-tint dark:bg-verbit-darkBorder/70 border border-verbit-soft/60 dark:border-verbit-darkBorder text-xs font-extrabold hover:border-verbit-primary transition-colors">
+                    <i data-lucide="arrow-left" class="w-3.5 h-3.5"></i>
+                    Back to Dashboard
+                </a>
+
+                <button id="themeToggleBtn" type="button" aria-label="Toggle light or dark mode"
+                    class="p-2.5 rounded-full bg-verbit-tint dark:bg-verbit-darkBorder/70 border border-verbit-soft/60 dark:border-verbit-darkBorder text-verbit-deep dark:text-verbit-soft hover:border-verbit-primary transition-colors">
+                    <i id="themeIcon" data-lucide="moon" class="w-4 h-4"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- MAIN CONTENT -->
+    <main class="flex-1 max-w-5xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-10 space-y-6">
+
+        <!-- HERO BANNER -->
+        <section
+            class="rounded-[28px] bg-gradient-to-br from-verbit-deep via-verbit-primary to-[#6738F5] text-white p-6 sm:p-8 shadow-xl shadow-verbit-primary/20 relative overflow-hidden">
+            <div class="pointer-events-none absolute -right-16 -top-16 w-56 h-56 rounded-full bg-white/10"></div>
+            <div class="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-5">
+                <div class="space-y-2 max-w-2xl">
+                    <span
+                        class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/15 border border-white/25 text-[11px] font-extrabold uppercase tracking-wider">
+                        <i data-lucide="lock-open" class="w-3.5 h-3.5"></i>
+                        One-Time Activation
+                    </span>
+                    <h1 class="text-2xl sm:text-3xl lg:text-4xl font-extrabold tracking-tight leading-tight">
+                        Unlock Your VERBIT Workspace
+                    </h1>
+                    <p class="text-xs sm:text-sm font-semibold text-verbit-tint/90 leading-relaxed">
+                        Transfer to the official bank account below and upload your receipt to activate full access to
+                        Snaps, Remote Jobs, Reply Partner, and Payouts.
+                    </p>
+                </div>
+
+                <div
+                    class="rounded-2xl bg-white/15 backdrop-blur-sm border border-white/25 px-5 py-4 self-start md:self-auto shrink-0 tabular-nums">
+                    <p class="text-[11px] font-bold uppercase tracking-wider text-verbit-tint/90">Activation Fee</p>
+                    <p id="feeAmountDisplay" class="text-2xl sm:text-3xl font-extrabold mt-0.5">—</p>
+                    <p id="feeUsdDisplay" class="text-xs font-bold text-verbit-tint/85 mt-0.5">Awaiting live sync</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- IMPORTANT PAYMENT WARNING (NO OPAY) -->
+        <section role="alert"
+            class="rounded-3xl bg-red-50 dark:bg-red-950/40 border-2 border-red-300 dark:border-red-800 p-5 sm:p-6 shadow-sm">
+            <div class="flex items-start gap-3.5">
+                <div
+                    class="w-11 h-11 rounded-2xl bg-red-600 text-white flex items-center justify-center shrink-0 mt-0.5">
+                    <i data-lucide="alert-triangle" class="w-6 h-6"></i>
+                </div>
+                <div class="space-y-2">
+                    <h2
+                        class="text-sm sm:text-base font-extrabold text-red-700 dark:text-red-300 uppercase tracking-wide">
+                        Important Payment Warning — Please Read Before Transferring
+                    </h2>
+                    <ul class="space-y-1.5 text-xs sm:text-sm font-bold text-red-900 dark:text-red-200 list-disc pl-4">
+                        <li><span class="underline decoration-2">Do NOT use OPay</span> for this transaction — transfers
+                            from OPay may fail, delay verification, or be rejected.</li>
+                        <li>Use a standard commercial bank app or supported mobile banking channel for instant
+                            confirmation.</li>
+                        <li>Transfer the <strong>exact activation amount</strong> shown above. Avoid sending from a
+                            third-party account with a different name.</li>
+                        <li>Do not upload duplicate, edited, or fake receipts — accounts submitting invalid proofs will
+                            be locked.</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- 2-COLUMN RESPONSIVE GRID -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+
+            <!-- LEFT: OFFICIAL BANK ACCOUNT DETAILS -->
+            <section aria-labelledby="bankHeading"
+                class="lg:col-span-6 rounded-[28px] bg-verbit-white dark:bg-verbit-darkCard border border-verbit-soft/70 dark:border-verbit-darkBorder p-6 sm:p-7 shadow-sm space-y-5">
+                <div
+                    class="flex items-center justify-between gap-3 pb-4 border-b border-verbit-soft/40 dark:border-verbit-darkBorder">
+                    <div class="flex items-center gap-3">
+                        <div
+                            class="w-11 h-11 rounded-2xl bg-verbit-tint dark:bg-verbit-darkBorder text-verbit-primary flex items-center justify-center shrink-0">
+                            <i data-lucide="landmark" class="w-5 h-5"></i>
+                        </div>
+                        <div>
+                            <h2 id="bankHeading" class="text-lg font-extrabold tracking-tight">Bank Account Details</h2>
+                            <p class="text-xs font-semibold text-verbit-deep/65 dark:text-verbit-soft/75">Tap any copy
+                                button to copy instantly</p>
+                        </div>
+                    </div>
+                    <span
+                        class="px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 dark:bg-emerald-950/60 dark:text-emerald-300 text-[11px] font-extrabold shrink-0">Official</span>
+                </div>
+
+                <div class="space-y-3.5">
+                    <!-- Account Number -->
+                    <div
+                        class="rounded-2xl p-4 bg-verbit-tint/75 dark:bg-verbit-darkCanvas border border-verbit-soft/60 dark:border-verbit-darkBorder flex items-center justify-between gap-3">
+                        <div class="min-w-0">
+                            <p
+                                class="text-[11px] font-extrabold uppercase tracking-wider text-verbit-deep/60 dark:text-verbit-soft/70">
+                                Account Number</p>
+                            <p id="bankAccountNumber"
+                                class="text-xl sm:text-2xl font-extrabold tracking-wider tabular-nums mt-0.5 truncate">—
+                            </p>
+                        </div>
+                        <button type="button" data-copy-target="bankAccountNumber"
+                            class="copy-btn inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-verbit-primary text-white text-xs font-extrabold hover:bg-verbit-deep transition-colors shrink-0">
+                            <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+                            <span>Copy</span>
+                        </button>
+                    </div>
+
+                    <!-- Account Name -->
+                    <div
+                        class="rounded-2xl p-4 bg-verbit-tint/75 dark:bg-verbit-darkCanvas border border-verbit-soft/60 dark:border-verbit-darkBorder flex items-center justify-between gap-3">
+                        <div class="min-w-0">
+                            <p
+                                class="text-[11px] font-extrabold uppercase tracking-wider text-verbit-deep/60 dark:text-verbit-soft/70">
+                                Account Name</p>
+                            <p id="bankAccountName" class="text-sm sm:text-base font-extrabold mt-0.5 break-words">—</p>
+                        </div>
+                        <button type="button" data-copy-target="bankAccountName"
+                            class="copy-btn inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-verbit-white dark:bg-verbit-darkCard border border-verbit-soft/80 dark:border-verbit-darkBorder text-xs font-extrabold hover:border-verbit-primary transition-colors shrink-0">
+                            <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+                            <span>Copy</span>
+                        </button>
+                    </div>
+
+                    <!-- Bank Name -->
+                    <div
+                        class="rounded-2xl p-4 bg-verbit-tint/75 dark:bg-verbit-darkCanvas border border-verbit-soft/60 dark:border-verbit-darkBorder flex items-center justify-between gap-3">
+                        <div class="min-w-0">
+                            <p
+                                class="text-[11px] font-extrabold uppercase tracking-wider text-verbit-deep/60 dark:text-verbit-soft/70">
+                                Bank Name</p>
+                            <p id="bankName" class="text-sm sm:text-base font-extrabold mt-0.5 break-words">—</p>
+                        </div>
+                        <button type="button" data-copy-target="bankName"
+                            class="copy-btn inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-verbit-white dark:bg-verbit-darkCard border border-verbit-soft/80 dark:border-verbit-darkBorder text-xs font-extrabold hover:border-verbit-primary transition-colors shrink-0">
+                            <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+                            <span>Copy</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Mini Steps -->
+                <div class="pt-2 space-y-2 text-xs font-bold text-verbit-deep/75 dark:text-verbit-soft/80">
+                    <p class="flex items-center gap-2"><span
+                            class="w-5 h-5 rounded-full bg-verbit-primary text-white text-[10px] font-extrabold flex items-center justify-center shrink-0">1</span>
+                        Copy the account details above.</p>
+                    <p class="flex items-center gap-2"><span
+                            class="w-5 h-5 rounded-full bg-verbit-primary text-white text-[10px] font-extrabold flex items-center justify-center shrink-0">2</span>
+                        Send the exact fee (no OPay transfers).</p>
+                    <p class="flex items-center gap-2"><span
+                            class="w-5 h-5 rounded-full bg-verbit-primary text-white text-[10px] font-extrabold flex items-center justify-center shrink-0">3</span>
+                        Upload your receipt on the right and confirm.</p>
+                </div>
+            </section>
+
+            <!-- RIGHT: CONFIRM PAYMENT & UPLOAD PROOF -->
+            <section aria-labelledby="proofHeading"
+                class="lg:col-span-6 rounded-[28px] bg-verbit-white dark:bg-verbit-darkCard border border-verbit-soft/70 dark:border-verbit-darkBorder p-6 sm:p-7 shadow-sm space-y-5">
+                <div class="flex items-center gap-3 pb-4 border-b border-verbit-soft/40 dark:border-verbit-darkBorder">
+                    <div
+                        class="w-11 h-11 rounded-2xl bg-verbit-tint dark:bg-verbit-darkBorder text-verbit-primary flex items-center justify-center shrink-0">
+                        <i data-lucide="receipt-text" class="w-5 h-5"></i>
+                    </div>
+                    <div>
+                        <h2 id="proofHeading" class="text-lg font-extrabold tracking-tight">Submit Payment Proof</h2>
+                        <p class="text-xs font-semibold text-verbit-deep/65 dark:text-verbit-soft/75">Verification
+                            usually takes a few minutes</p>
+                    </div>
+                </div>
+
+                <form id="unlockForm" novalidate class="space-y-4">
+                    <div>
+                        <label for="senderNameInput"
+                            class="block text-xs font-extrabold uppercase tracking-wider mb-1.5">Sender Account
+                            Name</label>
+                        <input id="senderNameInput" type="text" placeholder="Name on the bank account you paid from"
+                            class="w-full rounded-2xl px-4 py-3 text-sm font-semibold bg-verbit-tint/60 dark:bg-verbit-darkCanvas border border-verbit-soft/70 dark:border-verbit-darkBorder focus:outline-none focus:border-verbit-primary focus:ring-2 focus:ring-verbit-primary/20" />
+                        <p id="senderNameError"
+                            class="hidden mt-1 text-xs font-extrabold text-red-600 dark:text-red-400"></p>
+                    </div>
+
+                    <div>
+                        <label for="senderBankInput"
+                            class="block text-xs font-extrabold uppercase tracking-wider mb-1.5">Sender Bank (Not
+                            OPay)</label>
+                        <input id="senderBankInput" type="text" placeholder="e.g. GTBank, Access Bank, Zenith"
+                            class="w-full rounded-2xl px-4 py-3 text-sm font-semibold bg-verbit-tint/60 dark:bg-verbit-darkCanvas border border-verbit-soft/70 dark:border-verbit-darkBorder focus:outline-none focus:border-verbit-primary focus:ring-2 focus:ring-verbit-primary/20" />
+                        <p id="senderBankError"
+                            class="hidden mt-1 text-xs font-extrabold text-red-600 dark:text-red-400"></p>
+                    </div>
+
+                    <!-- Upload Receipt -->
+                    <div>
+                        <label class="block text-xs font-extrabold uppercase tracking-wider mb-1.5">Upload Transfer
+                            Receipt</label>
+                        <label for="receiptInput"
+                            class="flex flex-col items-center justify-center rounded-2xl border-2 border-dashed border-verbit-soft dark:border-verbit-darkBorder bg-verbit-tint/50 dark:bg-verbit-darkCanvas/60 hover:border-verbit-primary transition-colors p-5 cursor-pointer text-center">
+                            <input id="receiptInput" type="file"
+                                accept="image/jpeg,image/png,image/webp,application/pdf" class="sr-only" />
+                            <div id="receiptEmpty" class="space-y-1.5">
+                                <i data-lucide="upload-cloud" class="w-7 h-7 text-verbit-primary mx-auto"></i>
+                                <p class="text-xs sm:text-sm font-extrabold">Tap to upload receipt screenshot</p>
+                                <p class="text-[11px] font-semibold text-verbit-deep/65 dark:text-verbit-soft/75">JPG,
+                                    PNG, WEBP, or PDF • Max 5MB</p>
+                            </div>
+                            <div id="receiptSelected"
+                                class="hidden items-center gap-2 text-xs font-extrabold text-verbit-primary">
+                                <i data-lucide="file-check" class="w-4 h-4 shrink-0"></i>
+                                <span id="receiptFileName" class="truncate max-w-[220px]"></span>
+                            </div>
+                        </label>
+                        <p id="receiptError" class="hidden mt-1 text-xs font-extrabold text-red-600 dark:text-red-400">
+                        </p>
+                    </div>
+
+                    <label
+                        class="flex items-start gap-2.5 text-xs font-bold text-verbit-deep/80 dark:text-verbit-soft cursor-pointer">
+                        <input id="confirmNoOpay" type="checkbox" class="mt-0.5 w-4 h-4 accent-[#8055FF] shrink-0" />
+                        <span>I confirm I did <strong>not</strong> use OPay and transferred the exact required
+                            amount.</span>
+                    </label>
+                    <p id="confirmError" class="hidden text-xs font-extrabold text-red-600 dark:text-red-400"></p>
+
+                    <button id="submitProofBtn" type="submit"
+                        class="w-full py-3.5 px-6 rounded-full bg-verbit-primary hover:bg-verbit-deep text-white text-sm font-extrabold transition-colors shadow-lg shadow-verbit-primary/25 flex items-center justify-center gap-2 disabled:opacity-60 disabled:cursor-not-allowed">
+                        <i data-lucide="shield-check" class="w-4 h-4"></i>
+                        <span id="submitProofLabel">I Have Paid — Unlock Workspace</span>
+                    </button>
+                </form>
+            </section>
+        </div>
+    </main>
+
+    <!-- SUCCESS MODAL -->
+    <div id="unlockSuccessModal" role="dialog" aria-modal="true" aria-labelledby="unlockModalTitle"
+        class="hidden fixed inset-0 z-50 bg-verbit-darkCanvas/70 backdrop-blur-sm flex items-center justify-center p-4">
+        <div
+            class="modal-enter w-full max-w-sm rounded-[28px] bg-verbit-white dark:bg-verbit-darkCard border border-verbit-soft/70 dark:border-verbit-darkBorder p-7 sm:p-8 shadow-2xl text-center space-y-5">
+            <div class="w-20 h-20 mx-auto rounded-full bg-emerald-500/15 flex items-center justify-center">
+                <div
+                    class="w-14 h-14 rounded-full bg-emerald-500 text-white flex items-center justify-center shadow-lg shadow-emerald-500/30">
+                    <i data-lucide="check" class="w-8 h-8 stroke-[3]"></i>
+                </div>
+            </div>
+            <div class="space-y-1.5">
+                <h3 id="unlockModalTitle" class="text-2xl font-extrabold">Proof Submitted</h3>
+                <p class="text-sm font-bold text-verbit-deep/80 dark:text-verbit-soft leading-relaxed">
+                    Your workspace activation receipt has been received and is pending verification.
+                </p>
+            </div>
+            <button id="unlockModalOkBtn" type="button"
+                class="w-full py-3.5 px-6 rounded-2xl bg-verbit-primary hover:bg-verbit-deep text-white text-sm font-extrabold transition-colors shadow-lg shadow-verbit-primary/25">
+                OK
+            </button>
+        </div>
+    </div>
+
+    <!-- COPY TOAST -->
+    <div id="copyToast" aria-live="polite"
+        class="hidden fixed bottom-5 left-1/2 -translate-x-1/2 z-50 px-5 py-2.5 rounded-full bg-verbit-deep text-white text-xs font-extrabold shadow-xl">
+        Copied to clipboard
+    </div>
+
+    <script>
+        const USD_TO_NGN_RATE = 1000;
+        const MAX_RECEIPT_BYTES = 5 * 1024 * 1024;
+
+        // Bind live account details & fee from backend/Firestore via window.renderUnlockPage(...)
+        window.VERBIT_UNLOCK_STATE = {
+            feeUsd: null,
+            feeNgn: null,
+            bank: {
+                accountNumber: '',
+                accountName: '',
+                bankName: '',
+            },
+        };
+
+        function renderUnlockPage(nextState = {}) {
+            const state = window.VERBIT_UNLOCK_STATE;
+            if (nextState.feeUsd !== undefined) state.feeUsd = nextState.feeUsd;
+            if (nextState.feeNgn !== undefined) state.feeNgn = nextState.feeNgn;
+            if (nextState.bank) Object.assign(state.bank, nextState.bank);
+
+            const ngn = state.feeNgn ?? (state.feeUsd ? state.feeUsd * USD_TO_NGN_RATE : null);
+            document.getElementById('feeAmountDisplay').textContent = ngn !== null
+                ? '₦' + new Intl.NumberFormat('en-NG', { maximumFractionDigits: 0 }).format(ngn)
+                : '—';
+            document.getElementById('feeUsdDisplay').textContent = state.feeUsd !== null
+                ? `$${Number(state.feeUsd).toFixed(2)} USD • $1 = ₦1,000`
+                : 'Awaiting live sync';
+
+            document.getElementById('bankAccountNumber').textContent = state.bank.accountNumber || 'Not configured yet';
+            document.getElementById('bankAccountName').textContent = state.bank.accountName || 'Not configured yet';
+            document.getElementById('bankName').textContent = state.bank.bankName || 'Not configured yet';
+        }
+        window.renderUnlockPage = renderUnlockPage;
+
+        // Copy buttons
+        const copyToast = document.getElementById('copyToast');
+        let toastTimer = null;
+        function showToast(msg) {
+            copyToast.textContent = msg;
+            copyToast.classList.remove('hidden');
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => copyToast.classList.add('hidden'), 2200);
+        }
+
+        document.querySelectorAll('.copy-btn').forEach((btn) => {
+            btn.addEventListener('click', async () => {
+                const text = document.getElementById(btn.dataset.copyTarget).textContent.trim();
+                if (!text || text === '—' || text === 'Not configured yet') {
+                    showToast('Account detail not available yet');
+                    return;
+                }
+                try {
+                    await navigator.clipboard.writeText(text);
+                    showToast(`Copied: ${text}`);
+                } catch {
+                    showToast('Copy failed — select and copy manually');
+                }
+            });
+        });
+
+        // Receipt upload preview
+        const receiptInput = document.getElementById('receiptInput');
+        const receiptEmpty = document.getElementById('receiptEmpty');
+        const receiptSelected = document.getElementById('receiptSelected');
+        const receiptFileName = document.getElementById('receiptFileName');
+        const receiptError = document.getElementById('receiptError');
+        let selectedReceipt = null;
+
+        receiptInput.addEventListener('change', (e) => {
+            receiptError.classList.add('hidden');
+            const file = e.target.files?.[0];
+            if (!file) return;
+            if (file.size > MAX_RECEIPT_BYTES) {
+                selectedReceipt = null;
+                receiptError.textContent = 'File exceeds the 5MB limit.';
+                receiptError.classList.remove('hidden');
+                return;
+            }
+            selectedReceipt = file;
+            receiptFileName.textContent = file.name;
+            receiptEmpty.classList.add('hidden');
+            receiptSelected.classList.remove('hidden');
+            receiptSelected.classList.add('flex');
+        });
+
+        // Form validation & submit hook
+        const unlockSuccessModal = document.getElementById('unlockSuccessModal');
+        document.getElementById('unlockForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const senderName = document.getElementById('senderNameInput').value.trim();
+            const senderBank = document.getElementById('senderBankInput').value.trim();
+            const confirmed = document.getElementById('confirmNoOpay').checked;
+
+            const errName = document.getElementById('senderNameError');
+            const errBank = document.getElementById('senderBankError');
+            const errConfirm = document.getElementById('confirmError');
+            [errName, errBank, receiptError, errConfirm].forEach((el) => el.classList.add('hidden'));
+
+            let valid = true;
+            if (senderName.length < 3) {
+                errName.textContent = 'Enter the sender account name.';
+                errName.classList.remove('hidden');
+                valid = false;
+            }
+            if (!senderBank) {
+                errBank.textContent = 'Enter the bank name you transferred from.';
+                errBank.classList.remove('hidden');
+                valid = false;
+            } else if (/opay/i.test(senderBank)) {
+                errBank.textContent = 'OPay transfers are not accepted. Please use another bank.';
+                errBank.classList.remove('hidden');
+                valid = false;
+            }
+            if (!selectedReceipt) {
+                receiptError.textContent = 'Please upload your transfer receipt screenshot.';
+                receiptError.classList.remove('hidden');
+                valid = false;
+            }
+            if (!confirmed) {
+                errConfirm.textContent = 'Please confirm you did not use OPay.';
+                errConfirm.classList.remove('hidden');
+                valid = false;
+            }
+            if (!valid) return;
+
+            const btn = document.getElementById('submitProofBtn');
+            const label = document.getElementById('submitProofLabel');
+            btn.disabled = true;
+            label.textContent = 'Submitting...';
+
+            try {
+                if (typeof window.onUnlockProofSubmit === 'function') {
+                    await window.onUnlockProofSubmit({ senderName, senderBank, receiptFile: selectedReceipt });
+                }
+                unlockSuccessModal.classList.remove('hidden');
+                e.target.reset();
+                selectedReceipt = null;
+                receiptSelected.classList.add('hidden');
+                receiptSelected.classList.remove('flex');
+                receiptEmpty.classList.remove('hidden');
+            } catch (err) {
+                errConfirm.textContent = err?.message || 'Submission failed. Please try again.';
+                errConfirm.classList.remove('hidden');
+            } finally {
+                btn.disabled = false;
+                label.textContent = 'I Have Paid — Unlock Workspace';
+            }
+        });
+
+        document.getElementById('unlockModalOkBtn').addEventListener('click', () => {
+            unlockSuccessModal.classList.add('hidden');
+        });
+
+        // Theme Toggle
+        const root = document.documentElement;
+        const themeIcon = document.getElementById('themeIcon');
+        function applyTheme(mode) {
+            const isDark = mode === 'dark';
+            root.classList.toggle('dark', isDark);
+            localStorage.setItem('verbit_theme', isDark ? 'dark' : 'light');
+            themeIcon.setAttribute('data-lucide', isDark ? 'sun' : 'moon');
+            lucide.createIcons();
+        }
+        applyTheme(localStorage.getItem('verbit_theme') || 'light');
+        document.getElementById('themeToggleBtn').addEventListener('click', () => {
+            applyTheme(root.classList.contains('dark') ? 'light' : 'dark');
+        });
+
+        lucide.createIcons();
+        renderUnlockPage();
+    </script>
+</body>
+
+</html>

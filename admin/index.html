@@ -1,0 +1,1238 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>VERBIT Admin — Operations Panel</title>
+
+    <!-- Google Fonts: Bold Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap"
+        rel="stylesheet" />
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+                    },
+                },
+            },
+        };
+    </script>
+
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <style>
+        .tabular-nums {
+            font-variant-numeric: tabular-nums;
+        }
+    </style>
+</head>
+
+<body
+    class="bg-[#F7F7F7] text-black font-sans font-semibold antialiased selection:bg-black selection:text-white min-h-screen">
+
+    <!-- MOBILE SIDEBAR BACKDROP -->
+    <div id="sidebarBackdrop" class="fixed inset-0 z-40 bg-black/50 hidden lg:hidden" aria-hidden="true"></div>
+
+    <!-- SIDE NAVBAR (8 CORE SECTIONS) -->
+    <aside id="sideNavbar" aria-label="Admin Navigation"
+        class="fixed top-0 left-0 z-50 h-screen w-72 -translate-x-full lg:translate-x-0 transition-transform duration-200 bg-white border-r border-[#E5E5E5] flex flex-col justify-between px-4 py-6">
+        <div class="space-y-6 overflow-y-auto">
+            <div class="flex items-center justify-between px-2">
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 bg-black text-white flex items-center justify-center font-extrabold text-sm">V
+                    </div>
+                    <div>
+                        <span class="text-lg font-extrabold tracking-tight block leading-none">VERBIT ADMIN</span>
+                        <span class="text-[11px] font-bold uppercase tracking-wider text-[#555555]">Operations</span>
+                    </div>
+                </div>
+                <button id="closeDrawerBtn" type="button" aria-label="Close navigation"
+                    class="lg:hidden p-2 border border-[#E5E5E5]">
+                    <i data-lucide="x" class="w-4 h-4"></i>
+                </button>
+            </div>
+
+            <nav id="adminNav" class="space-y-1" aria-label="Admin modules">
+                <button type="button" data-section="overview" aria-current="page"
+                    class="nav-link w-full flex items-center gap-3 px-3.5 py-3 text-sm font-extrabold bg-black text-white text-left">
+                    <i data-lucide="shield" class="w-4 h-4 shrink-0"></i>
+                    <span>1. Admin</span>
+                </button>
+                <button type="button" data-section="payments"
+                    class="nav-link w-full flex items-center gap-3 px-3.5 py-3 text-sm font-bold text-[#222222] hover:bg-[#F7F7F7] text-left">
+                    <i data-lucide="badge-check" class="w-4 h-4 shrink-0"></i>
+                    <span>2. Payment Verification</span>
+                </button>
+                <button type="button" data-section="jobs"
+                    class="nav-link w-full flex items-center gap-3 px-3.5 py-3 text-sm font-bold text-[#222222] hover:bg-[#F7F7F7] text-left">
+                    <i data-lucide="briefcase" class="w-4 h-4 shrink-0"></i>
+                    <span>3. Remote Job</span>
+                </button>
+                <button type="button" data-section="applications"
+                    class="nav-link w-full flex items-center gap-3 px-3.5 py-3 text-sm font-bold text-[#222222] hover:bg-[#F7F7F7] text-left">
+                    <i data-lucide="clipboard-list" class="w-4 h-4 shrink-0"></i>
+                    <span>4. Job Application</span>
+                </button>
+                <button type="button" data-section="snaps"
+                    class="nav-link w-full flex items-center gap-3 px-3.5 py-3 text-sm font-bold text-[#222222] hover:bg-[#F7F7F7] text-left">
+                    <i data-lucide="camera" class="w-4 h-4 shrink-0"></i>
+                    <span>5. VERBIT Snaps</span>
+                </button>
+                <button type="button" data-section="replies"
+                    class="nav-link w-full flex items-center gap-3 px-3.5 py-3 text-sm font-bold text-[#222222] hover:bg-[#F7F7F7] text-left">
+                    <i data-lucide="message-square" class="w-4 h-4 shrink-0"></i>
+                    <span>6. Reply Partner</span>
+                </button>
+                <button type="button" data-section="withdrawals"
+                    class="nav-link w-full flex items-center gap-3 px-3.5 py-3 text-sm font-bold text-[#222222] hover:bg-[#F7F7F7] text-left">
+                    <i data-lucide="wallet" class="w-4 h-4 shrink-0"></i>
+                    <span>7. Withdrawal</span>
+                </button>
+                <button type="button" data-section="settings"
+                    class="nav-link w-full flex items-center gap-3 px-3.5 py-3 text-sm font-bold text-[#222222] hover:bg-[#F7F7F7] text-left">
+                    <i data-lucide="settings" class="w-4 h-4 shrink-0"></i>
+                    <span>8. Settings &amp; Security</span>
+                </button>
+            </nav>
+        </div>
+
+        <div class="pt-4 border-t border-[#E5E5E5]">
+            <button id="adminLogoutBtn" type="button"
+                class="w-full flex items-center gap-3 px-3.5 py-3 text-sm font-extrabold text-black border border-black hover:bg-black hover:text-white transition-colors">
+                <i data-lucide="log-out" class="w-4 h-4 shrink-0"></i>
+                <span>Sign Out</span>
+            </button>
+        </div>
+    </aside>
+
+    <!-- MAIN SHELL -->
+    <div class="lg:pl-72 min-h-screen flex flex-col">
+
+        <!-- TOP HEADER -->
+        <header class="sticky top-0 z-30 bg-white border-b border-[#E5E5E5] px-4 sm:px-6 lg:px-8 py-4">
+            <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-3">
+                <div class="flex items-center gap-3">
+                    <button id="openDrawerBtn" type="button" aria-label="Open navigation"
+                        class="lg:hidden p-2.5 border border-black">
+                        <i data-lucide="menu" class="w-5 h-5"></i>
+                    </button>
+                    <div>
+                        <p class="text-[11px] font-extrabold uppercase tracking-widest text-[#555555]">VERBIT Console
+                        </p>
+                        <h1 id="activeSectionTitle" class="text-lg sm:text-xl font-extrabold tracking-tight">Admin
+                            Overview &amp; Gateway</h1>
+                    </div>
+                </div>
+
+                <div class="flex items-center gap-2 sm:gap-3">
+                    <span
+                        class="hidden sm:inline-flex px-3 py-1.5 border border-[#E5E5E5] bg-[#F7F7F7] text-xs font-extrabold tabular-nums">
+                        Ref: $1 = ₦1,000
+                    </span>
+                    <span id="adminSyncBadge" class="px-3 py-1.5 bg-black text-white text-xs font-extrabold">
+                        Awaiting Sync
+                    </span>
+                </div>
+            </div>
+        </header>
+
+        <!-- MOBILE QUICK MODULE BAR -->
+        <div class="lg:hidden bg-white border-b border-[#E5E5E5] px-3 py-2 flex gap-1.5 overflow-x-auto">
+            <button type="button" data-section="overview"
+                class="mob-nav px-3 py-1.5 text-xs font-extrabold bg-black text-white whitespace-nowrap">Admin</button>
+            <button type="button" data-section="payments"
+                class="mob-nav px-3 py-1.5 text-xs font-extrabold border border-[#E5E5E5] whitespace-nowrap">Payments</button>
+            <button type="button" data-section="jobs"
+                class="mob-nav px-3 py-1.5 text-xs font-extrabold border border-[#E5E5E5] whitespace-nowrap">Remote
+                Jobs</button>
+            <button type="button" data-section="applications"
+                class="mob-nav px-3 py-1.5 text-xs font-extrabold border border-[#E5E5E5] whitespace-nowrap">Applications</button>
+            <button type="button" data-section="snaps"
+                class="mob-nav px-3 py-1.5 text-xs font-extrabold border border-[#E5E5E5] whitespace-nowrap">Snaps</button>
+            <button type="button" data-section="replies"
+                class="mob-nav px-3 py-1.5 text-xs font-extrabold border border-[#E5E5E5] whitespace-nowrap">Reply
+                Partner</button>
+            <button type="button" data-section="withdrawals"
+                class="mob-nav px-3 py-1.5 text-xs font-extrabold border border-[#E5E5E5] whitespace-nowrap">Withdrawals</button>
+            <button type="button" data-section="settings"
+                class="mob-nav px-3 py-1.5 text-xs font-extrabold border border-[#E5E5E5] whitespace-nowrap">Settings</button>
+        </div>
+
+        <!-- CONTENT -->
+        <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 space-y-8">
+
+            <!-- FEEDBACK BANNER -->
+            <div id="adminBanner"
+                class="hidden border border-black bg-white px-4 py-3 text-xs sm:text-sm font-extrabold flex items-center justify-between gap-3">
+                <span id="adminBannerText"></span>
+                <button id="closeBannerBtn" type="button" aria-label="Dismiss message" class="p-1">
+                    <i data-lucide="x" class="w-4 h-4"></i>
+                </button>
+            </div>
+
+            <!-- ================= 1. ADMIN OVERVIEW & GATEWAY CONFIG ================= -->
+            <section data-panel="overview" class="space-y-6">
+                <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-5 gap-4">
+                    <article class="bg-white border border-[#E5E5E5] p-5">
+                        <p class="text-[11px] font-extrabold uppercase tracking-wider text-[#555555]">Total Users</p>
+                        <p id="kpiTotalUsers" class="text-3xl font-extrabold tabular-nums mt-2">0</p>
+                    </article>
+                    <article class="bg-white border border-[#E5E5E5] p-5">
+                        <p class="text-[11px] font-extrabold uppercase tracking-wider text-[#555555]">Unlocked
+                            Workspaces</p>
+                        <p id="kpiUnlockedUsers" class="text-3xl font-extrabold tabular-nums mt-2">0</p>
+                    </article>
+                    <article class="bg-white border border-[#E5E5E5] p-5">
+                        <p class="text-[11px] font-extrabold uppercase tracking-wider text-[#555555]">Pending Payments
+                        </p>
+                        <p id="kpiPendingPayments" class="text-3xl font-extrabold tabular-nums mt-2">0</p>
+                    </article>
+                    <article class="bg-white border border-[#E5E5E5] p-5">
+                        <p class="text-[11px] font-extrabold uppercase tracking-wider text-[#555555]">Pending
+                            Withdrawals</p>
+                        <p id="kpiPendingWithdrawals" class="text-3xl font-extrabold tabular-nums mt-2">0</p>
+                    </article>
+                    <article class="bg-black text-white border border-black p-5">
+                        <p class="text-[11px] font-extrabold uppercase tracking-wider text-[#CCCCCC]">Total Revenue</p>
+                        <p id="kpiTotalRevenue" class="text-3xl font-extrabold tabular-nums mt-2">$0.00</p>
+                    </article>
+                </div>
+
+                <!-- Payment Gateway Config -->
+                <div class="bg-white border border-[#E5E5E5] p-6 space-y-5">
+                    <div
+                        class="border-b border-[#E5E5E5] pb-4 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                        <div>
+                            <h2 class="text-lg font-extrabold">Payment Gateway Configuration</h2>
+                            <p class="text-xs font-semibold text-[#555555]">Controls the bank account details, fee, and
+                                warning shown on the Unlock Workspace page.</p>
+                        </div>
+                        <span
+                            class="text-xs font-extrabold uppercase tracking-wider border border-black px-3 py-1 self-start sm:self-auto">Workspace
+                            Unlock</span>
+                    </div>
+
+                    <form id="gatewayConfigForm" novalidate class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                        <div>
+                            <label for="gwBankName"
+                                class="block text-xs font-extrabold uppercase tracking-wider mb-1.5">Bank Name</label>
+                            <input id="gwBankName" type="text" placeholder="Enter bank name"
+                                class="w-full border border-[#CCCCCC] bg-[#F7F7F7] px-3.5 py-2.5 text-sm font-semibold focus:outline-none focus:border-black" />
+                        </div>
+                        <div>
+                            <label for="gwAccountNumber"
+                                class="block text-xs font-extrabold uppercase tracking-wider mb-1.5">Account
+                                Number</label>
+                            <input id="gwAccountNumber" type="text" inputmode="numeric" maxlength="10"
+                                placeholder="10-digit account number"
+                                class="w-full border border-[#CCCCCC] bg-[#F7F7F7] px-3.5 py-2.5 text-sm font-extrabold tabular-nums focus:outline-none focus:border-black" />
+                        </div>
+                        <div>
+                            <label for="gwAccountName"
+                                class="block text-xs font-extrabold uppercase tracking-wider mb-1.5">Account
+                                Name</label>
+                            <input id="gwAccountName" type="text" placeholder="Official account name"
+                                class="w-full border border-[#CCCCCC] bg-[#F7F7F7] px-3.5 py-2.5 text-sm font-semibold focus:outline-none focus:border-black" />
+                        </div>
+                        <div>
+                            <label for="gwAmount"
+                                class="block text-xs font-extrabold uppercase tracking-wider mb-1.5">Activation Amount
+                                (USD)</label>
+                            <input id="gwAmount" type="number" step="0.01" min="0" placeholder="0.00"
+                                class="w-full border border-[#CCCCCC] bg-[#F7F7F7] px-3.5 py-2.5 text-sm font-extrabold tabular-nums focus:outline-none focus:border-black" />
+                        </div>
+                        <div class="md:col-span-2">
+                            <label for="gwWarningText"
+                                class="block text-xs font-extrabold uppercase tracking-wider mb-1.5">Warning
+                                Text</label>
+                            <input id="gwWarningText" type="text" placeholder="Do NOT use OPay for this transaction..."
+                                class="w-full border border-[#CCCCCC] bg-[#F7F7F7] px-3.5 py-2.5 text-sm font-semibold focus:outline-none focus:border-black" />
+                        </div>
+                        <div class="md:col-span-3 flex justify-end">
+                            <button type="submit"
+                                class="px-6 py-3 bg-black text-white text-xs sm:text-sm font-extrabold hover:bg-[#222222] transition-colors">
+                                Save Gateway Config
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </section>
+
+            <!-- ================= 2. PAYMENT VERIFICATION ================= -->
+            <section data-panel="payments" class="hidden space-y-5">
+                <div class="bg-white border border-[#E5E5E5] overflow-hidden">
+                    <div
+                        class="px-6 py-5 border-b border-[#E5E5E5] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                        <div>
+                            <h2 class="text-lg font-extrabold">Workspace Unlock Payments</h2>
+                            <p class="text-xs font-semibold text-[#555555]">Verify receipts and approve or reject
+                                workspace activation requests.</p>
+                        </div>
+                        <input id="paymentSearch" type="search" placeholder="Search user or bank..."
+                            class="border border-[#CCCCCC] bg-[#F7F7F7] px-3.5 py-2 text-xs font-bold w-full sm:w-64 focus:outline-none focus:border-black" />
+                    </div>
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-left border-collapse min-w-[820px]">
+                            <thead>
+                                <tr
+                                    class="bg-[#F7F7F7] border-b border-[#E5E5E5] text-[11px] font-extrabold uppercase tracking-wider">
+                                    <th class="py-3 px-4">User Name</th>
+                                    <th class="py-3 px-4">Amount</th>
+                                    <th class="py-3 px-4">Bank</th>
+                                    <th class="py-3 px-4">Sender Name</th>
+                                    <th class="py-3 px-4">Receipt</th>
+                                    <th class="py-3 px-4">Date</th>
+                                    <th class="py-3 px-4">Status</th>
+                                    <th class="py-3 px-4 text-right">Action</th>
+                                </tr>
+                            </thead>
+                            <tbody id="paymentsTableBody" class="divide-y divide-[#E5E5E5] text-sm font-bold"></tbody>
+                        </table>
+                    </div>
+                    <div id="paymentsEmpty" class="py-10 text-center text-xs font-extrabold text-[#555555]">No workspace
+                        unlock payments recorded yet.</div>
+                </div>
+            </section>
+
+            <!-- ================= 3. REMOTE JOB ================= -->
+            <section data-panel="jobs" class="hidden space-y-6">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <article class="bg-white border border-[#E5E5E5] p-5">
+                        <p class="text-[11px] font-extrabold uppercase tracking-wider text-[#555555]">Total Published
+                            Jobs</p>
+                        <p id="kpiPublishedJobs" class="text-3xl font-extrabold tabular-nums mt-2">0</p>
+                    </article>
+                    <article class="bg-white border border-[#E5E5E5] p-5">
+                        <p class="text-[11px] font-extrabold uppercase tracking-wider text-[#555555]">Contract Budget
+                            (USD)</p>
+                        <p id="kpiContractBudget" class="text-3xl font-extrabold tabular-nums mt-2">$0.00</p>
+                    </article>
+                </div>
+
+                <div class="bg-white border border-[#E5E5E5] p-6 space-y-5">
+                    <h2 class="text-lg font-extrabold border-b border-[#E5E5E5] pb-3">Publish Remote Job</h2>
+                    <form id="publishJobForm" novalidate class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                        <div>
+                            <label for="jobClient"
+                                class="block text-xs font-extrabold uppercase tracking-wider mb-1.5">Poster / Client
+                                Name</label>
+                            <input id="jobClient" type="text" placeholder="Client or studio name"
+                                class="w-full border border-[#CCCCCC] bg-[#F7F7F7] px-3.5 py-2.5 text-sm font-semibold focus:outline-none focus:border-black" />
+                        </div>
+                        <div>
+                            <label for="jobCategory"
+                                class="block text-xs font-extrabold uppercase tracking-wider mb-1.5">Job
+                                Category</label>
+                            <select id="jobCategory"
+                                class="w-full border border-[#CCCCCC] bg-[#F7F7F7] px-3.5 py-2.5 text-sm font-bold focus:outline-none focus:border-black">
+                                <option value="Graphics Design">Graphics Design</option>
+                                <option value="Script Writing">Script Writing</option>
+                                <option value="Research">Research</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label for="jobReward"
+                                class="block text-xs font-extrabold uppercase tracking-wider mb-1.5">Reward Amount
+                                (USD)</label>
+                            <input id="jobReward" type="number" step="0.01" min="1" placeholder="10.00"
+                                class="w-full border border-[#CCCCCC] bg-[#F7F7F7] px-3.5 py-2.5 text-sm font-extrabold tabular-nums focus:outline-none focus:border-black" />
+                        </div>
+                        <div>
+                            <label for="jobDelivery"
+                                class="block text-xs font-extrabold uppercase tracking-wider mb-1.5">Delivery
+                                Window</label>
+                            <input id="jobDelivery" type="text" placeholder="e.g. 48h"
+                                class="w-full border border-[#CCCCCC] bg-[#F7F7F7] px-3.5 py-2.5 text-sm font-semibold focus:outline-none focus:border-black" />
+                        </div>
+                        <div class="md:col-span-2">
+                            <label for="jobTitle"
+                                class="block text-xs font-extrabold uppercase tracking-wider mb-1.5">Job Title</label>
+                            <input id="jobTitle" type="text" placeholder="Concise deliverable title"
+                                class="w-full border border-[#CCCCCC] bg-[#F7F7F7] px-3.5 py-2.5 text-sm font-semibold focus:outline-none focus:border-black" />
+                        </div>
+                        <div class="md:col-span-3">
+                            <label for="jobInstructions"
+                                class="block text-xs font-extrabold uppercase tracking-wider mb-1.5">Detailed Task
+                                Instructions &amp; Deliverable Prompt</label>
+                            <textarea id="jobInstructions" rows="3"
+                                placeholder="Specify exact requirements, format, and acceptance criteria..."
+                                class="w-full border border-[#CCCCCC] bg-[#F7F7F7] px-3.5 py-2.5 text-sm font-semibold focus:outline-none focus:border-black"></textarea>
+                        </div>
+                        <div class="md:col-span-3 flex justify-end">
+                            <button type="submit"
+                                class="px-6 py-3 bg-black text-white text-xs sm:text-sm font-extrabold hover:bg-[#222222]">
+                                Publish Job
+                            </button>
+                        </div>
+                    </form>
+                </div>
+
+                <div class="bg-white border border-[#E5E5E5] overflow-hidden">
+                    <div class="px-6 py-4 border-b border-[#E5E5E5]">
+                        <h3 class="text-base font-extrabold">Uploaded Remote Jobs</h3>
+                    </div>
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-left border-collapse min-w-[740px]">
+                            <thead>
+                                <tr
+                                    class="bg-[#F7F7F7] border-b border-[#E5E5E5] text-[11px] font-extrabold uppercase tracking-wider">
+                                    <th class="py-3 px-4">Job Title</th>
+                                    <th class="py-3 px-4">Client</th>
+                                    <th class="py-3 px-4">Category</th>
+                                    <th class="py-3 px-4">Delivery</th>
+                                    <th class="py-3 px-4">Reward</th>
+                                    <th class="py-3 px-4 text-right">Action</th>
+                                </tr>
+                            </thead>
+                            <tbody id="jobsTableBody" class="divide-y divide-[#E5E5E5] text-sm font-bold"></tbody>
+                        </table>
+                    </div>
+                    <div id="jobsEmpty" class="py-10 text-center text-xs font-extrabold text-[#555555]">No remote jobs
+                        published yet.</div>
+                </div>
+            </section>
+
+            <!-- ================= 4. JOB APPLICATION ================= -->
+            <section data-panel="applications" class="hidden space-y-6">
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                    <article class="bg-white border border-[#E5E5E5] p-5">
+                        <p class="text-[11px] font-extrabold uppercase tracking-wider text-[#555555]">Total Applications
+                        </p>
+                        <p id="kpiTotalApps" class="text-3xl font-extrabold tabular-nums mt-2">0</p>
+                    </article>
+                    <article class="bg-white border border-[#E5E5E5] p-5">
+                        <p class="text-[11px] font-extrabold uppercase tracking-wider text-[#555555]">Under Review
+                            (Pending)</p>
+                        <p id="kpiPendingApps" class="text-3xl font-extrabold tabular-nums mt-2">0</p>
+                    </article>
+                    <article class="bg-white border border-[#E5E5E5] p-5">
+                        <p class="text-[11px] font-extrabold uppercase tracking-wider text-[#555555]">Approved</p>
+                        <p id="kpiApprovedApps" class="text-3xl font-extrabold tabular-nums mt-2">0</p>
+                    </article>
+                </div>
+
+                <div class="bg-white border border-[#E5E5E5] overflow-hidden">
+                    <div class="px-6 py-5 border-b border-[#E5E5E5]">
+                        <h2 class="text-lg font-extrabold">Member Job Application</h2>
+                    </div>
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-left border-collapse min-w-[740px]">
+                            <thead>
+                                <tr
+                                    class="bg-[#F7F7F7] border-b border-[#E5E5E5] text-[11px] font-extrabold uppercase tracking-wider">
+                                    <th class="py-3 px-4">User</th>
+                                    <th class="py-3 px-4">Job Title</th>
+                                    <th class="py-3 px-4">Submission / Link</th>
+                                    <th class="py-3 px-4">Reward</th>
+                                    <th class="py-3 px-4">Status</th>
+                                    <th class="py-3 px-4 text-right">Action</th>
+                                </tr>
+                            </thead>
+                            <tbody id="applicationsTableBody" class="divide-y divide-[#E5E5E5] text-sm font-bold">
+                            </tbody>
+                        </table>
+                    </div>
+                    <div id="applicationsEmpty" class="py-10 text-center text-xs font-extrabold text-[#555555]">No
+                        member job applications yet.</div>
+                </div>
+            </section>
+
+            <!-- ================= 5. VERBIT SNAPS ================= -->
+            <section data-panel="snaps" class="hidden space-y-6">
+                <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
+                    <article class="bg-white border border-[#E5E5E5] p-5">
+                        <p class="text-[11px] font-extrabold uppercase tracking-wider text-[#555555]">Total Snaps</p>
+                        <p id="kpiTotalSnaps" class="text-3xl font-extrabold tabular-nums mt-2">0</p>
+                    </article>
+                    <article class="bg-white border border-[#E5E5E5] p-5">
+                        <p class="text-[11px] font-extrabold uppercase tracking-wider text-[#555555]">Pending Snaps</p>
+                        <p id="kpiPendingSnaps" class="text-3xl font-extrabold tabular-nums mt-2">0</p>
+                    </article>
+                    <article class="bg-white border border-[#E5E5E5] p-5">
+                        <p class="text-[11px] font-extrabold uppercase tracking-wider text-[#555555]">Approved Snaps</p>
+                        <p id="kpiApprovedSnaps" class="text-3xl font-extrabold tabular-nums mt-2">0</p>
+                    </article>
+                    <article class="bg-white border border-[#E5E5E5] p-5">
+                        <p class="text-[11px] font-extrabold uppercase tracking-wider text-[#555555]">Snap Payout Total
+                        </p>
+                        <p id="kpiSnapPayoutTotal" class="text-3xl font-extrabold tabular-nums mt-2">$0.00</p>
+                    </article>
+                </div>
+
+                <div class="bg-white border border-[#E5E5E5] overflow-hidden">
+                    <div class="px-6 py-5 border-b border-[#E5E5E5]">
+                        <h2 class="text-lg font-extrabold">Uploaded Snaps Queue</h2>
+                    </div>
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-left border-collapse min-w-[740px]">
+                            <thead>
+                                <tr
+                                    class="bg-[#F7F7F7] border-b border-[#E5E5E5] text-[11px] font-extrabold uppercase tracking-wider">
+                                    <th class="py-3 px-4">User</th>
+                                    <th class="py-3 px-4">Snap</th>
+                                    <th class="py-3 px-4">Caption</th>
+                                    <th class="py-3 px-4">Date</th>
+                                    <th class="py-3 px-4">Status</th>
+                                    <th class="py-3 px-4 text-right">Action</th>
+                                </tr>
+                            </thead>
+                            <tbody id="snapsTableBody" class="divide-y divide-[#E5E5E5] text-sm font-bold"></tbody>
+                        </table>
+                    </div>
+                    <div id="snapsEmpty" class="py-10 text-center text-xs font-extrabold text-[#555555]">No user snaps
+                        uploaded yet.</div>
+                </div>
+            </section>
+
+            <!-- ================= 6. REPLY PARTNER ================= -->
+            <section data-panel="replies" class="hidden space-y-6">
+                <div class="bg-white border border-[#E5E5E5] p-6 space-y-5">
+                    <h2 class="text-lg font-extrabold border-b border-[#E5E5E5] pb-3">Upload Partner Question / Message
+                    </h2>
+                    <form id="partnerPromptForm" novalidate class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                        <div>
+                            <label for="rpPartnerName"
+                                class="block text-xs font-extrabold uppercase tracking-wider mb-1.5">Partner
+                                Name</label>
+                            <input id="rpPartnerName" type="text" placeholder="e.g. KolaPay Support"
+                                class="w-full border border-[#CCCCCC] bg-[#F7F7F7] px-3.5 py-2.5 text-sm font-semibold focus:outline-none focus:border-black" />
+                        </div>
+                        <div>
+                            <label for="rpTag" class="block text-xs font-extrabold uppercase tracking-wider mb-1.5">Task
+                                Tag</label>
+                            <input id="rpTag" type="text" placeholder="Onboarding Question"
+                                class="w-full border border-[#CCCCCC] bg-[#F7F7F7] px-3.5 py-2.5 text-sm font-semibold focus:outline-none focus:border-black" />
+                        </div>
+                        <div>
+                            <label for="rpReward"
+                                class="block text-xs font-extrabold uppercase tracking-wider mb-1.5">Reward
+                                (USD)</label>
+                            <input id="rpReward" type="number" step="0.01" min="0" placeholder="3.00"
+                                class="w-full border border-[#CCCCCC] bg-[#F7F7F7] px-3.5 py-2.5 text-sm font-extrabold tabular-nums focus:outline-none focus:border-black" />
+                        </div>
+                        <div>
+                            <label for="rpTone"
+                                class="block text-xs font-extrabold uppercase tracking-wider mb-1.5">Tone</label>
+                            <input id="rpTone" type="text" placeholder="Friendly & Clear"
+                                class="w-full border border-[#CCCCCC] bg-[#F7F7F7] px-3.5 py-2.5 text-sm font-semibold focus:outline-none focus:border-black" />
+                        </div>
+                        <div>
+                            <label for="rpSla" class="block text-xs font-extrabold uppercase tracking-wider mb-1.5">SLA
+                                / Deadline</label>
+                            <input id="rpSla" type="text" placeholder="2h left"
+                                class="w-full border border-[#CCCCCC] bg-[#F7F7F7] px-3.5 py-2.5 text-sm font-semibold focus:outline-none focus:border-black" />
+                        </div>
+                        <div>
+                            <label for="rpGuideline"
+                                class="block text-xs font-extrabold uppercase tracking-wider mb-1.5">Quality
+                                Rule</label>
+                            <input id="rpGuideline" type="text" placeholder="Min 25 characters"
+                                class="w-full border border-[#CCCCCC] bg-[#F7F7F7] px-3.5 py-2.5 text-sm font-semibold focus:outline-none focus:border-black" />
+                        </div>
+                        <div class="md:col-span-3">
+                            <label for="rpMessage"
+                                class="block text-xs font-extrabold uppercase tracking-wider mb-1.5">Partner Question /
+                                Message</label>
+                            <textarea id="rpMessage" rows="3"
+                                placeholder="Write the partner prompt users will reply to..."
+                                class="w-full border border-[#CCCCCC] bg-[#F7F7F7] px-3.5 py-2.5 text-sm font-semibold focus:outline-none focus:border-black"></textarea>
+                        </div>
+                        <div class="md:col-span-3 flex justify-end">
+                            <button type="submit"
+                                class="px-6 py-3 bg-black text-white text-xs sm:text-sm font-extrabold hover:bg-[#222222]">
+                                Upload / Save Prompt
+                            </button>
+                        </div>
+                    </form>
+                </div>
+
+                <div class="bg-white border border-[#E5E5E5] overflow-hidden">
+                    <div class="px-6 py-5 border-b border-[#E5E5E5]">
+                        <h3 class="text-base font-extrabold">Users Who Replied to Partner</h3>
+                    </div>
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-left border-collapse min-w-[740px]">
+                            <thead>
+                                <tr
+                                    class="bg-[#F7F7F7] border-b border-[#E5E5E5] text-[11px] font-extrabold uppercase tracking-wider">
+                                    <th class="py-3 px-4">User</th>
+                                    <th class="py-3 px-4">Partner</th>
+                                    <th class="py-3 px-4">Reply</th>
+                                    <th class="py-3 px-4">Status</th>
+                                    <th class="py-3 px-4 text-right">Action</th>
+                                </tr>
+                            </thead>
+                            <tbody id="repliesTableBody" class="divide-y divide-[#E5E5E5] text-sm font-bold"></tbody>
+                        </table>
+                    </div>
+                    <div id="repliesEmpty" class="py-10 text-center text-xs font-extrabold text-[#555555]">No partner
+                        replies submitted yet.</div>
+                </div>
+            </section>
+
+            <!-- ================= 7. WITHDRAWAL ================= -->
+            <section data-panel="withdrawals" class="hidden space-y-6">
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                    <article class="bg-white border border-[#E5E5E5] p-5">
+                        <p class="text-[11px] font-extrabold uppercase tracking-wider text-[#555555]">Total Withdrawals
+                        </p>
+                        <p id="kpiTotalWithdrawals" class="text-3xl font-extrabold tabular-nums mt-2">$0.00</p>
+                    </article>
+                    <article class="bg-white border border-[#E5E5E5] p-5">
+                        <p class="text-[11px] font-extrabold uppercase tracking-wider text-[#555555]">Pending Payouts
+                        </p>
+                        <p id="kpiPendingWithdrawalsCount" class="text-3xl font-extrabold tabular-nums mt-2">0</p>
+                    </article>
+                    <article class="bg-white border border-[#E5E5E5] p-5">
+                        <p class="text-[11px] font-extrabold uppercase tracking-wider text-[#555555]">Approved Payouts
+                        </p>
+                        <p id="kpiApprovedWithdrawalsCount" class="text-3xl font-extrabold tabular-nums mt-2">0</p>
+                    </article>
+                </div>
+
+                <div class="bg-white border border-[#E5E5E5] overflow-hidden">
+                    <div class="px-6 py-5 border-b border-[#E5E5E5] flex flex-wrap items-center justify-between gap-3">
+                        <h2 class="text-lg font-extrabold">Withdrawal Requests</h2>
+                        <div class="flex gap-1.5">
+                            <button type="button" data-wfilter="all"
+                                class="wfilter px-3 py-1.5 text-xs font-extrabold bg-black text-white">All</button>
+                            <button type="button" data-wfilter="snaps"
+                                class="wfilter px-3 py-1.5 text-xs font-extrabold border border-[#E5E5E5]">Snap</button>
+                            <button type="button" data-wfilter="reply_partner"
+                                class="wfilter px-3 py-1.5 text-xs font-extrabold border border-[#E5E5E5]">Reply
+                                Partner</button>
+                            <button type="button" data-wfilter="remote"
+                                class="wfilter px-3 py-1.5 text-xs font-extrabold border border-[#E5E5E5]">Remote
+                                Job</button>
+                        </div>
+                    </div>
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-left border-collapse min-w-[840px]">
+                            <thead>
+                                <tr
+                                    class="bg-[#F7F7F7] border-b border-[#E5E5E5] text-[11px] font-extrabold uppercase tracking-wider">
+                                    <th class="py-3 px-4">User</th>
+                                    <th class="py-3 px-4">Wallet</th>
+                                    <th class="py-3 px-4">Amount</th>
+                                    <th class="py-3 px-4">Bank</th>
+                                    <th class="py-3 px-4">Account Number</th>
+                                    <th class="py-3 px-4">Account Name</th>
+                                    <th class="py-3 px-4">Status</th>
+                                    <th class="py-3 px-4 text-right">Action</th>
+                                </tr>
+                            </thead>
+                            <tbody id="withdrawalsTableBody" class="divide-y divide-[#E5E5E5] text-sm font-bold">
+                            </tbody>
+                        </table>
+                    </div>
+                    <div id="withdrawalsEmpty" class="py-10 text-center text-xs font-extrabold text-[#555555]">No
+                        withdrawal requests placed yet.</div>
+                </div>
+            </section>
+
+            <!-- ================= 8. SETTINGS & SECURITY ================= -->
+            <section data-panel="settings" class="hidden space-y-6">
+                <div class="bg-white border border-[#E5E5E5] p-6 space-y-5">
+                    <div class="border-b border-[#E5E5E5] pb-3">
+                        <h2 class="text-lg font-extrabold">Configurable Earning Rates</h2>
+                        <p class="text-xs font-semibold text-[#555555]">Admin-controlled reward rates for Mystery Vault,
+                            Snaps, Remote Jobs, and minimums.</p>
+                    </div>
+                    <form id="ratesForm" novalidate class="grid grid-cols-1 md:grid-cols-4 gap-4">
+                        <div>
+                            <label for="rateMysteryUsd"
+                                class="block text-xs font-extrabold uppercase tracking-wider mb-1.5">Mystery Box
+                                (USD)</label>
+                            <input id="rateMysteryUsd" type="number" step="0.01" min="0" placeholder="5.00"
+                                class="w-full border border-[#CCCCCC] bg-[#F7F7F7] px-3.5 py-2.5 text-sm font-extrabold tabular-nums focus:outline-none focus:border-black" />
+                        </div>
+                        <div>
+                            <label for="rateSnapUsd"
+                                class="block text-xs font-extrabold uppercase tracking-wider mb-1.5">Snap Reward
+                                (USD)</label>
+                            <input id="rateSnapUsd" type="number" step="0.01" min="0" placeholder="2.00"
+                                class="w-full border border-[#CCCCCC] bg-[#F7F7F7] px-3.5 py-2.5 text-sm font-extrabold tabular-nums focus:outline-none focus:border-black" />
+                        </div>
+                        <div>
+                            <label for="rateMinWithdrawUsd"
+                                class="block text-xs font-extrabold uppercase tracking-wider mb-1.5">Min Withdrawal
+                                (USD)</label>
+                            <input id="rateMinWithdrawUsd" type="number" step="0.01" min="0" placeholder="5.00"
+                                class="w-full border border-[#CCCCCC] bg-[#F7F7F7] px-3.5 py-2.5 text-sm font-extrabold tabular-nums focus:outline-none focus:border-black" />
+                        </div>
+                        <div>
+                            <label for="rateJobTiers"
+                                class="block text-xs font-extrabold uppercase tracking-wider mb-1.5">Remote Tiers
+                                (USD)</label>
+                            <input id="rateJobTiers" type="text" placeholder="10, 20, 30"
+                                class="w-full border border-[#CCCCCC] bg-[#F7F7F7] px-3.5 py-2.5 text-sm font-extrabold tabular-nums focus:outline-none focus:border-black" />
+                        </div>
+                        <div class="md:col-span-4 flex justify-end">
+                            <button type="submit"
+                                class="px-6 py-3 bg-black text-white text-xs sm:text-sm font-extrabold hover:bg-[#222222]">
+                                Save Earning Rates
+                            </button>
+                        </div>
+                    </form>
+                </div>
+
+                <div class="bg-white border border-[#E5E5E5] p-6 space-y-5">
+                    <h2 class="text-lg font-extrabold border-b border-[#E5E5E5] pb-3">Admin Security</h2>
+                    <form id="adminSecurityForm" novalidate class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                        <input id="secCurrentPass" type="password" placeholder="Current password"
+                            class="border border-[#CCCCCC] bg-[#F7F7F7] px-3.5 py-2.5 text-sm font-semibold focus:outline-none focus:border-black" />
+                        <input id="secNewPass" type="password" placeholder="New password (8+ chars)"
+                            class="border border-[#CCCCCC] bg-[#F7F7F7] px-3.5 py-2.5 text-sm font-semibold focus:outline-none focus:border-black" />
+                        <button type="submit"
+                            class="bg-black text-white text-xs sm:text-sm font-extrabold py-2.5 px-5 hover:bg-[#222222]">
+                            Update Admin Password
+                        </button>
+                    </form>
+                    <div class="pt-2 flex justify-end">
+                        <button id="revokeSessionsBtn" type="button"
+                            class="px-4 py-2.5 border border-black text-xs font-extrabold hover:bg-black hover:text-white transition-colors">
+                            Sign Out All Sessions
+                        </button>
+                    </div>
+                </div>
+
+                <div class="bg-white border border-[#E5E5E5] overflow-hidden">
+                    <div class="px-6 py-4 border-b border-[#E5E5E5]">
+                        <h3 class="text-base font-extrabold">Audit Log</h3>
+                    </div>
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-left border-collapse min-w-[640px]">
+                            <thead>
+                                <tr
+                                    class="bg-[#F7F7F7] border-b border-[#E5E5E5] text-[11px] font-extrabold uppercase tracking-wider">
+                                    <th class="py-3 px-4">Time</th>
+                                    <th class="py-3 px-4">Actor</th>
+                                    <th class="py-3 px-4">Action</th>
+                                    <th class="py-3 px-4">Target</th>
+                                </tr>
+                            </thead>
+                            <tbody id="auditLogBody" class="divide-y divide-[#E5E5E5] text-sm font-bold"></tbody>
+                        </table>
+                    </div>
+                    <div id="auditLogEmpty" class="py-8 text-center text-xs font-extrabold text-[#555555]">No audit
+                        events recorded yet.</div>
+                </div>
+            </section>
+
+        </main>
+    </div>
+
+    <!-- RECEIPT PREVIEW MODAL -->
+    <div id="receiptModal" class="hidden fixed inset-0 z-50 bg-black/65 flex items-center justify-center p-4">
+        <div class="bg-white border border-black max-w-lg w-full p-5 space-y-4">
+            <div class="flex items-center justify-between border-b border-[#E5E5E5] pb-3">
+                <h3 class="text-sm font-extrabold uppercase tracking-wider">Payment Receipt</h3>
+                <button id="closeReceiptModal" type="button" aria-label="Close receipt modal"
+                    class="p-1 border border-black">
+                    <i data-lucide="x" class="w-4 h-4"></i>
+                </button>
+            </div>
+            <div id="receiptModalBody" class="text-xs font-bold text-[#333333] break-all"></div>
+        </div>
+    </div>
+
+    <!-- CONFIRM ACTION MODAL -->
+    <div id="confirmModal" class="hidden fixed inset-0 z-50 bg-black/65 flex items-center justify-center p-4">
+        <div class="bg-white border border-black max-w-sm w-full p-6 space-y-4">
+            <h3 id="confirmModalTitle" class="text-base font-extrabold">Confirm Action</h3>
+            <p id="confirmModalText" class="text-xs font-semibold text-[#333333]"></p>
+            <div class="flex justify-end gap-2 pt-2">
+                <button id="confirmCancelBtn" type="button"
+                    class="px-4 py-2 border border-black text-xs font-extrabold">Cancel</button>
+                <button id="confirmProceedBtn" type="button"
+                    class="px-4 py-2 bg-black text-white text-xs font-extrabold">Confirm</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Live-ready state container (no hardcoded demo rows)
+        window.VERBIT_ADMIN_STATE = {
+            synced: false,
+            activeSection: 'overview',
+            kpis: {
+                totalUsers: 0,
+                unlockedUsers: 0,
+                totalRevenueUsd: 0,
+            },
+            gateway: {
+                bankName: '',
+                accountNumber: '',
+                accountName: '',
+                amountUsd: '',
+                warningText: '',
+            },
+            rates: {
+                mysteryBoxUsd: 5,
+                snapRewardUsd: 2,
+                minWithdrawUsd: 5,
+                jobTiers: '10, 20, 30',
+            },
+            payments: [],      // { id, userName, amountUsd, bank, senderName, receiptUrl, date, status }
+            jobs: [],          // { id, title, client, category, delivery, rewardUsd, instructions }
+            applications: [],  // { id, user, jobTitle, submission, rewardUsd, status }
+            snaps: [],         // { id, user, imageUrl, caption, date, status, rewardUsd }
+            replies: [],       // { id, user, partner, replyText, status, rewardUsd }
+            withdrawals: [],   // { id, user, wallet, amountUsd, bank, accountNumber, accountName, status }
+            auditLog: [],      // { time, actor, action, target }
+        };
+
+        const SECTION_TITLES = {
+            overview: 'Admin Overview & Gateway',
+            payments: 'Payment Verification',
+            jobs: 'Remote Job Management',
+            applications: 'Job Applications',
+            snaps: 'VERBIT Snaps Review',
+            replies: 'Reply Partner Management',
+            withdrawals: 'Withdrawal Approvals',
+            settings: 'Settings & Security',
+        };
+
+        let paymentQuery = '';
+        let withdrawalFilter = 'all';
+        let pendingConfirmFn = null;
+
+        function fmtUsd(v) {
+            return new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD', minimumFractionDigits: 2 }).format(Number(v) || 0);
+        }
+        function esc(v) {
+            return String(v ?? '').replace(/[&<>"']/g, (m) => ({
+                '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;',
+            }[m]));
+        }
+        function showBanner(msg) {
+            document.getElementById('adminBannerText').textContent = msg;
+            document.getElementById('adminBanner').classList.remove('hidden');
+        }
+        function appendAudit(action, target) {
+            window.VERBIT_ADMIN_STATE.auditLog.unshift({
+                time: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
+                actor: 'Admin',
+                action,
+                target,
+            });
+        }
+        function openConfirm(title, text, onProceed) {
+            document.getElementById('confirmModalTitle').textContent = title;
+            document.getElementById('confirmModalText').textContent = text;
+            pendingConfirmFn = onProceed;
+            document.getElementById('confirmModal').classList.remove('hidden');
+        }
+
+        function setSection(sectionKey) {
+            window.VERBIT_ADMIN_STATE.activeSection = sectionKey;
+            document.getElementById('activeSectionTitle').textContent = SECTION_TITLES[sectionKey] || 'Admin';
+
+            document.querySelectorAll('[data-panel]').forEach((panel) => {
+                panel.classList.toggle('hidden', panel.dataset.panel !== sectionKey);
+            });
+            document.querySelectorAll('.nav-link').forEach((btn) => {
+                const active = btn.dataset.section === sectionKey;
+                btn.setAttribute('aria-current', active ? 'page' : 'false');
+                btn.className = active
+                    ? 'nav-link w-full flex items-center gap-3 px-3.5 py-3 text-sm font-extrabold bg-black text-white text-left'
+                    : 'nav-link w-full flex items-center gap-3 px-3.5 py-3 text-sm font-bold text-[#222222] hover:bg-[#F7F7F7] text-left';
+            });
+            document.querySelectorAll('.mob-nav').forEach((btn) => {
+                const active = btn.dataset.section === sectionKey;
+                btn.className = active
+                    ? 'mob-nav px-3 py-1.5 text-xs font-extrabold bg-black text-white whitespace-nowrap'
+                    : 'mob-nav px-3 py-1.5 text-xs font-extrabold border border-[#E5E5E5] whitespace-nowrap';
+            });
+
+            closeDrawer();
+        }
+
+        function renderAdminPanel(nextState = {}) {
+            const s = window.VERBIT_ADMIN_STATE;
+            if (nextState.synced !== undefined) s.synced = Boolean(nextState.synced);
+            if (nextState.kpis) Object.assign(s.kpis, nextState.kpis);
+            if (nextState.gateway) Object.assign(s.gateway, nextState.gateway);
+            if (nextState.rates) Object.assign(s.rates, nextState.rates);
+            ['payments', 'jobs', 'applications', 'snaps', 'replies', 'withdrawals', 'auditLog'].forEach((k) => {
+                if (Array.isArray(nextState[k])) s[k] = nextState[k];
+            });
+
+            document.getElementById('adminSyncBadge').textContent = s.synced ? 'Live Synced' : 'Awaiting Sync';
+
+            // Overview KPIs
+            const pendingPayments = s.payments.filter((p) => p.status === 'pending').length;
+            const pendingWithdrawals = s.withdrawals.filter((w) => w.status === 'pending').length;
+            document.getElementById('kpiTotalUsers').textContent = String(s.kpis.totalUsers || 0);
+            document.getElementById('kpiUnlockedUsers').textContent = String(s.kpis.unlockedUsers || 0);
+            document.getElementById('kpiPendingPayments').textContent = String(pendingPayments);
+            document.getElementById('kpiPendingWithdrawals').textContent = String(pendingWithdrawals);
+            document.getElementById('kpiTotalRevenue').textContent = fmtUsd(s.kpis.totalRevenueUsd || 0);
+
+            // Gateway inputs
+            document.getElementById('gwBankName').value = s.gateway.bankName || '';
+            document.getElementById('gwAccountNumber').value = s.gateway.accountNumber || '';
+            document.getElementById('gwAccountName').value = s.gateway.accountName || '';
+            document.getElementById('gwAmount').value = s.gateway.amountUsd ?? '';
+            document.getElementById('gwWarningText').value = s.gateway.warningText || '';
+
+            // Rates inputs
+            document.getElementById('rateMysteryUsd').value = s.rates.mysteryBoxUsd ?? 5;
+            document.getElementById('rateSnapUsd').value = s.rates.snapRewardUsd ?? 2;
+            document.getElementById('rateMinWithdrawUsd').value = s.rates.minWithdrawUsd ?? 5;
+            document.getElementById('rateJobTiers').value = s.rates.jobTiers || '10, 20, 30';
+
+            // Payments table
+            const pq = paymentQuery.trim().toLowerCase();
+            const filteredPayments = s.payments.filter((p) => !pq
+                || String(p.userName || '').toLowerCase().includes(pq)
+                || String(p.bank || '').toLowerCase().includes(pq));
+            document.getElementById('paymentsEmpty').classList.toggle('hidden', filteredPayments.length > 0);
+            document.getElementById('paymentsTableBody').innerHTML = filteredPayments.map((p) => `
+        <tr>
+          <td class="py-3.5 px-4">${esc(p.userName)}</td>
+          <td class="py-3.5 px-4 tabular-nums">${fmtUsd(p.amountUsd)}</td>
+          <td class="py-3.5 px-4">${esc(p.bank)}</td>
+          <td class="py-3.5 px-4">${esc(p.senderName)}</td>
+          <td class="py-3.5 px-4">
+            <button type="button" onclick="viewReceipt('${esc(p.id)}')" class="px-2.5 py-1 border border-black text-xs font-extrabold hover:bg-black hover:text-white">View</button>
+          </td>
+          <td class="py-3.5 px-4 text-xs">${esc(p.date)}</td>
+          <td class="py-3.5 px-4 uppercase text-xs">${esc(p.status || 'pending')}</td>
+          <td class="py-3.5 px-4 text-right space-x-1.5 whitespace-nowrap">
+            <button type="button" onclick="reviewPayment('${esc(p.id)}','approved')" class="px-3 py-1 bg-black text-white text-xs font-extrabold">Approve</button>
+            <button type="button" onclick="confirmReject('payment','${esc(p.id)}')" class="px-3 py-1 border border-black text-xs font-extrabold">Reject</button>
+          </td>
+        </tr>
+      `).join('');
+
+            // Jobs KPIs & table
+            const budget = s.jobs.reduce((sum, j) => sum + (Number(j.rewardUsd) || 0), 0);
+            document.getElementById('kpiPublishedJobs').textContent = String(s.jobs.length);
+            document.getElementById('kpiContractBudget').textContent = fmtUsd(budget);
+            document.getElementById('jobsEmpty').classList.toggle('hidden', s.jobs.length > 0);
+            document.getElementById('jobsTableBody').innerHTML = s.jobs.map((j) => `
+        <tr>
+          <td class="py-3.5 px-4">${esc(j.title)}</td>
+          <td class="py-3.5 px-4">${esc(j.client)}</td>
+          <td class="py-3.5 px-4">${esc(j.category)}</td>
+          <td class="py-3.5 px-4">${esc(j.delivery)}</td>
+          <td class="py-3.5 px-4 tabular-nums">${fmtUsd(j.rewardUsd)}</td>
+          <td class="py-3.5 px-4 text-right">
+            <button type="button" onclick="confirmDeleteJob('${esc(j.id)}')" class="px-3 py-1 border border-black text-xs font-extrabold hover:bg-black hover:text-white">Delete</button>
+          </td>
+        </tr>
+      `).join('');
+
+            // Applications KPIs & table
+            document.getElementById('kpiTotalApps').textContent = String(s.applications.length);
+            document.getElementById('kpiPendingApps').textContent = String(s.applications.filter((a) => a.status === 'pending').length);
+            document.getElementById('kpiApprovedApps').textContent = String(s.applications.filter((a) => a.status === 'approved').length);
+            document.getElementById('applicationsEmpty').classList.toggle('hidden', s.applications.length > 0);
+            document.getElementById('applicationsTableBody').innerHTML = s.applications.map((a) => `
+        <tr>
+          <td class="py-3.5 px-4">${esc(a.user)}</td>
+          <td class="py-3.5 px-4">${esc(a.jobTitle)}</td>
+          <td class="py-3.5 px-4 text-xs truncate max-w-[200px]">${esc(a.submission)}</td>
+          <td class="py-3.5 px-4 tabular-nums">${fmtUsd(a.rewardUsd)}</td>
+          <td class="py-3.5 px-4 uppercase text-xs">${esc(a.status || 'pending')}</td>
+          <td class="py-3.5 px-4 text-right space-x-1.5 whitespace-nowrap">
+            <button type="button" onclick="reviewApplication('${esc(a.id)}','approved')" class="px-3 py-1 bg-black text-white text-xs font-extrabold">Approve</button>
+            <button type="button" onclick="reviewApplication('${esc(a.id)}','rejected')" class="px-3 py-1 border border-black text-xs font-extrabold">Reject</button>
+          </td>
+        </tr>
+      `).join('');
+
+            // Snaps KPIs & table
+            const approvedSnaps = s.snaps.filter((x) => x.status === 'approved');
+            const snapTotalUsd = approvedSnaps.reduce((sum, x) => sum + (Number(x.rewardUsd ?? s.rates.snapRewardUsd) || 0), 0);
+            document.getElementById('kpiTotalSnaps').textContent = String(s.snaps.length);
+            document.getElementById('kpiPendingSnaps').textContent = String(s.snaps.filter((x) => x.status === 'pending').length);
+            document.getElementById('kpiApprovedSnaps').textContent = String(approvedSnaps.length);
+            document.getElementById('kpiSnapPayoutTotal').textContent = fmtUsd(snapTotalUsd);
+            document.getElementById('snapsEmpty').classList.toggle('hidden', s.snaps.length > 0);
+            document.getElementById('snapsTableBody').innerHTML = s.snaps.map((x) => `
+        <tr>
+          <td class="py-3.5 px-4">${esc(x.user)}</td>
+          <td class="py-3.5 px-4">
+            ${x.imageUrl ? `<img src="${esc(x.imageUrl)}" alt="Snap" class="w-11 h-11 object-cover border border-black" />` : '<span class="text-xs text-[#555555]">No preview</span>'}
+          </td>
+          <td class="py-3.5 px-4 max-w-xs truncate">${esc(x.caption)}</td>
+          <td class="py-3.5 px-4 text-xs">${esc(x.date)}</td>
+          <td class="py-3.5 px-4 uppercase text-xs">${esc(x.status || 'pending')}</td>
+          <td class="py-3.5 px-4 text-right space-x-1.5 whitespace-nowrap">
+            <button type="button" onclick="reviewSnap('${esc(x.id)}','approved')" class="px-3 py-1 bg-black text-white text-xs font-extrabold">Approve</button>
+            <button type="button" onclick="reviewSnap('${esc(x.id)}','rejected')" class="px-3 py-1 border border-black text-xs font-extrabold">Reject</button>
+          </td>
+        </tr>
+      `).join('');
+
+            // Replies table
+            document.getElementById('repliesEmpty').classList.toggle('hidden', s.replies.length > 0);
+            document.getElementById('repliesTableBody').innerHTML = s.replies.map((r) => `
+        <tr>
+          <td class="py-3.5 px-4">${esc(r.user)}</td>
+          <td class="py-3.5 px-4">${esc(r.partner)}</td>
+          <td class="py-3.5 px-4 max-w-xs truncate">${esc(r.replyText)}</td>
+          <td class="py-3.5 px-4 uppercase text-xs">${esc(r.status || 'pending')}</td>
+          <td class="py-3.5 px-4 text-right space-x-1.5 whitespace-nowrap">
+            <button type="button" onclick="reviewReply('${esc(r.id)}','approved')" class="px-3 py-1 bg-black text-white text-xs font-extrabold">Approve</button>
+            <button type="button" onclick="reviewReply('${esc(r.id)}','rejected')" class="px-3 py-1 border border-black text-xs font-extrabold">Reject</button>
+          </td>
+        </tr>
+      `).join('');
+
+            // Withdrawals KPIs & table
+            const wTotal = s.withdrawals.reduce((sum, w) => sum + (Number(w.amountUsd) || 0), 0);
+            const filteredW = s.withdrawals.filter((w) => withdrawalFilter === 'all' || w.wallet === withdrawalFilter);
+            document.getElementById('kpiTotalWithdrawals').textContent = fmtUsd(wTotal);
+            document.getElementById('kpiPendingWithdrawalsCount').textContent = String(s.withdrawals.filter((w) => w.status === 'pending').length);
+            document.getElementById('kpiApprovedWithdrawalsCount').textContent = String(s.withdrawals.filter((w) => w.status === 'approved').length);
+            document.getElementById('withdrawalsEmpty').classList.toggle('hidden', filteredW.length > 0);
+            document.getElementById('withdrawalsTableBody').innerHTML = filteredW.map((w) => `
+        <tr>
+          <td class="py-3.5 px-4">${esc(w.user)}</td>
+          <td class="py-3.5 px-4 uppercase text-xs">${esc(w.wallet)}</td>
+          <td class="py-3.5 px-4 tabular-nums">${fmtUsd(w.amountUsd)}</td>
+          <td class="py-3.5 px-4">${esc(w.bank)}</td>
+          <td class="py-3.5 px-4 tabular-nums">${esc(w.accountNumber)}</td>
+          <td class="py-3.5 px-4">${esc(w.accountName)}</td>
+          <td class="py-3.5 px-4 uppercase text-xs">${esc(w.status || 'pending')}</td>
+          <td class="py-3.5 px-4 text-right space-x-1.5 whitespace-nowrap">
+            <button type="button" onclick="reviewWithdrawal('${esc(w.id)}','approved')" class="px-3 py-1 bg-black text-white text-xs font-extrabold">Approve</button>
+            <button type="button" onclick="confirmReject('withdrawal','${esc(w.id)}')" class="px-3 py-1 border border-black text-xs font-extrabold">Reject</button>
+          </td>
+        </tr>
+      `).join('');
+
+            // Audit log
+            document.getElementById('auditLogEmpty').classList.toggle('hidden', s.auditLog.length > 0);
+            document.getElementById('auditLogBody').innerHTML = s.auditLog.map((e) => `
+        <tr>
+          <td class="py-3 px-4 tabular-nums text-xs">${esc(e.time)}</td>
+          <td class="py-3 px-4">${esc(e.actor)}</td>
+          <td class="py-3 px-4">${esc(e.action)}</td>
+          <td class="py-3 px-4 tabular-nums">${esc(e.target)}</td>
+        </tr>
+      `).join('');
+
+            lucide.createIcons();
+        }
+        window.renderAdminPanel = renderAdminPanel;
+
+        // Action handlers with backend hooks
+        function viewReceipt(id) {
+            const p = window.VERBIT_ADMIN_STATE.payments.find((x) => x.id === id);
+            const body = document.getElementById('receiptModalBody');
+            if (!p) return;
+            body.innerHTML = p.receiptUrl
+                ? `<img src="${esc(p.receiptUrl)}" alt="Receipt for ${esc(p.userName)}" class="w-full max-h-96 object-contain border border-[#E5E5E5]" />`
+                : `<p>Receipt reference: ${esc(p.id)} (${esc(p.senderName)})</p>`;
+            document.getElementById('receiptModal').classList.remove('hidden');
+        }
+
+        async function reviewPayment(id, decision) {
+            const p = window.VERBIT_ADMIN_STATE.payments.find((x) => x.id === id);
+            if (!p) return;
+            if (typeof window.onVerifyPayment === 'function') await window.onVerifyPayment({ id, decision });
+            p.status = decision;
+            if (decision === 'approved') window.VERBIT_ADMIN_STATE.kpis.unlockedUsers += 1;
+            appendAudit(`Payment ${decision}`, id);
+            showBanner(`Payment ${id} marked ${decision}.`);
+            renderAdminPanel();
+        }
+
+        async function reviewApplication(id, decision) {
+            const a = window.VERBIT_ADMIN_STATE.applications.find((x) => x.id === id);
+            if (!a) return;
+            if (typeof window.onReviewApplication === 'function') await window.onReviewApplication({ id, decision });
+            a.status = decision;
+            appendAudit(`Application ${decision}`, id);
+            showBanner(`Application ${id} marked ${decision}.`);
+            renderAdminPanel();
+        }
+
+        async function reviewSnap(id, decision) {
+            const x = window.VERBIT_ADMIN_STATE.snaps.find((item) => item.id === id);
+            if (!x) return;
+            if (typeof window.onReviewSnap === 'function') await window.onReviewSnap({ id, decision });
+            x.status = decision;
+            appendAudit(`Snap ${decision}`, id);
+            showBanner(`Snap ${id} marked ${decision}.`);
+            renderAdminPanel();
+        }
+
+        async function reviewReply(id, decision) {
+            const r = window.VERBIT_ADMIN_STATE.replies.find((item) => item.id === id);
+            if (!r) return;
+            if (typeof window.onReviewReply === 'function') await window.onReviewReply({ id, decision });
+            r.status = decision;
+            appendAudit(`Reply ${decision}`, id);
+            showBanner(`Reply ${id} marked ${decision}.`);
+            renderAdminPanel();
+        }
+
+        async function reviewWithdrawal(id, decision) {
+            const w = window.VERBIT_ADMIN_STATE.withdrawals.find((item) => item.id === id);
+            if (!w) return;
+            if (typeof window.onReviewWithdrawal === 'function') await window.onReviewWithdrawal({ id, decision });
+            w.status = decision;
+            appendAudit(`Withdrawal ${decision}`, id);
+            showBanner(`Withdrawal ${id} marked ${decision}.`);
+            renderAdminPanel();
+        }
+
+        function confirmReject(kind, id) {
+            openConfirm(`Reject ${kind} ${id}?`, 'This action will mark the submission as rejected.', () => {
+                if (kind === 'payment') reviewPayment(id, 'rejected');
+                if (kind === 'withdrawal') reviewWithdrawal(id, 'rejected');
+            });
+        }
+
+        function confirmDeleteJob(id) {
+            openConfirm(`Delete job ${id}?`, 'This removes the job from the remote marketplace.', async () => {
+                if (typeof window.onDeleteJob === 'function') await window.onDeleteJob({ id });
+                window.VERBIT_ADMIN_STATE.jobs = window.VERBIT_ADMIN_STATE.jobs.filter((j) => j.id !== id);
+                appendAudit('Deleted job', id);
+                showBanner(`Job ${id} deleted.`);
+                renderAdminPanel();
+            });
+        }
+
+        // Forms
+        document.getElementById('gatewayConfigForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const payload = {
+                bankName: document.getElementById('gwBankName').value.trim(),
+                accountNumber: document.getElementById('gwAccountNumber').value.trim(),
+                accountName: document.getElementById('gwAccountName').value.trim(),
+                amountUsd: Number(document.getElementById('gwAmount').value) || 0,
+                warningText: document.getElementById('gwWarningText').value.trim(),
+            };
+            if (typeof window.onSaveGatewayConfig === 'function') await window.onSaveGatewayConfig(payload);
+            window.VERBIT_ADMIN_STATE.gateway = payload;
+            appendAudit('Updated gateway config', payload.bankName || 'Gateway');
+            showBanner('Payment gateway configuration saved.');
+            renderAdminPanel();
+        });
+
+        document.getElementById('publishJobForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const job = {
+                id: `JOB-${Date.now().toString().slice(-4)}`,
+                client: document.getElementById('jobClient').value.trim(),
+                category: document.getElementById('jobCategory').value,
+                rewardUsd: Number(document.getElementById('jobReward').value) || 0,
+                delivery: document.getElementById('jobDelivery').value.trim(),
+                title: document.getElementById('jobTitle').value.trim(),
+                instructions: document.getElementById('jobInstructions').value.trim(),
+            };
+            if (!job.title || !job.client) { showBanner('Enter client name and job title.'); return; }
+            if (typeof window.onPublishJob === 'function') await window.onPublishJob(job);
+            window.VERBIT_ADMIN_STATE.jobs.unshift(job);
+            appendAudit('Published job', job.id);
+            e.target.reset();
+            showBanner(`Published ${job.id}.`);
+            renderAdminPanel();
+        });
+
+        document.getElementById('partnerPromptForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const promptObj = {
+                id: `RP-${Date.now().toString().slice(-4)}`,
+                partner: document.getElementById('rpPartnerName').value.trim(),
+                tag: document.getElementById('rpTag').value.trim(),
+                rewardUsd: Number(document.getElementById('rpReward').value) || 0,
+                tone: document.getElementById('rpTone').value.trim(),
+                sla: document.getElementById('rpSla').value.trim(),
+                guideline: document.getElementById('rpGuideline').value.trim(),
+                message: document.getElementById('rpMessage').value.trim(),
+            };
+            if (!promptObj.partner || !promptObj.message) { showBanner('Enter partner name and prompt message.'); return; }
+            if (typeof window.onSavePartnerPrompt === 'function') await window.onSavePartnerPrompt(promptObj);
+            appendAudit('Uploaded partner prompt', promptObj.id);
+            e.target.reset();
+            showBanner(`Saved partner prompt ${promptObj.id}.`);
+            renderAdminPanel();
+        });
+
+        document.getElementById('ratesForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const rates = {
+                mysteryBoxUsd: Number(document.getElementById('rateMysteryUsd').value) || 0,
+                snapRewardUsd: Number(document.getElementById('rateSnapUsd').value) || 0,
+                minWithdrawUsd: Number(document.getElementById('rateMinWithdrawUsd').value) || 0,
+                jobTiers: document.getElementById('rateJobTiers').value.trim(),
+            };
+            if (typeof window.onSaveRatesConfig === 'function') await window.onSaveRatesConfig(rates);
+            window.VERBIT_ADMIN_STATE.rates = rates;
+            appendAudit('Updated earning rates', 'Rates');
+            showBanner('Earning rates saved.');
+            renderAdminPanel();
+        });
+
+        document.getElementById('adminSecurityForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const currentPassword = document.getElementById('secCurrentPass').value;
+            const newPassword = document.getElementById('secNewPass').value;
+            if (!currentPassword || newPassword.length < 8) { showBanner('Provide current password and an 8+ character new password.'); return; }
+            if (typeof window.onChangeAdminPassword === 'function') await window.onChangeAdminPassword({ currentPassword, newPassword });
+            appendAudit('Updated admin password', 'Security');
+            e.target.reset();
+            showBanner('Admin password update submitted.');
+            renderAdminPanel();
+        });
+
+        document.getElementById('revokeSessionsBtn').addEventListener('click', () => {
+            openConfirm('Sign out all sessions?', 'All active admin sessions will be terminated.', async () => {
+                if (typeof window.onRevokeAdminSessions === 'function') await window.onRevokeAdminSessions();
+                window.location.href = '../auth/login.html';
+            });
+        });
+
+        // Filters, modals, drawer
+        document.querySelectorAll('[data-section]').forEach((btn) => btn.addEventListener('click', () => setSection(btn.dataset.section)));
+        document.getElementById('paymentSearch').addEventListener('input', (e) => { paymentQuery = e.target.value; renderAdminPanel(); });
+        document.querySelectorAll('.wfilter').forEach((btn) => btn.addEventListener('click', () => {
+            withdrawalFilter = btn.dataset.wfilter;
+            document.querySelectorAll('.wfilter').forEach((el) => {
+                el.className = el.dataset.wfilter === withdrawalFilter
+                    ? 'wfilter px-3 py-1.5 text-xs font-extrabold bg-black text-white'
+                    : 'wfilter px-3 py-1.5 text-xs font-extrabold border border-[#E5E5E5]';
+            });
+            renderAdminPanel();
+        }));
+
+        document.getElementById('closeBannerBtn').addEventListener('click', () => document.getElementById('adminBanner').classList.add('hidden'));
+        document.getElementById('closeReceiptModal').addEventListener('click', () => document.getElementById('receiptModal').classList.add('hidden'));
+        document.getElementById('confirmCancelBtn').addEventListener('click', () => { pendingConfirmFn = null; document.getElementById('confirmModal').classList.add('hidden'); });
+        document.getElementById('confirmProceedBtn').addEventListener('click', async () => {
+            const fn = pendingConfirmFn;
+            pendingConfirmFn = null;
+            document.getElementById('confirmModal').classList.add('hidden');
+            if (fn) await fn();
+        });
+
+        const sideNavbar = document.getElementById('sideNavbar');
+        const sidebarBackdrop = document.getElementById('sidebarBackdrop');
+        const closeDrawer = () => { sideNavbar.classList.add('-translate-x-full'); sidebarBackdrop.classList.add('hidden'); };
+        document.getElementById('openDrawerBtn').addEventListener('click', () => { sideNavbar.classList.remove('-translate-x-full'); sidebarBackdrop.classList.remove('hidden'); });
+        document.getElementById('closeDrawerBtn').addEventListener('click', closeDrawer);
+        sidebarBackdrop.addEventListener('click', closeDrawer);
+        document.getElementById('adminLogoutBtn').addEventListener('click', () => { window.location.href = '../auth/login.html'; });
+
+        setSection('overview');
+        renderAdminPanel();
+    </script>
+</body>
+
+</html>

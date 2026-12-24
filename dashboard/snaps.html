@@ -1,0 +1,860 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>VERBIT Snaps — Upload &amp; Track ($2 / Snap)</title>
+
+    <!-- Google Fonts: Bold Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap"
+        rel="stylesheet" />
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+                    },
+                    colors: {
+                        verbit: {
+                            primary: '#8055FF',
+                            deep: '#5425B8',
+                            soft: '#C4A7FF',
+                            tint: '#F3EEFF',
+                            white: '#FFFFFF',
+                            darkCanvas: '#0D091A',
+                            darkCard: '#191230',
+                            darkBorder: '#31235A',
+                        },
+                    },
+                },
+            },
+        };
+    </script>
+
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <style>
+        .tabular-nums {
+            font-variant-numeric: tabular-nums;
+        }
+
+        @keyframes toast-in {
+            from {
+                opacity: 0;
+                transform: translateY(-10px) scale(0.98);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        .toast-enter {
+            animation: toast-in 0.25s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .toast-enter {
+                animation: none;
+            }
+        }
+    </style>
+</head>
+
+<body
+    class="bg-verbit-tint dark:bg-verbit-darkCanvas text-verbit-deep dark:text-white font-sans font-semibold antialiased selection:bg-verbit-primary selection:text-white">
+
+    <!-- ===================== MOBILE SIDEBAR BACKDROP ===================== -->
+    <div id="sidebarBackdrop" class="fixed inset-0 z-40 bg-verbit-darkCanvas/65 backdrop-blur-sm hidden lg:hidden"
+        aria-hidden="true"></div>
+
+    <!-- ===================== SIDE NAVBAR (DESKTOP FIXED + MOBILE DRAWER) ===================== -->
+    <aside id="sideNavbar" aria-label="Primary Navigation"
+        class="fixed top-0 left-0 z-50 h-screen w-72 -translate-x-full lg:translate-x-0 transition-transform duration-300 ease-out bg-verbit-white dark:bg-verbit-darkCard border-r border-verbit-soft/50 dark:border-verbit-darkBorder flex flex-col justify-between px-4 py-6">
+        <div>
+            <!-- Brand Header -->
+            <div class="flex items-center justify-between px-2 mb-7">
+                <a href="./index.html" class="flex items-center gap-3 group">
+                    <div
+                        class="w-10 h-10 rounded-2xl bg-gradient-to-br from-verbit-primary to-verbit-deep flex items-center justify-center text-white shadow-lg shadow-verbit-primary/25">
+                        <i data-lucide="zap" class="w-5 h-5 fill-white"></i>
+                    </div>
+                    <div>
+                        <span class="text-xl font-extrabold tracking-tight block leading-none">VERBIT</span>
+                        <span class="text-[11px] font-bold text-verbit-primary tracking-wider uppercase">Member
+                            Hub</span>
+                    </div>
+                </a>
+                <button id="closeDrawerBtn" type="button" aria-label="Close navigation menu"
+                    class="lg:hidden p-2 rounded-xl text-verbit-deep dark:text-verbit-soft hover:bg-verbit-tint dark:hover:bg-verbit-darkBorder/60">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+
+            <!-- Required Nav Links -->
+            <nav class="space-y-1.5" aria-label="Main menu">
+                <a href="./index.html"
+                    class="flex items-center gap-3 px-3.5 py-3 rounded-2xl text-sm font-bold text-verbit-deep/80 dark:text-verbit-soft hover:bg-verbit-tint dark:hover:bg-verbit-darkBorder/60 transition-colors">
+                    <i data-lucide="layout-dashboard" class="w-4 h-4 shrink-0"></i>
+                    <span>Dashboard</span>
+                </a>
+                <a href="./snaps.html" aria-current="page"
+                    class="flex items-center gap-3 px-3.5 py-3 rounded-2xl text-sm font-bold bg-verbit-primary text-white shadow-md shadow-verbit-primary/25">
+                    <i data-lucide="camera" class="w-4 h-4 shrink-0"></i>
+                    <span>VERBIT Snaps</span>
+                </a>
+                <a href="./jobs.html"
+                    class="flex items-center gap-3 px-3.5 py-3 rounded-2xl text-sm font-bold text-verbit-deep/80 dark:text-verbit-soft hover:bg-verbit-tint dark:hover:bg-verbit-darkBorder/60 transition-colors">
+                    <i data-lucide="laptop" class="w-4 h-4 shrink-0"></i>
+                    <span>VERBIT Remote</span>
+                </a>
+                <a href="./chat.html"
+                    class="flex items-center gap-3 px-3.5 py-3 rounded-2xl text-sm font-bold text-verbit-deep/80 dark:text-verbit-soft hover:bg-verbit-tint dark:hover:bg-verbit-darkBorder/60 transition-colors">
+                    <i data-lucide="message-square-heart" class="w-4 h-4 shrink-0"></i>
+                    <span>Reply Partner</span>
+                </a>
+                <a href="./mystery-box.html"
+                    class="flex items-center gap-3 px-3.5 py-3 rounded-2xl text-sm font-bold text-verbit-deep/80 dark:text-verbit-soft hover:bg-verbit-tint dark:hover:bg-verbit-darkBorder/60 transition-colors">
+                    <i data-lucide="vault" class="w-4 h-4 shrink-0"></i>
+                    <span>Mystery Vault</span>
+                </a>
+                <a href="./leaderboard.html"
+                    class="flex items-center gap-3 px-3.5 py-3 rounded-2xl text-sm font-bold text-verbit-deep/80 dark:text-verbit-soft hover:bg-verbit-tint dark:hover:bg-verbit-darkBorder/60 transition-colors">
+                    <i data-lucide="trophy" class="w-4 h-4 shrink-0"></i>
+                    <span>Leaderboard</span>
+                </a>
+                <a href="./withdrawals.html"
+                    class="flex items-center gap-3 px-3.5 py-3 rounded-2xl text-sm font-bold text-verbit-deep/80 dark:text-verbit-soft hover:bg-verbit-tint dark:hover:bg-verbit-darkBorder/60 transition-colors">
+                    <i data-lucide="wallet" class="w-4 h-4 shrink-0"></i>
+                    <span>Payout</span>
+                </a>
+                <a href="/dashboard/setting.html"
+                    class="flex items-center gap-3 px-3.5 py-3 rounded-2xl text-sm font-bold text-verbit-deep/80 dark:text-verbit-soft hover:bg-verbit-tint dark:hover:bg-verbit-darkBorder/60 transition-colors">
+                    <i data-lucide="settings" class="w-4 h-4 shrink-0"></i>
+                    <span>Settings</span>
+                </a>
+            </nav>
+        </div>
+
+        <!-- Logout Action -->
+        <div class="pt-4 border-t border-verbit-soft/40 dark:border-verbit-darkBorder">
+            <button id="logoutBtn" type="button"
+                class="w-full flex items-center gap-3 px-3.5 py-3 rounded-2xl text-sm font-extrabold text-red-600 dark:text-red-400 hover:bg-red-50 dark:hover:bg-red-950/40 transition-colors">
+                <i data-lucide="log-out" class="w-4 h-4 shrink-0"></i>
+                <span>Logout</span>
+            </button>
+        </div>
+    </aside>
+
+    <!-- ===================== MAIN SHELL ===================== -->
+    <div class="lg:pl-72 min-h-screen flex flex-col">
+
+        <!-- TOP HEADER -->
+        <header
+            class="sticky top-0 z-30 bg-verbit-white/90 dark:bg-verbit-darkCard/90 backdrop-blur-md border-b border-verbit-soft/50 dark:border-verbit-darkBorder px-4 sm:px-6 lg:px-8 py-3.5">
+            <div class="max-w-7xl mx-auto flex items-center justify-between gap-3">
+                <div class="flex items-center gap-3">
+                    <button id="openDrawerBtn" type="button" aria-label="Open side navigation"
+                        class="lg:hidden p-2.5 rounded-2xl bg-verbit-tint dark:bg-verbit-darkBorder/60 text-verbit-deep dark:text-verbit-soft hover:bg-verbit-soft/40 transition-colors">
+                        <i data-lucide="menu" class="w-5 h-5"></i>
+                    </button>
+                    <div>
+                        <p class="text-[11px] font-extrabold uppercase tracking-widest text-verbit-primary">$2.00 /
+                            Approved Snap</p>
+                        <h2 class="text-base sm:text-lg font-extrabold tracking-tight leading-tight">VERBIT Snaps</h2>
+                    </div>
+                </div>
+
+                <div class="flex items-center gap-2 sm:gap-3">
+                    <!-- Rate Badge -->
+                    <div
+                        class="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-verbit-tint dark:bg-verbit-darkBorder/70 border border-verbit-soft/60 dark:border-verbit-darkBorder text-xs font-extrabold tabular-nums">
+                        <span class="w-2 h-2 rounded-full bg-verbit-primary"></span>
+                        <span>$1 = ₦1,000</span>
+                    </div>
+
+                    <!-- Payout Alerts Toggle -->
+                    <button id="feedToggleBtn" type="button" title="Toggle live payout pop-up feed"
+                        class="inline-flex items-center gap-1.5 px-3 py-2 rounded-full bg-verbit-tint dark:bg-verbit-darkBorder/70 border border-verbit-soft/60 dark:border-verbit-darkBorder text-xs font-bold text-verbit-deep dark:text-verbit-soft hover:border-verbit-primary transition-colors">
+                        <i data-lucide="bell-ring" class="w-3.5 h-3.5 text-verbit-primary"></i>
+                        <span id="feedStatusLabel" class="hidden md:inline">Alerts On</span>
+                    </button>
+
+                    <!-- Light / Dark Mode Toggle -->
+                    <button id="themeToggleBtn" type="button" aria-label="Toggle light or dark mode"
+                        class="p-2.5 rounded-full bg-verbit-tint dark:bg-verbit-darkBorder/70 border border-verbit-soft/60 dark:border-verbit-darkBorder text-verbit-deep dark:text-verbit-soft hover:border-verbit-primary transition-colors">
+                        <i id="themeIcon" data-lucide="moon" class="w-4 h-4"></i>
+                    </button>
+
+                    <!-- Profile Chip -->
+                    <div
+                        class="flex items-center gap-2 pl-1.5 pr-3 py-1 rounded-full bg-verbit-deep text-white shadow-sm">
+                        <div class="w-7 h-7 rounded-full bg-verbit-primary flex items-center justify-center text-xs font-extrabold"
+                            id="userAvatarInitials">G</div>
+                        <span id="headerUsername" class="text-xs font-extrabold tracking-tight">Guzy</span>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- PAGE CONTENT -->
+        <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 pt-6 pb-28 lg:pb-12 space-y-8">
+
+            <!-- GREETING & SYNC BAR -->
+            <section class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+                <div>
+                    <h1 id="greetingHeading" class="text-2xl sm:text-3xl lg:text-4xl font-extrabold tracking-tight">
+                        Good evening, Guzy
+                    </h1>
+                    <p class="text-sm font-semibold text-verbit-deep/70 dark:text-verbit-soft/80 mt-1">
+                        Earn <span class="font-extrabold text-verbit-primary tabular-nums">$2.00</span> per
+                        approved snap 
+                    </p>
+                </div>
+                <div
+                    class="inline-flex items-center gap-2 self-start md:self-auto px-4 py-2 rounded-2xl bg-verbit-white dark:bg-verbit-darkCard border border-verbit-soft/60 dark:border-verbit-darkBorder text-xs font-extrabold tabular-nums shadow-sm">
+                    <i data-lucide="refresh-cw" class="w-3.5 h-3.5 text-verbit-primary"></i>
+                    <span id="syncStatusText">Awaiting live sync</span>
+                </div>
+            </section>
+
+            <!-- 3 SNAP RECORD CARDS -->
+            <section aria-label="Snap Records" class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                <!-- Total Snap Earning -->
+                <article
+                    class="rounded-[28px] p-6 bg-gradient-to-br from-verbit-deep via-verbit-primary to-[#6738F5] text-white shadow-xl shadow-verbit-primary/20 flex flex-col justify-between min-h-[172px]">
+                    <div class="flex items-center justify-between">
+                        <div
+                            class="w-11 h-11 rounded-2xl bg-white/15 border border-white/20 flex items-center justify-center">
+                            <i data-lucide="badge-dollar-sign" class="w-5 h-5 text-white"></i>
+                        </div>
+                        <span
+                            class="px-3 py-1 rounded-full bg-white/15 border border-white/20 text-xs font-extrabold">Approved</span>
+                    </div>
+                    <div class="mt-6">
+                        <p class="text-xs font-bold uppercase tracking-wider text-white/80">Total Snap Earning</p>
+                        <p id="totalSnapEarningUsd"
+                            class="text-3xl sm:text-4xl font-extrabold tracking-tight tabular-nums mt-1">$0.00</p>
+                        <p id="totalSnapEarningNgn" class="text-xs font-bold text-verbit-tint/90 tabular-nums mt-0.5">₦0
+                        </p>
+                    </div>
+                </article>
+
+                <!-- Pending Snap -->
+                <article
+                    class="rounded-[28px] p-6 bg-verbit-white dark:bg-verbit-darkCard border border-verbit-soft/70 dark:border-verbit-darkBorder shadow-sm flex flex-col justify-between min-h-[172px]">
+                    <div class="flex items-center justify-between">
+                        <div
+                            class="w-11 h-11 rounded-2xl bg-verbit-tint dark:bg-verbit-darkBorder text-verbit-primary flex items-center justify-center">
+                            <i data-lucide="clock-3" class="w-5 h-5"></i>
+                        </div>
+                        <span id="pendingSnapBadge"
+                            class="px-3 py-1 rounded-full bg-verbit-tint dark:bg-verbit-darkBorder text-verbit-primary text-xs font-extrabold tabular-nums">0
+                            Pending</span>
+                    </div>
+                    <div class="mt-6">
+                        <p
+                            class="text-xs font-bold uppercase tracking-wider text-verbit-deep/65 dark:text-verbit-soft/75">
+                            Pending Snap</p>
+                        <p id="pendingSnapCount"
+                            class="text-3xl sm:text-4xl font-extrabold tracking-tight tabular-nums mt-1">0</p>
+                        <p id="pendingSnapValue" class="text-xs font-bold text-verbit-primary tabular-nums mt-0.5">$0.00
+                            • ₦0 est.</p>
+                    </div>
+                </article>
+
+                <!-- Total Uploaded Snap -->
+                <article
+                    class="rounded-[28px] p-6 bg-verbit-white dark:bg-verbit-darkCard border border-verbit-soft/70 dark:border-verbit-darkBorder shadow-sm flex flex-col justify-between min-h-[172px]">
+                    <div class="flex items-center justify-between">
+                        <div
+                            class="w-11 h-11 rounded-2xl bg-verbit-tint dark:bg-verbit-darkBorder text-verbit-deep dark:text-verbit-soft flex items-center justify-center">
+                            <i data-lucide="images" class="w-5 h-5"></i>
+                        </div>
+                        <span
+                            class="px-3 py-1 rounded-full bg-verbit-tint dark:bg-verbit-darkBorder text-verbit-deep dark:text-verbit-soft text-xs font-extrabold">All
+                            Time</span>
+                    </div>
+                    <div class="mt-6">
+                        <p
+                            class="text-xs font-bold uppercase tracking-wider text-verbit-deep/65 dark:text-verbit-soft/75">
+                            Total Uploaded Snap</p>
+                        <p id="totalUploadedSnap"
+                            class="text-3xl sm:text-4xl font-extrabold tracking-tight tabular-nums mt-1">0</p>
+                        <p class="text-xs font-bold text-verbit-deep/65 dark:text-verbit-soft/75 mt-0.5">Submissions
+                            recorded</p>
+                    </div>
+                </article>
+            </section>
+
+            <!-- SNAP UPLOAD STUDIO -->
+            <section aria-labelledby="uploadHeading"
+                class="rounded-3xl bg-verbit-white dark:bg-verbit-darkCard border border-verbit-soft/70 dark:border-verbit-darkBorder p-6 sm:p-8 shadow-sm">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-6">
+                    <div>
+                        <h2 id="uploadHeading" class="text-lg sm:text-xl font-extrabold tracking-tight">Upload a Snap
+                        </h2>
+                        <p class="text-xs font-semibold text-verbit-deep/70 dark:text-verbit-soft/75 mt-0.5">
+                            JPG, PNG, or WEBP up to 5MB. Potential reward: <span
+                                class="font-extrabold text-verbit-primary tabular-nums">$2.00 (₦2,000)</span> upon
+                            approval.
+                        </p>
+                    </div>
+                    <span
+                        class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-verbit-tint dark:bg-verbit-darkBorder text-xs font-extrabold text-verbit-primary self-start sm:self-auto">
+                        <i data-lucide="shield-check" class="w-3.5 h-3.5"></i>
+                        Review Required
+                    </span>
+                </div>
+
+                <form id="snapUploadForm" novalidate class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+                    <!-- Dropzone -->
+                    <div class="lg:col-span-7">
+                        <label id="dropzoneLabel" for="snapFileInput"
+                            class="group flex flex-col items-center justify-center rounded-3xl border-2 border-dashed border-verbit-soft dark:border-verbit-darkBorder bg-verbit-tint/60 dark:bg-verbit-darkCanvas/60 hover:border-verbit-primary transition-colors p-6 min-h-[230px] cursor-pointer relative overflow-hidden">
+                            <input id="snapFileInput" type="file" accept="image/jpeg,image/png,image/webp"
+                                class="sr-only" />
+
+                            <div id="dropzoneEmpty" class="text-center space-y-2">
+                                <div
+                                    class="w-14 h-14 mx-auto rounded-2xl bg-verbit-white dark:bg-verbit-darkCard border border-verbit-soft/60 dark:border-verbit-darkBorder text-verbit-primary flex items-center justify-center shadow-sm group-hover:scale-105 transition-transform">
+                                    <i data-lucide="upload-cloud" class="w-7 h-7"></i>
+                                </div>
+                                <p class="text-sm font-extrabold">Tap to choose or drag your snap here</p>
+                                <p class="text-xs font-semibold text-verbit-deep/65 dark:text-verbit-soft/75">Clear,
+                                    uncropped photo • Max 5MB</p>
+                            </div>
+
+                            <div id="dropzonePreview" class="hidden w-full flex-col items-center gap-3">
+                                <img id="previewImg" alt="Selected snap preview"
+                                    class="max-h-48 w-auto rounded-2xl object-cover shadow-md border border-verbit-soft/60" />
+                                <div class="flex items-center gap-3">
+                                    <span id="previewMeta"
+                                        class="text-xs font-extrabold text-verbit-deep dark:text-verbit-soft truncate max-w-[220px]"></span>
+                                    <button id="clearFileBtn" type="button"
+                                        class="px-3 py-1 rounded-full bg-red-600 text-white text-xs font-extrabold hover:bg-red-700 transition-colors">
+                                        Remove
+                                    </button>
+                                </div>
+                            </div>
+                        </label>
+                        <p id="snapFileError" class="hidden mt-2 text-xs font-extrabold text-red-600 dark:text-red-400">
+                        </p>
+                    </div>
+
+                    <!-- Caption & Submit -->
+                    <div class="lg:col-span-5 space-y-4">
+                        <div>
+                            <label for="snapCaption"
+                                class="block text-xs font-extrabold uppercase tracking-wider text-verbit-deep/80 dark:text-verbit-soft mb-2">
+                                Snap Caption / Note (Optional)
+                            </label>
+                            <textarea id="snapCaption" rows="3" maxlength="120"
+                                placeholder="Add a short context note for reviewers..."
+                                class="w-full rounded-2xl px-4 py-3 text-sm font-semibold bg-verbit-tint/60 dark:bg-verbit-darkCanvas border border-verbit-soft/70 dark:border-verbit-darkBorder focus:outline-none focus:border-verbit-primary focus:ring-2 focus:ring-verbit-primary/20 transition-all resize-none"></textarea>
+                            <div class="flex justify-end mt-1">
+                                <span id="captionCounter"
+                                    class="text-[11px] font-bold text-verbit-deep/60 dark:text-verbit-soft/70 tabular-nums">0
+                                    / 120</span>
+                            </div>
+                        </div>
+
+                        <div
+                            class="rounded-2xl bg-verbit-tint dark:bg-verbit-darkBorder/50 border border-verbit-soft/60 dark:border-verbit-darkBorder p-4 flex items-center justify-between">
+                            <span class="text-xs font-bold text-verbit-deep/80 dark:text-verbit-soft">Approval
+                                Reward</span>
+                            <span class="text-sm font-extrabold text-verbit-primary tabular-nums">$2.00 (₦2,000)</span>
+                        </div>
+
+                        <div id="uploadFeedback" class="hidden rounded-2xl px-4 py-3 text-xs font-extrabold"></div>
+
+                        <button id="submitSnapBtn" type="submit"
+                            class="w-full py-3.5 px-6 rounded-full bg-verbit-primary text-white text-sm font-extrabold hover:bg-verbit-deep transition-colors shadow-lg shadow-verbit-primary/25 flex items-center justify-center gap-2 disabled:opacity-60 disabled:cursor-not-allowed">
+                            <i data-lucide="send" class="w-4 h-4"></i>
+                            <span id="submitSnapLabel">Submit Snap for Review</span>
+                        </button>
+                    </div>
+                </form>
+            </section>
+
+            <!-- APPROVED & PENDING SNAPS TABLE -->
+            <section aria-labelledby="snapsTableHeading"
+                class="rounded-3xl bg-verbit-white dark:bg-verbit-darkCard border border-verbit-soft/70 dark:border-verbit-darkBorder shadow-sm overflow-hidden">
+                <div
+                    class="px-6 py-5 border-b border-verbit-soft/40 dark:border-verbit-darkBorder flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                    <div>
+                        <h2 id="snapsTableHeading" class="text-lg sm:text-xl font-extrabold tracking-tight">Snap
+                            Submissions Record</h2>
+                        <p class="text-xs font-semibold text-verbit-deep/65 dark:text-verbit-soft/75 mt-0.5">
+                            Tracks approved ($2.00) and pending snaps from your account.
+                        </p>
+                    </div>
+
+                    <!-- Filter Tabs -->
+                    <div class="inline-flex p-1 rounded-full bg-verbit-tint dark:bg-verbit-darkCanvas border border-verbit-soft/60 dark:border-verbit-darkBorder self-start sm:self-auto"
+                        role="tablist" aria-label="Filter snaps by status">
+                        <button type="button" data-filter="all"
+                            class="filter-tab px-4 py-1.5 rounded-full text-xs font-extrabold bg-verbit-primary text-white transition-colors">All</button>
+                        <button type="button" data-filter="approved"
+                            class="filter-tab px-4 py-1.5 rounded-full text-xs font-extrabold text-verbit-deep dark:text-verbit-soft hover:text-verbit-primary transition-colors">Approved</button>
+                        <button type="button" data-filter="pending"
+                            class="filter-tab px-4 py-1.5 rounded-full text-xs font-extrabold text-verbit-deep dark:text-verbit-soft hover:text-verbit-primary transition-colors">Pending</button>
+                    </div>
+                </div>
+
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left border-collapse min-w-[680px]">
+                        <thead>
+                            <tr
+                                class="bg-verbit-tint/80 dark:bg-verbit-darkBorder/40 text-[11px] font-extrabold uppercase tracking-wider text-verbit-deep/75 dark:text-verbit-soft">
+                                <th class="py-3.5 px-6">Snap / ID</th>
+                                <th class="py-3.5 px-4">Caption / Note</th>
+                                <th class="py-3.5 px-4">Reward (USD)</th>
+                                <th class="py-3.5 px-4">NGN (×1,000)</th>
+                                <th class="py-3.5 px-4">Status</th>
+                                <th class="py-3.5 px-6 text-right">Submitted</th>
+                            </tr>
+                        </thead>
+                        <tbody id="snapsTableBody"
+                            class="divide-y divide-verbit-soft/30 dark:divide-verbit-darkBorder text-sm font-bold">
+                            <!-- Populated strictly from VERBIT_SNAPS_STATE.snaps; no demo rows -->
+                        </tbody>
+                    </table>
+                </div>
+
+                <div id="snapsEmptyState" class="py-12 px-6 text-center">
+                    <div
+                        class="w-12 h-12 rounded-2xl bg-verbit-tint dark:bg-verbit-darkBorder text-verbit-primary flex items-center justify-center mx-auto mb-3">
+                        <i data-lucide="camera-off" class="w-6 h-6"></i>
+                    </div>
+                    <p id="snapsEmptyTitle" class="text-sm font-extrabold">No snap submissions yet</p>
+                    <p class="text-xs font-semibold text-verbit-deep/65 dark:text-verbit-soft/75 mt-1">
+                        Approved and pending snaps from your backend will appear here automatically.
+                    </p>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- ===================== FIXED BOTTOM NAVBAR (SMALL SCREENS) ===================== -->
+    <nav aria-label="Mobile Quick Navigation"
+        class="lg:hidden fixed bottom-0 inset-x-0 z-40 bg-verbit-white/95 dark:bg-verbit-darkCard/95 backdrop-blur-md border-t border-verbit-soft/60 dark:border-verbit-darkBorder px-2 py-2 shadow-2xl">
+        <div class="grid grid-cols-5 gap-1 max-w-xl mx-auto">
+            <a href="./index.html"
+                class="flex flex-col items-center justify-center py-1.5 rounded-2xl text-[11px] font-bold text-verbit-deep/75 dark:text-verbit-soft">
+                <i data-lucide="layout-dashboard" class="w-4 h-4 mb-0.5"></i>
+                <span>Home</span>
+            </a>
+            <a href="./snaps.html" aria-current="page"
+                class="flex flex-col items-center justify-center py-1.5 rounded-2xl text-[11px] font-extrabold bg-verbit-tint dark:bg-verbit-darkBorder text-verbit-primary">
+                <i data-lucide="camera" class="w-4 h-4 mb-0.5"></i>
+                <span>Snaps</span>
+            </a>
+            <a href="./jobs.html"
+                class="flex flex-col items-center justify-center py-1.5 rounded-2xl text-[11px] font-bold text-verbit-deep/75 dark:text-verbit-soft">
+                <i data-lucide="laptop" class="w-4 h-4 mb-0.5"></i>
+                <span>Remote</span>
+            </a>
+            <a href="./mystery-box.html"
+                class="flex flex-col items-center justify-center py-1.5 rounded-2xl text-[11px] font-bold text-verbit-deep/75 dark:text-verbit-soft">
+                <i data-lucide="vault" class="w-4 h-4 mb-0.5"></i>
+                <span>Vault</span>
+            </a>
+            <a href="./withdrawals.html"
+                class="flex flex-col items-center justify-center py-1.5 rounded-2xl text-[11px] font-bold text-verbit-deep/75 dark:text-verbit-soft">
+                <i data-lucide="wallet" class="w-4 h-4 mb-0.5"></i>
+                <span>Payout</span>
+            </a>
+        </div>
+    </nav>
+
+    <!-- ===================== AUTOMATIC PAYOUT POP-UP CONTAINER ===================== -->
+    <div id="payoutToastHost" aria-live="polite" aria-atomic="false"
+        class="fixed top-20 right-4 z-50 w-[calc(100vw-2rem)] max-w-sm space-y-2.5 pointer-events-none"></div>
+
+    <!-- ===================== SNAPS PAGE CONTROLLER ===================== -->
+    <script>
+        const USD_TO_NGN_RATE = 1000;
+        const SNAP_REWARD_USD = 2;
+        const MAX_FILE_BYTES = 5 * 1024 * 1024;
+        const ALLOWED_TYPES = ['image/jpeg', 'image/png', 'image/webp'];
+
+        // Live-ready state container (no hardcoded demo numbers or sample rows)
+        window.VERBIT_SNAPS_STATE = {
+            user: {
+                name: 'Guzy',
+                synced: false,
+            },
+            summary: {
+                totalEarnedUsd: 0,
+                pendingCount: 0,
+                totalUploaded: 0,
+            },
+            snaps: [],          // { id, thumbUrl, caption, status: 'approved'|'pending', rewardUsd, date }
+            livePayoutFeed: [], // { user, amountUsd, wallet }
+            alertsEnabled: true,
+        };
+
+        let activeFilter = 'all';
+        let selectedFile = null;
+        let previewObjectUrl = null;
+
+        function formatUSD(value) {
+            return new Intl.NumberFormat('en-US', {
+                style: 'currency',
+                currency: 'USD',
+                minimumFractionDigits: 2,
+                maximumFractionDigits: 2,
+            }).format(Number(value) || 0);
+        }
+
+        function usdToNgn(usdValue) {
+            return '₦' + new Intl.NumberFormat('en-NG', {
+                maximumFractionDigits: 0,
+            }).format((Number(usdValue) || 0) * USD_TO_NGN_RATE);
+        }
+
+        function getTimeGreeting() {
+            const hour = new Date().getHours();
+            if (hour < 12) return 'Good morning';
+            if (hour < 18) return 'Good afternoon';
+            return 'Good evening';
+        }
+
+        function escapeHtml(str) {
+            return String(str ?? '')
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;');
+        }
+
+        function renderSnapsPage(nextState = {}) {
+            if (nextState.user) Object.assign(window.VERBIT_SNAPS_STATE.user, nextState.user);
+            if (nextState.summary) Object.assign(window.VERBIT_SNAPS_STATE.summary, nextState.summary);
+            if (Array.isArray(nextState.snaps)) window.VERBIT_SNAPS_STATE.snaps = nextState.snaps;
+
+            const { user, summary, snaps } = window.VERBIT_SNAPS_STATE;
+            const displayName = (user.name || 'Guzy').trim();
+
+            document.getElementById('headerUsername').textContent = displayName;
+            document.getElementById('userAvatarInitials').textContent = displayName.charAt(0).toUpperCase() || 'V';
+            document.getElementById('greetingHeading').textContent = `${getTimeGreeting()}, ${displayName}`;
+            document.getElementById('syncStatusText').textContent = user.synced ? 'Live account synced' : 'Awaiting live sync';
+
+            const derivedApproved = snaps.filter((s) => s.status === 'approved').length;
+            const derivedPending = snaps.filter((s) => s.status === 'pending').length;
+
+            const totalEarnedUsd = summary.totalEarnedUsd ?? (derivedApproved * SNAP_REWARD_USD);
+            const pendingCount = summary.pendingCount ?? derivedPending;
+            const totalUploaded = summary.totalUploaded ?? snaps.length;
+            const pendingEstUsd = pendingCount * SNAP_REWARD_USD;
+
+            document.getElementById('totalSnapEarningUsd').textContent = formatUSD(totalEarnedUsd);
+            document.getElementById('totalSnapEarningNgn').textContent = usdToNgn(totalEarnedUsd);
+            document.getElementById('pendingSnapCount').textContent = String(pendingCount);
+            document.getElementById('pendingSnapBadge').textContent = `${pendingCount} Pending`;
+            document.getElementById('pendingSnapValue').textContent = `${formatUSD(pendingEstUsd)} • ${usdToNgn(pendingEstUsd)} est.`;
+            document.getElementById('totalUploadedSnap').textContent = String(totalUploaded);
+
+            const filtered = snaps.filter((item) => activeFilter === 'all' || item.status === activeFilter);
+            const tbody = document.getElementById('snapsTableBody');
+            const emptyState = document.getElementById('snapsEmptyState');
+            const emptyTitle = document.getElementById('snapsEmptyTitle');
+
+            if (!filtered.length) {
+                tbody.innerHTML = '';
+                emptyTitle.textContent = activeFilter === 'all'
+                    ? 'No snap submissions yet'
+                    : `No ${activeFilter} snaps found`;
+                emptyState.classList.remove('hidden');
+                return;
+            }
+
+            emptyState.classList.add('hidden');
+            tbody.innerHTML = filtered.map((snap) => {
+                const isApproved = snap.status === 'approved';
+                const reward = snap.rewardUsd ?? (isApproved ? SNAP_REWARD_USD : 0);
+                const pillClass = isApproved
+                    ? 'bg-emerald-100 text-emerald-800 dark:bg-emerald-950/60 dark:text-emerald-300'
+                    : 'bg-verbit-tint text-verbit-primary dark:bg-verbit-darkBorder dark:text-verbit-soft';
+                const statusLabel = isApproved ? 'Approved' : 'Pending';
+                const thumb = snap.thumbUrl
+                    ? `<img src="${escapeHtml(snap.thumbUrl)}" alt="Snap thumbnail" class="w-10 h-10 rounded-xl object-cover border border-verbit-soft/60 shrink-0" />`
+                    : `<div class="w-10 h-10 rounded-xl bg-verbit-tint dark:bg-verbit-darkBorder text-verbit-primary flex items-center justify-center shrink-0"><i data-lucide="image" class="w-4 h-4"></i></div>`;
+
+                return `
+          <tr class="hover:bg-verbit-tint/50 dark:hover:bg-verbit-darkBorder/30 transition-colors">
+            <td class="py-4 px-6">
+              <div class="flex items-center gap-3">
+                ${thumb}
+                <span class="font-extrabold tabular-nums">${escapeHtml(snap.id || 'SNAP')}</span>
+              </div>
+            </td>
+            <td class="py-4 px-4 text-verbit-deep/80 dark:text-verbit-soft max-w-xs truncate">${escapeHtml(snap.caption || '—')}</td>
+            <td class="py-4 px-4 tabular-nums font-extrabold">${formatUSD(reward)}</td>
+            <td class="py-4 px-4 tabular-nums text-verbit-primary font-extrabold">${usdToNgn(reward)}</td>
+            <td class="py-4 px-4">
+              <span class="inline-flex px-3 py-1 rounded-full text-xs font-extrabold ${pillClass}">${statusLabel}</span>
+            </td>
+            <td class="py-4 px-6 text-right text-xs font-bold text-verbit-deep/70 dark:text-verbit-soft/75">${escapeHtml(snap.date || '')}</td>
+          </tr>
+        `;
+            }).join('');
+
+            lucide.createIcons();
+        }
+
+        window.renderSnapsPage = renderSnapsPage;
+
+        // Filter tabs
+        document.querySelectorAll('.filter-tab').forEach((btn) => {
+            btn.addEventListener('click', () => {
+                activeFilter = btn.dataset.filter;
+                document.querySelectorAll('.filter-tab').forEach((tab) => {
+                    const isActive = tab.dataset.filter === activeFilter;
+                    tab.className = isActive
+                        ? 'filter-tab px-4 py-1.5 rounded-full text-xs font-extrabold bg-verbit-primary text-white transition-colors'
+                        : 'filter-tab px-4 py-1.5 rounded-full text-xs font-extrabold text-verbit-deep dark:text-verbit-soft hover:text-verbit-primary transition-colors';
+                });
+                renderSnapsPage();
+            });
+        });
+
+        // File selection & validation
+        const snapFileInput = document.getElementById('snapFileInput');
+        const dropzoneLabel = document.getElementById('dropzoneLabel');
+        const dropzoneEmpty = document.getElementById('dropzoneEmpty');
+        const dropzonePreview = document.getElementById('dropzonePreview');
+        const previewImg = document.getElementById('previewImg');
+        const previewMeta = document.getElementById('previewMeta');
+        const snapFileError = document.getElementById('snapFileError');
+        const uploadFeedback = document.getElementById('uploadFeedback');
+
+        function showFileError(msg) {
+            snapFileError.textContent = msg;
+            snapFileError.classList.remove('hidden');
+        }
+
+        function clearFileError() {
+            snapFileError.textContent = '';
+            snapFileError.classList.add('hidden');
+        }
+
+        function setFeedback(message, isError = false) {
+            uploadFeedback.textContent = message;
+            uploadFeedback.className = `rounded-2xl px-4 py-3 text-xs font-extrabold ${isError
+                    ? 'bg-red-50 text-red-700 dark:bg-red-950/60 dark:text-red-300'
+                    : 'bg-verbit-tint text-verbit-deep dark:bg-verbit-darkBorder dark:text-verbit-soft'
+                }`;
+            uploadFeedback.classList.remove('hidden');
+        }
+
+        function handleFile(file) {
+            clearFileError();
+            uploadFeedback.classList.add('hidden');
+
+            if (!file) return;
+            if (!ALLOWED_TYPES.includes(file.type)) {
+                selectedFile = null;
+                showFileError('Unsupported format. Upload a JPG, PNG, or WEBP image.');
+                return;
+            }
+            if (file.size > MAX_FILE_BYTES) {
+                selectedFile = null;
+                showFileError('File exceeds the 5MB limit.');
+                return;
+            }
+
+            if (previewObjectUrl) URL.revokeObjectURL(previewObjectUrl);
+            previewObjectUrl = URL.createObjectURL(file);
+            selectedFile = file;
+
+            previewImg.src = previewObjectUrl;
+            const sizeKb = (file.size / 1024).toFixed(0);
+            previewMeta.textContent = `${file.name} (${sizeKb} KB)`;
+            dropzoneEmpty.classList.add('hidden');
+            dropzonePreview.classList.remove('hidden');
+            dropzonePreview.classList.add('flex');
+        }
+
+        snapFileInput.addEventListener('change', (e) => handleFile(e.target.files?.[0]));
+
+        dropzoneLabel.addEventListener('dragover', (e) => {
+            e.preventDefault();
+            dropzoneLabel.classList.add('border-verbit-primary');
+        });
+        dropzoneLabel.addEventListener('dragleave', () => {
+            dropzoneLabel.classList.remove('border-verbit-primary');
+        });
+        dropzoneLabel.addEventListener('drop', (e) => {
+            e.preventDefault();
+            dropzoneLabel.classList.remove('border-verbit-primary');
+            handleFile(e.dataTransfer?.files?.[0]);
+        });
+
+        document.getElementById('clearFileBtn').addEventListener('click', (e) => {
+            e.preventDefault();
+            e.stopPropagation();
+            selectedFile = null;
+            snapFileInput.value = '';
+            if (previewObjectUrl) {
+                URL.revokeObjectURL(previewObjectUrl);
+                previewObjectUrl = null;
+            }
+            dropzonePreview.classList.add('hidden');
+            dropzonePreview.classList.remove('flex');
+            dropzoneEmpty.classList.remove('hidden');
+            clearFileError();
+        });
+
+        // Caption counter
+        const snapCaption = document.getElementById('snapCaption');
+        const captionCounter = document.getElementById('captionCounter');
+        snapCaption.addEventListener('input', () => {
+            captionCounter.textContent = `${snapCaption.value.length} / 120`;
+        });
+
+        // Submit hook (wire window.onSnapSubmit to Firebase Storage + Firestore)
+        const snapUploadForm = document.getElementById('snapUploadForm');
+        const submitSnapBtn = document.getElementById('submitSnapBtn');
+        const submitSnapLabel = document.getElementById('submitSnapLabel');
+
+        snapUploadForm.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            clearFileError();
+
+            if (!selectedFile) {
+                showFileError('Please select a snap image before submitting.');
+                return;
+            }
+
+            const caption = snapCaption.value.trim();
+            submitSnapBtn.disabled = true;
+            submitSnapLabel.textContent = 'Uploading...';
+
+            try {
+                if (typeof window.onSnapSubmit === 'function') {
+                    await window.onSnapSubmit({ file: selectedFile, caption, rewardUsd: SNAP_REWARD_USD });
+                    setFeedback('Snap submitted for review. Status will update once synced.');
+                } else {
+                    setFeedback('Snap validated. Connect window.onSnapSubmit to your backend to persist submissions.');
+                }
+            } catch (err) {
+                setFeedback(err?.message || 'Upload failed. Please try again.', true);
+            } finally {
+                submitSnapBtn.disabled = false;
+                submitSnapLabel.textContent = 'Submit Snap for Review';
+            }
+        });
+
+        // Payout Pop-Up Toast Feed
+        function pushPayoutToast({ user, amountUsd, wallet }) {
+            if (!window.VERBIT_SNAPS_STATE.alertsEnabled || !user || !amountUsd) return;
+
+            const host = document.getElementById('payoutToastHost');
+            const toast = document.createElement('div');
+            const walletText = wallet ? ` from ${escapeHtml(wallet)}` : '';
+
+            toast.className = 'toast-enter pointer-events-auto rounded-2xl bg-verbit-deep text-white border border-verbit-soft/40 px-4 py-3.5 shadow-2xl flex items-center gap-3';
+            toast.innerHTML = `
+        <div class="w-9 h-9 rounded-xl bg-verbit-primary flex items-center justify-center shrink-0">
+          <i data-lucide="arrow-up-right" class="w-4 h-4 text-white"></i>
+        </div>
+        <div class="min-w-0 flex-1">
+          <p class="text-xs font-extrabold leading-snug truncate">
+            ${escapeHtml(user)} withdrew ${formatUSD(amountUsd)}${walletText}
+          </p>
+          <p class="text-[11px] font-bold text-verbit-soft tabular-nums">
+            ${usdToNgn(amountUsd)} • Live Payout
+          </p>
+        </div>
+        <button type="button" aria-label="Dismiss notification" class="text-white/70 hover:text-white p-1">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      `;
+
+            const removeToast = () => toast.remove();
+            toast.querySelector('button').addEventListener('click', removeToast);
+            host.prepend(toast);
+            lucide.createIcons();
+
+            let timer = setTimeout(removeToast, 5000);
+            toast.addEventListener('mouseenter', () => clearTimeout(timer));
+            toast.addEventListener('mouseleave', () => { timer = setTimeout(removeToast, 2500); });
+
+            while (host.children.length > 3) {
+                host.lastElementChild.remove();
+            }
+        }
+
+        window.pushPayoutToast = pushPayoutToast;
+
+        function consumePayoutQueue() {
+            const queue = window.VERBIT_SNAPS_STATE.livePayoutFeed;
+            if (!Array.isArray(queue) || !queue.length) return;
+            while (queue.length) pushPayoutToast(queue.shift());
+        }
+
+        // Theme Toggle
+        const root = document.documentElement;
+        const themeBtn = document.getElementById('themeToggleBtn');
+        const themeIcon = document.getElementById('themeIcon');
+
+        function applyTheme(mode) {
+            const isDark = mode === 'dark';
+            root.classList.toggle('dark', isDark);
+            localStorage.setItem('verbit_theme', isDark ? 'dark' : 'light');
+            themeIcon.setAttribute('data-lucide', isDark ? 'sun' : 'moon');
+            lucide.createIcons();
+        }
+
+        applyTheme(localStorage.getItem('verbit_theme') || 'light');
+        themeBtn.addEventListener('click', () => {
+            applyTheme(root.classList.contains('dark') ? 'light' : 'dark');
+        });
+
+        // Alerts Toggle
+        const feedToggleBtn = document.getElementById('feedToggleBtn');
+        const feedStatusLabel = document.getElementById('feedStatusLabel');
+        feedToggleBtn.addEventListener('click', () => {
+            window.VERBIT_SNAPS_STATE.alertsEnabled = !window.VERBIT_SNAPS_STATE.alertsEnabled;
+            feedStatusLabel.textContent = window.VERBIT_SNAPS_STATE.alertsEnabled ? 'Alerts On' : 'Alerts Off';
+        });
+
+        // Mobile Drawer
+        const sideNavbar = document.getElementById('sideNavbar');
+        const sidebarBackdrop = document.getElementById('sidebarBackdrop');
+        document.getElementById('openDrawerBtn').addEventListener('click', () => {
+            sideNavbar.classList.remove('-translate-x-full');
+            sidebarBackdrop.classList.remove('hidden');
+        });
+        const closeDrawer = () => {
+            sideNavbar.classList.add('-translate-x-full');
+            sidebarBackdrop.classList.add('hidden');
+        };
+        document.getElementById('closeDrawerBtn').addEventListener('click', closeDrawer);
+        sidebarBackdrop.addEventListener('click', closeDrawer);
+
+        document.getElementById('logoutBtn').addEventListener('click', () => {
+            window.location.href = '../auth/login.html';
+        });
+
+        // Initial render
+        lucide.createIcons();
+        renderSnapsPage();
+        setInterval(consumePayoutQueue, 1200);
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,909 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>VERBIT — Reply Partner (Interactive Demo)</title>
+
+    <!-- Google Fonts: Bold Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap"
+        rel="stylesheet" />
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+                    },
+                    colors: {
+                        verbit: {
+                            primary: '#8055FF',
+                            deep: '#5425B8',
+                            soft: '#C4A7FF',
+                            tint: '#F3EEFF',
+                            white: '#FFFFFF',
+                            darkCanvas: '#0D091A',
+                            darkCard: '#191230',
+                            darkBorder: '#31235A',
+                        },
+                    },
+                },
+            },
+        };
+    </script>
+
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <style>
+        .tabular-nums {
+            font-variant-numeric: tabular-nums;
+        }
+
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+
+        @keyframes toast-in {
+            from {
+                opacity: 0;
+                transform: translateY(-10px) scale(0.98);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        .toast-enter {
+            animation: toast-in 0.25s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+    </style>
+</head>
+
+<body
+    class="bg-verbit-tint dark:bg-verbit-darkCanvas text-verbit-deep dark:text-white font-sans font-semibold antialiased selection:bg-verbit-primary selection:text-white">
+
+    <!-- MOBILE SIDEBAR BACKDROP -->
+    <div id="sidebarBackdrop" class="fixed inset-0 z-40 bg-verbit-darkCanvas/65 backdrop-blur-sm hidden lg:hidden"
+        aria-hidden="true"></div>
+
+    <!-- SIDE NAVBAR -->
+    <aside id="sideNavbar" aria-label="Primary Navigation"
+        class="fixed top-0 left-0 z-50 h-screen w-72 -translate-x-full lg:translate-x-0 transition-transform duration-300 ease-out bg-verbit-white dark:bg-verbit-darkCard border-r border-verbit-soft/50 dark:border-verbit-darkBorder flex flex-col justify-between px-4 py-6">
+        <div>
+            <div class="flex items-center justify-between px-2 mb-7">
+                <a href="./index.html" class="flex items-center gap-3">
+                    <div
+                        class="w-10 h-10 rounded-2xl bg-gradient-to-br from-verbit-primary to-verbit-deep flex items-center justify-center text-white shadow-lg shadow-verbit-primary/25">
+                        <i data-lucide="zap" class="w-5 h-5 fill-white"></i>
+                    </div>
+                    <div>
+                        <span class="text-xl font-extrabold tracking-tight block leading-none">VERBIT</span>
+                        <span class="text-[11px] font-bold text-verbit-primary tracking-wider uppercase">Member
+                            Hub</span>
+                    </div>
+                </a>
+                <button id="closeDrawerBtn" type="button" aria-label="Close navigation menu"
+                    class="lg:hidden p-2 rounded-xl text-verbit-deep dark:text-verbit-soft hover:bg-verbit-tint dark:hover:bg-verbit-darkBorder/60">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+
+            <nav class="space-y-1.5" aria-label="Main menu">
+                <a href="./index.html"
+                    class="flex items-center gap-3 px-3.5 py-3 rounded-2xl text-sm font-bold text-verbit-deep/80 dark:text-verbit-soft hover:bg-verbit-tint dark:hover:bg-verbit-darkBorder/60 transition-colors">
+                    <i data-lucide="layout-dashboard" class="w-4 h-4 shrink-0"></i>
+                    <span>Dashboard</span>
+                </a>
+                <a href="./snaps.html"
+                    class="flex items-center gap-3 px-3.5 py-3 rounded-2xl text-sm font-bold text-verbit-deep/80 dark:text-verbit-soft hover:bg-verbit-tint dark:hover:bg-verbit-darkBorder/60 transition-colors">
+                    <i data-lucide="camera" class="w-4 h-4 shrink-0"></i>
+                    <span>VERBIT Snaps</span>
+                </a>
+                <a href="./jobs.html"
+                    class="flex items-center gap-3 px-3.5 py-3 rounded-2xl text-sm font-bold text-verbit-deep/80 dark:text-verbit-soft hover:bg-verbit-tint dark:hover:bg-verbit-darkBorder/60 transition-colors">
+                    <i data-lucide="laptop" class="w-4 h-4 shrink-0"></i>
+                    <span>VERBIT Remote</span>
+                </a>
+                <a href="./chat.html" aria-current="page"
+                    class="flex items-center gap-3 px-3.5 py-3 rounded-2xl text-sm font-bold bg-verbit-primary text-white shadow-md shadow-verbit-primary/25">
+                    <i data-lucide="message-square-heart" class="w-4 h-4 shrink-0"></i>
+                    <span>Reply Partner</span>
+                </a>
+                <a href="./mystery-box.html"
+                    class="flex items-center gap-3 px-3.5 py-3 rounded-2xl text-sm font-bold text-verbit-deep/80 dark:text-verbit-soft hover:bg-verbit-tint dark:hover:bg-verbit-darkBorder/60 transition-colors">
+                    <i data-lucide="vault" class="w-4 h-4 shrink-0"></i>
+                    <span>Mystery Vault</span>
+                </a>
+                <a href="./leaderboard.html"
+                    class="flex items-center gap-3 px-3.5 py-3 rounded-2xl text-sm font-bold text-verbit-deep/80 dark:text-verbit-soft hover:bg-verbit-tint dark:hover:bg-verbit-darkBorder/60 transition-colors">
+                    <i data-lucide="trophy" class="w-4 h-4 shrink-0"></i>
+                    <span>Leaderboard</span>
+                </a>
+                <a href="./withdrawals.html"
+                    class="flex items-center gap-3 px-3.5 py-3 rounded-2xl text-sm font-bold text-verbit-deep/80 dark:text-verbit-soft hover:bg-verbit-tint dark:hover:bg-verbit-darkBorder/60 transition-colors">
+                    <i data-lucide="wallet" class="w-4 h-4 shrink-0"></i>
+                    <span>Payout</span>
+                </a>
+                <a href="./settings.html"
+                    class="flex items-center gap-3 px-3.5 py-3 rounded-2xl text-sm font-bold text-verbit-deep/80 dark:text-verbit-soft hover:bg-verbit-tint dark:hover:bg-verbit-darkBorder/60 transition-colors">
+                    <i data-lucide="settings" class="w-4 h-4 shrink-0"></i>
+                    <span>Settings</span>
+                </a>
+            </nav>
+        </div>
+
+        <div class="pt-4 border-t border-verbit-soft/40 dark:border-verbit-darkBorder">
+            <button id="logoutBtn" type="button"
+                class="w-full flex items-center gap-3 px-3.5 py-3 rounded-2xl text-sm font-extrabold text-red-600 dark:text-red-400 hover:bg-red-50 dark:hover:bg-red-950/40 transition-colors">
+                <i data-lucide="log-out" class="w-4 h-4 shrink-0"></i>
+                <span>Logout</span>
+            </button>
+        </div>
+    </aside>
+
+    <!-- MAIN SHELL -->
+    <div class="lg:pl-72 min-h-screen flex flex-col">
+
+        <!-- TOP HEADER -->
+        <header
+            class="sticky top-0 z-30 bg-verbit-white/90 dark:bg-verbit-darkCard/90 backdrop-blur-md border-b border-verbit-soft/50 dark:border-verbit-darkBorder px-4 sm:px-6 lg:px-8 py-3.5">
+            <div class="max-w-7xl mx-auto flex items-center justify-between gap-3">
+                <div class="flex items-center gap-3">
+                    <button id="openDrawerBtn" type="button" aria-label="Open side navigation"
+                        class="lg:hidden p-2.5 rounded-2xl bg-verbit-tint dark:bg-verbit-darkBorder/60 text-verbit-deep dark:text-verbit-soft">
+                        <i data-lucide="menu" class="w-5 h-5"></i>
+                    </button>
+                    <div>
+                        <p class="text-[11px] font-extrabold uppercase tracking-widest text-verbit-primary">Interactive
+                            Demo</p>
+                        <h2 class="text-base sm:text-lg font-extrabold tracking-tight leading-tight">Reply Partner</h2>
+                    </div>
+                </div>
+
+                <div class="flex items-center gap-2 sm:gap-3">
+                    <div
+                        class="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-verbit-tint dark:bg-verbit-darkBorder/70 border border-verbit-soft/60 dark:border-verbit-darkBorder text-xs font-extrabold tabular-nums">
+                        <span class="w-2 h-2 rounded-full bg-verbit-primary"></span>
+                        <span>$1 = ₦1,000</span>
+                    </div>
+
+                    <button id="resetDemoBtn" type="button"
+                        class="inline-flex items-center gap-1.5 px-3 py-2 rounded-full bg-verbit-tint dark:bg-verbit-darkBorder/70 border border-verbit-soft/60 dark:border-verbit-darkBorder text-xs font-extrabold text-verbit-deep dark:text-verbit-soft hover:border-verbit-primary transition-colors">
+                        <i data-lucide="rotate-ccw" class="w-3.5 h-3.5 text-verbit-primary"></i>
+                        <span class="hidden md:inline">Reset Demo</span>
+                    </button>
+
+                    <button id="themeToggleBtn" type="button" aria-label="Toggle light or dark mode"
+                        class="p-2.5 rounded-full bg-verbit-tint dark:bg-verbit-darkBorder/70 border border-verbit-soft/60 dark:border-verbit-darkBorder text-verbit-deep dark:text-verbit-soft hover:border-verbit-primary transition-colors">
+                        <i id="themeIcon" data-lucide="moon" class="w-4 h-4"></i>
+                    </button>
+
+                    <div
+                        class="flex items-center gap-2 pl-1.5 pr-3 py-1 rounded-full bg-verbit-deep text-white shadow-sm">
+                        <div
+                            class="w-7 h-7 rounded-full bg-verbit-primary flex items-center justify-center text-xs font-extrabold">
+                            G</div>
+                        <span class="text-xs font-extrabold tracking-tight">Guzy</span>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- PAGE CONTENT -->
+        <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 pt-6 pb-28 lg:pb-12 space-y-6">
+
+            <!-- DEMO WALKTHROUGH BANNER -->
+            <section
+                class="rounded-3xl bg-gradient-to-r from-verbit-deep to-verbit-primary text-white p-5 sm:p-6 shadow-lg flex flex-col md:flex-row md:items-center justify-between gap-4">
+                <div class="space-y-1">
+                    <div
+                        class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/15 border border-white/25 text-[11px] font-extrabold uppercase tracking-wider">
+                        <i data-lucide="flask-conical" class="w-3.5 h-3.5"></i>
+                        How Reply Partner Works (Demo Mode)
+                    </div>
+                    <h1 class="text-xl sm:text-2xl font-extrabold tracking-tight">Pick a thread → Write a 25+ char reply
+                        → Submit → Simulate Admin Approval</h1>
+                    <p class="text-xs sm:text-sm font-semibold text-verbit-tint/90">
+                        Notice that submitting a reply does <strong>not</strong> pay immediately—it moves to <strong>In
+                            Review</strong> until the backend/admin approves it.
+                    </p>
+                </div>
+                <div class="flex flex-wrap items-center gap-2 shrink-0">
+                    <span class="px-3 py-1.5 rounded-full bg-white/15 text-xs font-extrabold">1. Open</span>
+                    <span class="px-3 py-1.5 rounded-full bg-white/15 text-xs font-extrabold">2. In Review</span>
+                    <span class="px-3 py-1.5 rounded-full bg-white/15 text-xs font-extrabold">3. Paid</span>
+                </div>
+            </section>
+
+            <!-- 3 TOP RECORD CARDS -->
+            <section aria-label="Reply Partner Metrics" class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                <article
+                    class="rounded-[28px] p-6 bg-gradient-to-br from-verbit-deep via-verbit-primary to-[#6738F5] text-white shadow-xl shadow-verbit-primary/20 flex flex-col justify-between min-h-[156px]">
+                    <div class="flex items-center justify-between">
+                        <div
+                            class="w-11 h-11 rounded-2xl bg-white/15 border border-white/20 flex items-center justify-center">
+                            <i data-lucide="badge-dollar-sign" class="w-5 h-5"></i>
+                        </div>
+                        <span
+                            class="px-3 py-1 rounded-full bg-white/15 border border-white/20 text-xs font-extrabold">Approved</span>
+                    </div>
+                    <div class="mt-5">
+                        <p class="text-xs font-bold uppercase tracking-wider text-white/80">Reply Earnings</p>
+                        <p id="metricEarningsUsd" class="text-3xl sm:text-4xl font-extrabold tabular-nums mt-1">$0.00
+                        </p>
+                        <p id="metricEarningsNgn" class="text-xs font-bold text-verbit-tint/90 tabular-nums mt-0.5">₦0
+                        </p>
+                    </div>
+                </article>
+
+                <article
+                    class="rounded-[28px] p-6 bg-verbit-white dark:bg-verbit-darkCard border border-verbit-soft/70 dark:border-verbit-darkBorder shadow-sm flex flex-col justify-between min-h-[156px]">
+                    <div class="flex items-center justify-between">
+                        <div
+                            class="w-11 h-11 rounded-2xl bg-verbit-tint dark:bg-verbit-darkBorder text-verbit-primary flex items-center justify-center">
+                            <i data-lucide="clock-3" class="w-5 h-5"></i>
+                        </div>
+                        <span id="pendingBadge"
+                            class="px-3 py-1 rounded-full bg-verbit-tint dark:bg-verbit-darkBorder text-verbit-primary text-xs font-extrabold tabular-nums">0
+                            In Review</span>
+                    </div>
+                    <div class="mt-5">
+                        <p
+                            class="text-xs font-bold uppercase tracking-wider text-verbit-deep/65 dark:text-verbit-soft/75">
+                            Active / Pending Replies</p>
+                        <p id="metricPendingCount" class="text-3xl sm:text-4xl font-extrabold tabular-nums mt-1">0</p>
+                        <p class="text-xs font-bold text-verbit-deep/65 dark:text-verbit-soft/75 mt-0.5">Waiting on
+                            admin review</p>
+                    </div>
+                </article>
+
+                <article
+                    class="rounded-[28px] p-6 bg-verbit-white dark:bg-verbit-darkCard border border-verbit-soft/70 dark:border-verbit-darkBorder shadow-sm flex flex-col justify-between min-h-[156px]">
+                    <div class="flex items-center justify-between">
+                        <div
+                            class="w-11 h-11 rounded-2xl bg-verbit-tint dark:bg-verbit-darkBorder text-verbit-primary flex items-center justify-center">
+                            <i data-lucide="flame" class="w-5 h-5"></i>
+                        </div>
+                        <span id="streakBadge"
+                            class="px-3 py-1 rounded-full bg-verbit-tint dark:bg-verbit-darkBorder text-verbit-deep dark:text-verbit-soft text-xs font-extrabold tabular-nums">3d
+                            Streak</span>
+                    </div>
+                    <div class="mt-5">
+                        <p
+                            class="text-xs font-bold uppercase tracking-wider text-verbit-deep/65 dark:text-verbit-soft/75">
+                            Qualified Replies</p>
+                        <p id="metricQualifiedCount" class="text-3xl sm:text-4xl font-extrabold tabular-nums mt-1">0</p>
+                        <p class="text-xs font-bold text-verbit-primary mt-0.5">Bonus-eligible approvals</p>
+                    </div>
+                </article>
+            </section>
+
+            <!-- SPLIT WORKSPACE -->
+            <section aria-label="Reply Partner Workspace"
+                class="rounded-3xl bg-verbit-white dark:bg-verbit-darkCard border border-verbit-soft/70 dark:border-verbit-darkBorder shadow-sm overflow-hidden grid grid-cols-1 lg:grid-cols-12 min-h-[580px]">
+
+                <!-- LEFT RAIL: PARTNER QUEUE -->
+                <aside id="queuePanel"
+                    class="lg:col-span-4 border-b lg:border-b-0 lg:border-r border-verbit-soft/50 dark:border-verbit-darkBorder flex flex-col">
+                    <div class="p-4 sm:p-5 border-b border-verbit-soft/40 dark:border-verbit-darkBorder space-y-3">
+                        <div class="flex items-center justify-between">
+                            <h2 class="text-base font-extrabold tracking-tight">Partner Queue</h2>
+                            <span id="queueCountLabel" class="text-xs font-extrabold text-verbit-primary tabular-nums">0
+                                Threads</span>
+                        </div>
+                        <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar" role="tablist">
+                            <button type="button" data-status="all"
+                                class="status-tab px-3 py-1.5 rounded-full text-xs font-extrabold bg-verbit-primary text-white whitespace-nowrap">All</button>
+                            <button type="button" data-status="open"
+                                class="status-tab px-3 py-1.5 rounded-full text-xs font-extrabold bg-verbit-tint dark:bg-verbit-darkCanvas text-verbit-deep dark:text-verbit-soft whitespace-nowrap">Open</button>
+                            <button type="button" data-status="in_review"
+                                class="status-tab px-3 py-1.5 rounded-full text-xs font-extrabold bg-verbit-tint dark:bg-verbit-darkCanvas text-verbit-deep dark:text-verbit-soft whitespace-nowrap">In
+                                Review</button>
+                            <button type="button" data-status="completed"
+                                class="status-tab px-3 py-1.5 rounded-full text-xs font-extrabold bg-verbit-tint dark:bg-verbit-darkCanvas text-verbit-deep dark:text-verbit-soft whitespace-nowrap">Approved</button>
+                        </div>
+                    </div>
+
+                    <div id="threadList"
+                        class="flex-1 overflow-y-auto divide-y divide-verbit-soft/30 dark:divide-verbit-darkBorder max-h-[420px] lg:max-h-[580px]">
+                    </div>
+                </aside>
+
+                <!-- MAIN THREAD PANEL -->
+                <div id="threadPanel"
+                    class="lg:col-span-8 flex flex-col justify-between bg-verbit-tint/35 dark:bg-verbit-darkCanvas/35">
+                    <!-- Thread Header -->
+                    <div
+                        class="px-5 py-4 bg-verbit-white dark:bg-verbit-darkCard border-b border-verbit-soft/50 dark:border-verbit-darkBorder flex flex-wrap items-center justify-between gap-3">
+                        <div class="flex items-center gap-3">
+                            <button id="backToQueueBtn" type="button"
+                                class="lg:hidden inline-flex items-center gap-1 px-3 py-1.5 rounded-xl bg-verbit-tint dark:bg-verbit-darkBorder text-xs font-extrabold text-verbit-primary">
+                                <i data-lucide="arrow-left" class="w-3.5 h-3.5"></i>
+                                Queue
+                            </button>
+                            <div id="activeAvatar"
+                                class="w-10 h-10 rounded-2xl bg-verbit-primary text-white font-extrabold text-xs flex items-center justify-center shrink-0">
+                                --</div>
+                            <div>
+                                <div class="flex flex-wrap items-center gap-2">
+                                    <h3 id="activePartnerName" class="text-sm sm:text-base font-extrabold">Partner</h3>
+                                    <span id="activeStageBadge"
+                                        class="px-2.5 py-0.5 rounded-full text-[11px] font-extrabold bg-verbit-tint dark:bg-verbit-darkBorder text-verbit-primary">Open</span>
+                                </div>
+                                <p id="activeBriefMeta"
+                                    class="text-xs font-semibold text-verbit-deep/65 dark:text-verbit-soft/75"></p>
+                            </div>
+                        </div>
+                        <div class="text-right tabular-nums">
+                            <p
+                                class="text-[10px] font-extrabold uppercase tracking-wider text-verbit-deep/60 dark:text-verbit-soft/70">
+                                Reward</p>
+                            <p id="activeRewardUsd" class="text-base font-extrabold text-verbit-primary">$0.00</p>
+                            <p id="activeRewardNgn"
+                                class="text-[11px] font-bold text-verbit-deep/65 dark:text-verbit-soft/75">₦0</p>
+                        </div>
+                    </div>
+
+                    <!-- Simulated Admin Review Bar (Appears when thread is In Review) -->
+                    <div id="adminSimBar"
+                        class="hidden px-5 py-3 bg-amber-50 dark:bg-amber-950/40 border-b border-amber-200 dark:border-amber-800 flex flex-wrap items-center justify-between gap-3">
+                        <div class="flex items-center gap-2 text-xs font-extrabold text-amber-900 dark:text-amber-200">
+                            <i data-lucide="shield-alert" class="w-4 h-4 shrink-0"></i>
+                            <span>Demo Admin Control: Decide on this submitted reply to see what the backend
+                                triggers.</span>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <button id="simApproveBtn" type="button"
+                                class="px-3.5 py-1.5 rounded-full bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-extrabold transition-colors">
+                                ✓ Approve &amp; Credit
+                            </button>
+                            <button id="simRejectBtn" type="button"
+                                class="px-3.5 py-1.5 rounded-full bg-red-600 hover:bg-red-700 text-white text-xs font-extrabold transition-colors">
+                                ✕ Request Revision
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Task Spec Strip -->
+                    <div
+                        class="px-5 py-2.5 bg-verbit-tint/80 dark:bg-verbit-darkBorder/40 border-b border-verbit-soft/40 dark:border-verbit-darkBorder flex flex-wrap items-center justify-between gap-2 text-[11px] font-bold">
+                        <span class="flex items-center gap-1.5 text-verbit-deep/80 dark:text-verbit-soft">
+                            <i data-lucide="git-commit-horizontal" class="w-3.5 h-3.5 text-verbit-primary"></i>
+                            Open → Submitted (Pending Review) → Approved / Paid
+                        </span>
+                        <span id="activeGuidelines" class="text-verbit-primary font-extrabold">Min 25 characters • Clear
+                            &amp; helpful</span>
+                    </div>
+
+                    <!-- Message Bubbles -->
+                    <div id="messageFeed" class="flex-1 overflow-y-auto p-5 space-y-3.5 max-h-[340px]"></div>
+
+                    <!-- Quick Helper Chips + Composer -->
+                    <div
+                        class="p-4 sm:p-5 bg-verbit-white dark:bg-verbit-darkCard border-t border-verbit-soft/50 dark:border-verbit-darkBorder space-y-3">
+                        <div class="flex items-center gap-2 overflow-x-auto no-scrollbar">
+                            <button type="button" data-chip="Thanks for reaching out! Here is a quick answer: "
+                                class="helper-chip px-3 py-1 rounded-full bg-verbit-tint dark:bg-verbit-darkBorder text-[11px] font-bold text-verbit-deep dark:text-verbit-soft hover:border-verbit-primary whitespace-nowrap">
+                                + Friendly opener
+                            </button>
+                            <button type="button"
+                                data-chip="For the best mobile experience, keep your opener short and share a clear next step."
+                                class="helper-chip px-3 py-1 rounded-full bg-verbit-tint dark:bg-verbit-darkBorder text-[11px] font-bold text-verbit-deep dark:text-verbit-soft hover:border-verbit-primary whitespace-nowrap">
+                                + Clear next step
+                            </button>
+                            <button type="button"
+                                data-chip="Reply here anytime if you need me to walk through it step by step."
+                                class="helper-chip px-3 py-1 rounded-full bg-verbit-tint dark:bg-verbit-darkBorder text-[11px] font-bold text-verbit-deep dark:text-verbit-soft hover:border-verbit-primary whitespace-nowrap">
+                                + Follow-up offer
+                            </button>
+                        </div>
+
+                        <form id="replyComposerForm" novalidate class="space-y-2.5">
+                            <textarea id="replyInput" rows="2"
+                                placeholder="Write a helpful reply (min 25 characters)..."
+                                class="w-full rounded-2xl px-4 py-3 text-sm font-semibold bg-verbit-tint/60 dark:bg-verbit-darkCanvas border border-verbit-soft/70 dark:border-verbit-darkBorder focus:outline-none focus:border-verbit-primary focus:ring-2 focus:ring-verbit-primary/20 resize-none disabled:opacity-60"></textarea>
+                            <div class="flex flex-wrap items-center justify-between gap-2">
+                                <p id="replyError" class="text-xs font-extrabold text-red-600 dark:text-red-400 hidden">
+                                </p>
+                                <div class="flex items-center gap-3 ml-auto">
+                                    <span id="replyCharCount"
+                                        class="text-xs font-bold text-verbit-deep/65 dark:text-verbit-soft/75 tabular-nums">0
+                                        / 25 min</span>
+                                    <button id="submitReplyBtn" type="submit"
+                                        class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-verbit-primary text-white text-xs font-extrabold hover:bg-verbit-deep transition-colors shadow-md shadow-verbit-primary/20 disabled:opacity-60 disabled:cursor-not-allowed">
+                                        <i data-lucide="send" class="w-3.5 h-3.5"></i>
+                                        <span id="submitReplyLabel">Submit Reply</span>
+                                    </button>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </section>
+
+            <!-- REPLY LOG TABLE -->
+            <section aria-labelledby="replyLogHeading"
+                class="rounded-3xl bg-verbit-white dark:bg-verbit-darkCard border border-verbit-soft/70 dark:border-verbit-darkBorder shadow-sm overflow-hidden">
+                <div class="px-6 py-5 border-b border-verbit-soft/40 dark:border-verbit-darkBorder">
+                    <h2 id="replyLogHeading" class="text-lg sm:text-xl font-extrabold tracking-tight">Reply Log</h2>
+                    <p class="text-xs font-semibold text-verbit-deep/65 dark:text-verbit-soft/75 mt-0.5">
+                        Every submitted, revised, and approved reply is tracked here ($1 = ₦1,000).
+                    </p>
+                </div>
+
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left border-collapse min-w-[680px]">
+                        <thead>
+                            <tr
+                                class="bg-verbit-tint/80 dark:bg-verbit-darkBorder/40 text-[11px] font-extrabold uppercase tracking-wider text-verbit-deep/75 dark:text-verbit-soft">
+                                <th class="py-3.5 px-6">Thread ID</th>
+                                <th class="py-3.5 px-4">Partner</th>
+                                <th class="py-3.5 px-4">Reward (USD)</th>
+                                <th class="py-3.5 px-4">NGN (×1,000)</th>
+                                <th class="py-3.5 px-4">Status</th>
+                                <th class="py-3.5 px-6 text-right">Updated</th>
+                            </tr>
+                        </thead>
+                        <tbody id="replyLogBody"
+                            class="divide-y divide-verbit-soft/30 dark:divide-verbit-darkBorder text-sm font-bold">
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- FIXED BOTTOM NAVBAR (SMALL SCREENS) -->
+    <nav aria-label="Mobile Quick Navigation"
+        class="lg:hidden fixed bottom-0 inset-x-0 z-40 bg-verbit-white/95 dark:bg-verbit-darkCard/95 backdrop-blur-md border-t border-verbit-soft/60 dark:border-verbit-darkBorder px-2 py-2 shadow-2xl">
+        <div class="grid grid-cols-5 gap-1 max-w-xl mx-auto">
+            <a href="./index.html"
+                class="flex flex-col items-center justify-center py-1.5 rounded-2xl text-[11px] font-bold text-verbit-deep/75 dark:text-verbit-soft">
+                <i data-lucide="layout-dashboard" class="w-4 h-4 mb-0.5"></i>
+                <span>Home</span>
+            </a>
+            <a href="./snaps.html"
+                class="flex flex-col items-center justify-center py-1.5 rounded-2xl text-[11px] font-bold text-verbit-deep/75 dark:text-verbit-soft">
+                <i data-lucide="camera" class="w-4 h-4 mb-0.5"></i>
+                <span>Snaps</span>
+            </a>
+            <a href="./jobs.html"
+                class="flex flex-col items-center justify-center py-1.5 rounded-2xl text-[11px] font-bold text-verbit-deep/75 dark:text-verbit-soft">
+                <i data-lucide="laptop" class="w-4 h-4 mb-0.5"></i>
+                <span>Remote</span>
+            </a>
+            <a href="./mystery-box.html"
+                class="flex flex-col items-center justify-center py-1.5 rounded-2xl text-[11px] font-bold text-verbit-deep/75 dark:text-verbit-soft">
+                <i data-lucide="vault" class="w-4 h-4 mb-0.5"></i>
+                <span>Vault</span>
+            </a>
+            <a href="./withdrawals.html"
+                class="flex flex-col items-center justify-center py-1.5 rounded-2xl text-[11px] font-bold text-verbit-deep/75 dark:text-verbit-soft">
+                <i data-lucide="wallet" class="w-4 h-4 mb-0.5"></i>
+                <span>Payout</span>
+            </a>
+        </div>
+    </nav>
+
+    <!-- TOAST HOST -->
+    <div id="toastHost" aria-live="polite"
+        class="fixed top-20 right-4 z-50 w-[calc(100vw-2rem)] max-w-sm space-y-2 pointer-events-none"></div>
+
+    <script>
+        const USD_TO_NGN_RATE = 1000;
+        const MIN_REPLY_CHARS = 25;
+
+        function createInitialDemoState() {
+            return {
+                activeThreadId: 'RP-101',
+                streakDays: 3,
+                threads: [
+                    {
+                        id: 'RP-101',
+                        partner: 'KolaPay Support',
+                        initials: 'KP',
+                        tag: 'Onboarding Question',
+                        tone: 'Friendly & Clear',
+                        sla: '2h left',
+                        rewardUsd: 3,
+                        status: 'open', // open | in_review | completed
+                        guideline: 'Min 25 chars • Explain verification clearly',
+                        messages: [
+                            {
+                                sender: 'partner',
+                                text: 'Hi! A new user is asking why their payout bank account shows "Unverified" right after saving it. How should we reply?',
+                                time: '10:12 AM',
+                            },
+                        ],
+                    },
+                    {
+                        id: 'RP-102',
+                        partner: 'NovaShop Creator',
+                        initials: 'NS',
+                        tag: 'Product Pitch Reply',
+                        tone: 'Helpful & Concise',
+                        sla: 'In Review',
+                        rewardUsd: 4,
+                        status: 'in_review',
+                        guideline: 'Min 25 chars • Suggest 1 actionable hook',
+                        messages: [
+                            {
+                                sender: 'partner',
+                                text: 'Our short video intro drops off after 3 seconds on mobile. What first line would keep viewers watching?',
+                                time: '09:40 AM',
+                            },
+                            {
+                                sender: 'user',
+                                text: 'Open with the exact result in under 8 words—like "Stop losing mobile buyers in 3 seconds"—then show the before/after right away.',
+                                time: '09:48 AM',
+                            },
+                        ],
+                    },
+                    {
+                        id: 'RP-103',
+                        partner: 'BrightLearn Hub',
+                        initials: 'BL',
+                        tag: 'Community Reply',
+                        tone: 'Warm & Encouraging',
+                        sla: 'Paid',
+                        rewardUsd: 2.5,
+                        status: 'completed',
+                        guideline: 'Min 25 chars • Share a practical study tip',
+                        messages: [
+                            {
+                                sender: 'partner',
+                                text: 'A student asked how to stay consistent practicing daily on a smartphone without getting distracted by chats.',
+                                time: 'Yesterday',
+                            },
+                            {
+                                sender: 'user',
+                                text: 'Try 25-minute focus sprints with notifications muted, then reward yourself with a 5-minute break before checking messages.',
+                                time: 'Yesterday',
+                            },
+                        ],
+                    },
+                    {
+                        id: 'RP-104',
+                        partner: 'PulseFit App',
+                        initials: 'PF',
+                        tag: 'Feedback Follow-Up',
+                        tone: 'Professional',
+                        sla: '5h left',
+                        rewardUsd: 3.5,
+                        status: 'open',
+                        guideline: 'Min 25 chars • Acknowledge & give next step',
+                        messages: [
+                            {
+                                sender: 'partner',
+                                text: 'A member said our dark mode cards look slightly dim on low brightness. Draft a short reply thanking them and confirming a fix.',
+                                time: '08:55 AM',
+                            },
+                        ],
+                    },
+                ],
+                logs: [
+                    { threadId: 'RP-103', partner: 'BrightLearn Hub', rewardUsd: 2.5, status: 'Approved', updatedAt: 'Yesterday' },
+                    { threadId: 'RP-102', partner: 'NovaShop Creator', rewardUsd: 4, status: 'In Review', updatedAt: 'Today, 09:48 AM' },
+                ],
+            };
+        }
+
+        let demoState = createInitialDemoState();
+        let activeStatusFilter = 'all';
+
+        function formatUSD(v) {
+            return new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD', minimumFractionDigits: 2 }).format(Number(v) || 0);
+        }
+        function usdToNgn(v) {
+            return '₦' + new Intl.NumberFormat('en-NG', { maximumFractionDigits: 0 }).format((Number(v) || 0) * USD_TO_NGN_RATE);
+        }
+        function escapeHtml(str) {
+            return String(str ?? '')
+                .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+        }
+        function pushToast(text, tone = 'violet') {
+            const host = document.getElementById('toastHost');
+            const el = document.createElement('div');
+            const bg = tone === 'green' ? 'bg-emerald-700' : tone === 'amber' ? 'bg-amber-700' : 'bg-verbit-deep';
+            el.className = `toast-enter pointer-events-auto rounded-2xl ${bg} text-white border border-white/20 px-4 py-3 shadow-xl text-xs font-extrabold`;
+            el.textContent = text;
+            host.prepend(el);
+            setTimeout(() => el.remove(), 3500);
+        }
+        function stageLabel(status) {
+            if (status === 'in_review') return 'In Review';
+            if (status === 'completed') return 'Approved • Paid';
+            return 'Open (Ready)';
+        }
+
+        function render() {
+            const approvedThreads = demoState.threads.filter((t) => t.status === 'completed');
+            const pendingThreads = demoState.threads.filter((t) => t.status === 'in_review');
+            const earningsUsd = approvedThreads.reduce((sum, t) => sum + t.rewardUsd, 0);
+
+            document.getElementById('metricEarningsUsd').textContent = formatUSD(earningsUsd);
+            document.getElementById('metricEarningsNgn').textContent = usdToNgn(earningsUsd);
+            document.getElementById('metricPendingCount').textContent = String(pendingThreads.length);
+            document.getElementById('pendingBadge').textContent = `${pendingThreads.length} In Review`;
+            document.getElementById('metricQualifiedCount').textContent = String(approvedThreads.length);
+            document.getElementById('streakBadge').textContent = `${demoState.streakDays}d Streak`;
+
+            // Queue list
+            const filtered = demoState.threads.filter((t) => activeStatusFilter === 'all' || t.status === activeStatusFilter);
+            document.getElementById('queueCountLabel').textContent = `${filtered.length} Threads`;
+            document.getElementById('threadList').innerHTML = filtered.map((t) => {
+                const selected = t.id === demoState.activeThreadId;
+                const badgeClass = t.status === 'completed'
+                    ? 'bg-emerald-100 text-emerald-800 dark:bg-emerald-950/60 dark:text-emerald-300'
+                    : t.status === 'in_review'
+                        ? 'bg-amber-100 text-amber-800 dark:bg-amber-950/60 dark:text-amber-300'
+                        : 'bg-verbit-white dark:bg-verbit-darkCard text-verbit-deep dark:text-verbit-soft border border-verbit-soft/60 dark:border-verbit-darkBorder';
+                return `
+          <button
+            type="button"
+            onclick="selectThread('${t.id}')"
+            class="w-full text-left p-4 transition-colors flex items-start gap-3 ${selected ? 'bg-verbit-tint dark:bg-verbit-darkBorder/60' : 'hover:bg-verbit-tint/40 dark:hover:bg-verbit-darkBorder/25'}"
+          >
+            <div class="w-10 h-10 rounded-2xl bg-verbit-primary text-white font-extrabold text-xs flex items-center justify-center shrink-0">${t.initials}</div>
+            <div class="min-w-0 flex-1">
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-sm font-extrabold truncate">${escapeHtml(t.partner)}</span>
+                <span class="text-xs font-extrabold text-verbit-primary tabular-nums">${formatUSD(t.rewardUsd)}</span>
+              </div>
+              <div class="flex items-center justify-between gap-2 mt-1">
+                <span class="text-[11px] font-bold text-verbit-deep/65 dark:text-verbit-soft/75 truncate">${escapeHtml(t.tag)}</span>
+                <span class="text-[10px] font-extrabold px-2 py-0.5 rounded-full ${badgeClass}">${escapeHtml(t.sla)}</span>
+              </div>
+            </div>
+          </button>
+        `;
+            }).join('');
+
+            // Active thread
+            const active = demoState.threads.find((t) => t.id === demoState.activeThreadId) || demoState.threads[0];
+            if (!active) return;
+
+            document.getElementById('activeAvatar').textContent = active.initials;
+            document.getElementById('activePartnerName').textContent = `${active.partner} (${active.id})`;
+            document.getElementById('activeStageBadge').textContent = stageLabel(active.status);
+            document.getElementById('activeBriefMeta').textContent = `${active.tag} • Tone: ${active.tone}`;
+            document.getElementById('activeRewardUsd').textContent = formatUSD(active.rewardUsd);
+            document.getElementById('activeRewardNgn').textContent = usdToNgn(active.rewardUsd);
+            document.getElementById('activeGuidelines').textContent = active.guideline;
+
+            // Show simulated Admin Review Bar only when In Review
+            const adminBar = document.getElementById('adminSimBar');
+            adminBar.classList.toggle('hidden', active.status !== 'in_review');
+
+            // Lock composer when already approved
+            const replyInput = document.getElementById('replyInput');
+            const submitBtn = document.getElementById('submitReplyBtn');
+            const isLocked = active.status === 'completed' || active.status === 'in_review';
+            replyInput.disabled = isLocked;
+            submitBtn.disabled = isLocked;
+            replyInput.placeholder = active.status === 'completed'
+                ? 'This reply was approved and credited to your wallet.'
+                : active.status === 'in_review'
+                    ? 'Waiting for review — use the Demo Admin bar above to Approve or Request Revision.'
+                    : 'Write a helpful reply (min 25 characters)...';
+
+            // Messages
+            document.getElementById('messageFeed').innerHTML = active.messages.map((m) => {
+                const isUser = m.sender === 'user';
+                return `
+          <div class="flex ${isUser ? 'justify-end' : 'justify-start'}">
+            <div class="max-w-[82%] rounded-2xl px-4 py-3 text-xs sm:text-sm font-semibold leading-relaxed ${isUser
+                        ? 'bg-verbit-primary text-white rounded-br-sm shadow-sm'
+                        : 'bg-verbit-white dark:bg-verbit-darkCard border border-verbit-soft/60 dark:border-verbit-darkBorder rounded-bl-sm'
+                    }">
+              <p>${escapeHtml(m.text)}</p>
+              <span class="block text-[10px] font-bold mt-1 opacity-75">${escapeHtml(m.time)}</span>
+            </div>
+          </div>
+        `;
+            }).join('');
+
+            // Reply Log table
+            document.getElementById('replyLogBody').innerHTML = demoState.logs.map((row) => {
+                const pill = row.status === 'Approved'
+                    ? 'bg-emerald-100 text-emerald-800 dark:bg-emerald-950/60 dark:text-emerald-300'
+                    : row.status === 'Revision Requested'
+                        ? 'bg-red-100 text-red-800 dark:bg-red-950/60 dark:text-red-300'
+                        : 'bg-amber-100 text-amber-800 dark:bg-amber-950/60 dark:text-amber-300';
+                return `
+          <tr class="hover:bg-verbit-tint/40 dark:hover:bg-verbit-darkBorder/25 transition-colors">
+            <td class="py-4 px-6 font-extrabold tabular-nums">${escapeHtml(row.threadId)}</td>
+            <td class="py-4 px-4">${escapeHtml(row.partner)}</td>
+            <td class="py-4 px-4 tabular-nums font-extrabold">${formatUSD(row.rewardUsd)}</td>
+            <td class="py-4 px-4 tabular-nums text-verbit-primary font-extrabold">${usdToNgn(row.rewardUsd)}</td>
+            <td class="py-4 px-4"><span class="inline-flex px-3 py-1 rounded-full text-xs font-extrabold ${pill}">${escapeHtml(row.status)}</span></td>
+            <td class="py-4 px-6 text-right text-xs font-bold text-verbit-deep/70 dark:text-verbit-soft/75">${escapeHtml(row.updatedAt)}</td>
+          </tr>
+        `;
+            }).join('');
+
+            lucide.createIcons();
+        }
+
+        function selectThread(id) {
+            demoState.activeThreadId = id;
+            document.getElementById('replyError').classList.add('hidden');
+            render();
+            if (window.innerWidth < 1024) {
+                document.getElementById('queuePanel').classList.add('hidden');
+                document.getElementById('threadPanel').classList.remove('hidden');
+            }
+        }
+
+        document.getElementById('backToQueueBtn').addEventListener('click', () => {
+            document.getElementById('queuePanel').classList.remove('hidden');
+        });
+
+        // Status Filter Tabs
+        document.querySelectorAll('.status-tab').forEach((tab) => {
+            tab.addEventListener('click', () => {
+                activeStatusFilter = tab.dataset.status;
+                document.querySelectorAll('.status-tab').forEach((el) => {
+                    const active = el.dataset.status === activeStatusFilter;
+                    el.className = active
+                        ? 'status-tab px-3 py-1.5 rounded-full text-xs font-extrabold bg-verbit-primary text-white whitespace-nowrap'
+                        : 'status-tab px-3 py-1.5 rounded-full text-xs font-extrabold bg-verbit-tint dark:bg-verbit-darkCanvas text-verbit-deep dark:text-verbit-soft whitespace-nowrap';
+                });
+                render();
+            });
+        });
+
+        // Composer & Helper Chips
+        const replyInput = document.getElementById('replyInput');
+        const replyCharCount = document.getElementById('replyCharCount');
+        const replyError = document.getElementById('replyError');
+
+        function updateCounter() {
+            const len = replyInput.value.trim().length;
+            replyCharCount.textContent = `${len} / ${MIN_REPLY_CHARS} min`;
+            replyCharCount.className = len >= MIN_REPLY_CHARS
+                ? 'text-xs font-extrabold text-emerald-600 dark:text-emerald-400 tabular-nums'
+                : 'text-xs font-bold text-verbit-deep/65 dark:text-verbit-soft/75 tabular-nums';
+        }
+        replyInput.addEventListener('input', () => {
+            replyError.classList.add('hidden');
+            updateCounter();
+        });
+        document.querySelectorAll('.helper-chip').forEach((chip) => {
+            chip.addEventListener('click', () => {
+                if (replyInput.disabled) return;
+                replyInput.value = (replyInput.value ? replyInput.value + ' ' : '') + chip.dataset.chip;
+                replyInput.focus();
+                updateCounter();
+            });
+        });
+
+        // Submit Reply (Moves to In Review — does NOT credit wallet yet)
+        document.getElementById('replyComposerForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const active = demoState.threads.find((t) => t.id === demoState.activeThreadId);
+            const text = replyInput.value.trim();
+            if (!active || active.status !== 'open') return;
+            if (text.length < MIN_REPLY_CHARS) {
+                replyError.textContent = `Reply must be at least ${MIN_REPLY_CHARS} characters to qualify.`;
+                replyError.classList.remove('hidden');
+                return;
+            }
+
+            active.messages.push({ sender: 'user', text, time: 'Just now' });
+            active.status = 'in_review';
+            active.sla = 'In Review';
+            demoState.logs.unshift({
+                threadId: active.id,
+                partner: active.partner,
+                rewardUsd: active.rewardUsd,
+                status: 'In Review',
+                updatedAt: 'Just now',
+            });
+            replyInput.value = '';
+            updateCounter();
+            pushToast(`Submitted ${active.id} — now In Review (awaiting approval)`, 'amber');
+            render();
+        });
+
+        // Demo Admin Simulation: Approve / Reject
+        document.getElementById('simApproveBtn').addEventListener('click', () => {
+            const active = demoState.threads.find((t) => t.id === demoState.activeThreadId);
+            if (!active || active.status !== 'in_review') return;
+            active.status = 'completed';
+            active.sla = 'Paid';
+            demoState.logs.unshift({
+                threadId: active.id,
+                partner: active.partner,
+                rewardUsd: active.rewardUsd,
+                status: 'Approved',
+                updatedAt: 'Just now',
+            });
+            pushToast(`Approved ${active.id}! Credited ${formatUSD(active.rewardUsd)} (${usdToNgn(active.rewardUsd)})`, 'green');
+            render();
+        });
+
+        document.getElementById('simRejectBtn').addEventListener('click', () => {
+            const active = demoState.threads.find((t) => t.id === demoState.activeThreadId);
+            if (!active || active.status !== 'in_review') return;
+            active.status = 'open';
+            active.sla = 'Revise';
+            active.messages.push({
+                sender: 'partner',
+                text: 'Reviewer note: Please add one specific example or clearer next step so we can approve this reply.',
+                time: 'Just now',
+            });
+            demoState.logs.unshift({
+                threadId: active.id,
+                partner: active.partner,
+                rewardUsd: active.rewardUsd,
+                status: 'Revision Requested',
+                updatedAt: 'Just now',
+            });
+            pushToast(`Revision requested on ${active.id} — reopened for editing`, 'amber');
+            render();
+        });
+
+        // Reset Demo
+        document.getElementById('resetDemoBtn').addEventListener('click', () => {
+            demoState = createInitialDemoState();
+            activeStatusFilter = 'all';
+            replyInput.value = '';
+            updateCounter();
+            pushToast('Demo reset to initial sample threads');
+            render();
+        });
+
+        // Theme toggle
+        const root = document.documentElement;
+        const themeIcon = document.getElementById('themeIcon');
+        function applyTheme(mode) {
+            const isDark = mode === 'dark';
+            root.classList.toggle('dark', isDark);
+            localStorage.setItem('verbit_theme', isDark ? 'dark' : 'light');
+            themeIcon.setAttribute('data-lucide', isDark ? 'sun' : 'moon');
+            lucide.createIcons();
+        }
+        applyTheme(localStorage.getItem('verbit_theme') || 'light');
+        document.getElementById('themeToggleBtn').addEventListener('click', () => {
+            applyTheme(root.classList.contains('dark') ? 'light' : 'dark');
+        });
+
+        // Mobile drawer
+        const sideNavbar = document.getElementById('sideNavbar');
+        const sidebarBackdrop = document.getElementById('sidebarBackdrop');
+        document.getElementById('openDrawerBtn').addEventListener('click', () => {
+            sideNavbar.classList.remove('-translate-x-full');
+            sidebarBackdrop.classList.remove('hidden');
+        });
+        const closeDrawer = () => {
+            sideNavbar.classList.add('-translate-x-full');
+            sidebarBackdrop.classList.add('hidden');
+        };
+        document.getElementById('closeDrawerBtn').addEventListener('click', closeDrawer);
+        sidebarBackdrop.addEventListener('click', closeDrawer);
+
+        document.getElementById('logoutBtn').addEventListener('click', () => {
+            window.location.href = '../auth/login.html';
+        });
+
+        render();
+    </script>
+</body>
+
+</html>

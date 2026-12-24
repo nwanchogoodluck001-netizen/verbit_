@@ -1,0 +1,792 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>VERBIT — Mobile Earnings, Remote Tech Jobs &amp; Daily Rewards</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet" />
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                    },
+                    colors: {
+                        verbit: {
+                            primary: '#8055FF',   // Main interactive violet
+                            deep: '#5425B8',      // Rich royal violet for contrast & dark surfaces
+                            soft: '#C4A7FF',      // Lavender accent / orbital highlights
+                            tint: '#F3EEFF',      // Soft surface tint
+                            white: '#FFFFFF',     // Pure white canvas
+                        },
+                        gold: {
+                            500: '#D97706',
+                            400: '#F59E0B',
+                            100: '#FEF3C7',
+                        }
+                    },
+                    animation: {
+                        'spin-slow': 'spin 28s linear infinite',
+                        'spin-reverse-slower': 'spin-reverse 38s linear infinite',
+                    },
+                    keyframes: {
+                        'spin-reverse': {
+                            '0%': { transform: 'rotate(360deg)' },
+                            '100%': { transform: 'rotate(0deg)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- AOS (Animate On Scroll) -->
+    <link href="https://unpkg.com/aos@2.3.4/dist/aos.css" rel="stylesheet" />
+
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <style>
+        @keyframes shake-box {
+
+            0%,
+            100% {
+                transform: rotate(0deg) scale(1);
+            }
+
+            20% {
+                transform: rotate(-6deg) scale(1.04);
+            }
+
+            40% {
+                transform: rotate(6deg) scale(1.06);
+            }
+
+            60% {
+                transform: rotate(-4deg) scale(1.04);
+            }
+
+            80% {
+                transform: rotate(4deg) scale(1.02);
+            }
+        }
+
+        .shake-active {
+            animation: shake-box 0.6s ease-in-out;
+        }
+
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+
+        .slide-panel {
+            display: none;
+            opacity: 0;
+            transform: translateY(10px);
+            transition: opacity 0.4s ease, transform 0.4s ease;
+        }
+
+        .slide-panel.active {
+            display: grid;
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+
+<body
+    class="bg-verbit-white text-verbit-deep font-sans antialiased overflow-x-hidden selection:bg-verbit-primary selection:text-white">
+
+    <!-- ===================== FLOATING ROUNDED NAVBAR ===================== -->
+    <header class="fixed top-4 left-0 right-0 z-50 px-4">
+        <nav
+            class="max-w-5xl mx-auto bg-verbit-white/90 backdrop-blur-md border border-verbit-soft/60 rounded-full px-5 py-3 shadow-lg shadow-verbit-deep/10 flex items-center justify-between">
+            <a href="#" class="flex items-center gap-2.5 group">
+                <div
+                    class="w-9 h-9 rounded-full bg-verbit-deep flex items-center justify-center text-white shadow-sm group-hover:scale-105 transition-transform">
+                    <i data-lucide="zap" class="w-4 h-4 fill-white"></i>
+                </div>
+                <span class="text-xl font-extrabold tracking-tight text-verbit-deep">VERBIT</span>
+            </a>
+
+            <div class="hidden md:flex items-center gap-7 text-sm font-semibold text-verbit-deep/75">
+                <a href="#how-it-works" class="hover:text-verbit-primary transition-colors">How It Works</a>
+                <a href="#features" class="hover:text-verbit-primary transition-colors">Features</a>
+                <a href="#features" onclick="goToSlide(2)" class="hover:text-verbit-primary transition-colors">Jobs</a>
+                <a href="#features" onclick="goToSlide(5)"
+                    class="hover:text-verbit-primary transition-colors">Leaderboard</a>
+            </div>
+
+            <div class="hidden md:flex items-center gap-3">
+                <a href="pages/auth/login.html"
+                    class="text-sm font-bold text-verbit-deep px-3 py-2 hover:text-verbit-primary transition-colors">Log
+                    In</a>
+                <a href="pages/auth/register.html"
+                    class="text-sm font-bold bg-verbit-primary text-white px-5 py-2.5 rounded-full hover:bg-verbit-deep hover:-translate-y-0.5 transition-all shadow-md shadow-verbit-primary/25">
+                    Join VERBIT
+                </a>
+            </div>
+
+            <button id="mobileMenuBtn" aria-label="Open menu"
+                class="md:hidden p-2 rounded-full text-verbit-deep hover:bg-verbit-tint transition-colors">
+                <i data-lucide="menu" class="w-5 h-5"></i>
+            </button>
+        </nav>
+
+        <!-- Mobile Drawer -->
+        <div id="mobileMenu"
+            class="hidden md:hidden max-w-5xl mx-auto mt-2 bg-verbit-white border border-verbit-soft/60 rounded-3xl p-5 shadow-xl shadow-verbit-deep/10">
+            <div class="flex flex-col gap-3 text-sm font-semibold text-verbit-deep">
+                <a href="#how-it-works" class="mobile-link px-3 py-2 rounded-xl hover:bg-verbit-tint">How It Works</a>
+                <a href="#features" class="mobile-link px-3 py-2 rounded-xl hover:bg-verbit-tint">Feature Slideshow</a>
+                <a href="#features" onclick="goToSlide(2)"
+                    class="mobile-link px-3 py-2 rounded-xl hover:bg-verbit-tint">Remote Tech Jobs</a>
+                <a href="#features" onclick="goToSlide(5)"
+                    class="mobile-link px-3 py-2 rounded-xl hover:bg-verbit-tint">Leaderboard</a>
+                <hr class="border-verbit-tint my-1" />
+                <div class="flex gap-2">
+                    <a href="pages/auth/login.html"
+                        class="mobile-link flex-1 text-center py-2.5 rounded-full border border-verbit-soft text-verbit-deep">Log
+                        In</a>
+                    <a href="pages/auth/register.html"
+                        class="mobile-link flex-1 text-center py-2.5 rounded-full bg-verbit-primary text-white">Join
+                        VERBIT</a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- ===================== HERO SECTION ===================== -->
+    <section
+        class="relative min-h-[92vh] flex flex-col justify-center items-center pt-32 pb-20 px-4 overflow-hidden bg-gradient-to-b from-verbit-tint/70 via-verbit-white to-verbit-white">
+        <!-- Rotating Centerpiece Background -->
+        <div class="pointer-events-none absolute inset-0 flex items-center justify-center overflow-hidden"
+            aria-hidden="true">
+            <div class="w-[680px] h-[680px] md:w-[820px] md:h-[820px] rounded-full bg-verbit-soft/20 blur-2xl absolute">
+            </div>
+
+            <svg class="w-[460px] h-[460px] md:w-[680px] md:h-[680px] text-verbit-primary opacity-30 animate-spin-slow"
+                viewBox="0 0 600 600" fill="none">
+                <circle cx="300" cy="300" r="260" stroke="currentColor" stroke-width="1.5" stroke-dasharray="10 14" />
+                <circle cx="300" cy="300" r="210" stroke="#5425B8" stroke-width="1" stroke-opacity="0.55" />
+                <circle cx="300" cy="40" r="6" fill="#8055FF" />
+                <circle cx="560" cy="300" r="5" fill="#5425B8" />
+                <circle cx="300" cy="560" r="6" fill="#8055FF" />
+                <circle cx="40" cy="300" r="5" fill="#5425B8" />
+                <line x1="300" y1="60" x2="300" y2="110" stroke="currentColor" stroke-width="1.2" />
+                <line x1="300" y1="490" x2="300" y2="540" stroke="currentColor" stroke-width="1.2" />
+                <line x1="60" y1="300" x2="110" y2="300" stroke="currentColor" stroke-width="1.2" />
+                <line x1="490" y1="300" x2="540" y2="300" stroke="currentColor" stroke-width="1.2" />
+            </svg>
+
+            <svg class="w-[300px] h-[300px] md:w-[460px] md:h-[460px] text-verbit-deep opacity-25 animate-spin-reverse-slower absolute"
+                viewBox="0 0 400 400" fill="none">
+                <circle cx="200" cy="200" r="165" stroke="currentColor" stroke-width="1.5" stroke-dasharray="4 10" />
+                <rect x="128" y="128" width="144" height="144" rx="28" stroke="#8055FF" stroke-width="1"
+                    stroke-opacity="0.65" transform="rotate(45 200 200)" />
+                <circle cx="200" cy="35" r="4.5" fill="#D97706" />
+                <circle cx="200" cy="365" r="4.5" fill="#5425B8" />
+            </svg>
+        </div>
+
+        <!-- Hero Foreground -->
+        <div class="relative z-10 max-w-4xl mx-auto text-center">
+            <div data-aos="fade-up" data-aos-delay="50"
+                class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-verbit-white border border-verbit-soft text-xs font-bold text-verbit-deep mb-6 shadow-sm">
+                <span class="w-2 h-2 rounded-full bg-verbit-primary animate-pulse"></span>
+                Built for Phone &amp; Data Creators • Weekly Raises &amp; Drops
+            </div>
+
+            <h1 data-aos="fade-up" data-aos-delay="150"
+                class="text-4xl sm:text-5xl md:text-6xl font-extrabold tracking-tight text-verbit-deep leading-[1.08] mb-6">
+                Your Phone, Your Data, <span class="text-verbit-primary">Stacking Every Day.</span>
+            </h1>
+
+            <p data-aos="fade-up" data-aos-delay="250"
+                class="text-base sm:text-lg md:text-xl text-verbit-deep/75 max-w-2xl mx-auto mb-9 leading-relaxed">
+                Post approved snaps for $2, earn through active chats, pick up $10–$30 remote tech tasks, unlock
+                automatic $20 weekly raises, and open your $5 daily mystery box.
+            </p>
+
+            <div data-aos="fade-up" data-aos-delay="350"
+                class="flex flex-col sm:flex-row items-center justify-center gap-4">
+                <a href="pages/auth/register.html"
+                    class="w-full sm:w-auto px-8 py-4 rounded-full bg-verbit-primary text-white font-bold text-sm hover:bg-verbit-deep hover:-translate-y-0.5 transition-all shadow-xl shadow-verbit-primary/25 flex items-center justify-center gap-2">
+                    Create Free Account
+                    <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                </a>
+                <a href="#features"
+                    class="w-full sm:w-auto px-8 py-4 rounded-full bg-verbit-white text-verbit-deep border border-verbit-soft font-bold text-sm hover:bg-verbit-tint transition-all flex items-center justify-center gap-2">
+                    See All 7 Features
+                    <i data-lucide="layers" class="w-4 h-4"></i>
+                </a>
+            </div>
+        </div>
+
+        <!-- Payout Highlights Strip -->
+        <div data-aos="fade-up" data-aos-delay="450" class="relative z-10 max-w-5xl w-full mx-auto mt-16">
+            <div
+                class="grid grid-cols-2 md:grid-cols-4 gap-4 bg-verbit-white/90 backdrop-blur-md border border-verbit-soft/70 rounded-3xl p-5 shadow-lg shadow-verbit-deep/5">
+                <div class="text-center p-2 border-r border-verbit-tint last:border-0">
+                    <div class="text-2xl md:text-3xl font-extrabold text-verbit-deep">$2</div>
+                    <div class="text-xs font-semibold text-verbit-deep/65 mt-1">Per Snap Upload</div>
+                </div>
+                <div class="text-center p-2 md:border-r border-verbit-tint">
+                    <div class="text-2xl md:text-3xl font-extrabold text-verbit-primary">$10–$30</div>
+                    <div class="text-xs font-semibold text-verbit-deep/65 mt-1">Remote Tech Jobs</div>
+                </div>
+                <div class="text-center p-2 border-r border-verbit-tint">
+                    <div class="text-2xl md:text-3xl font-extrabold text-verbit-deep">$20/wk</div>
+                    <div class="text-xs font-semibold text-verbit-deep/65 mt-1">Auto Dashboard Raise</div>
+                </div>
+                <div class="text-center p-2">
+                    <div class="text-2xl md:text-3xl font-extrabold text-gold-500">$5 Daily</div>
+                    <div class="text-xs font-semibold text-verbit-deep/65 mt-1">Mystery Box Claim</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===================== NEW STRUCTURE: 3-STEP FLOW ===================== -->
+    <section id="how-it-works" class="py-20 px-4 bg-verbit-white">
+        <div class="max-w-6xl mx-auto">
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-12" data-aos="fade-up">
+                <div>
+                    <span class="text-xs font-bold uppercase tracking-widest text-verbit-primary">Momentum Loop</span>
+                    <h2 class="text-3xl sm:text-4xl font-extrabold text-verbit-deep mt-2">How VERBIT Works</h2>
+                </div>
+                <p class="text-sm text-verbit-deep/70 max-w-md">
+                    Register with remote job access enabled, complete daily actions from your phone, and watch
+                    milestones compound.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <div data-aos="fade-up" data-aos-delay="100"
+                    class="rounded-3xl p-7 bg-verbit-tint border border-verbit-soft/60">
+                    <div
+                        class="w-10 h-10 rounded-full bg-verbit-primary text-white font-extrabold text-sm flex items-center justify-center mb-5">
+                        01</div>
+                    <h3 class="text-lg font-extrabold text-verbit-deep mb-2">Activate Job Access</h3>
+                    <p class="text-sm text-verbit-deep/75 leading-relaxed">
+                        Sign up with your legal name, username, and mandatory VERBIT Remote Job opt-in to unlock
+                        mobile-ready tasks.
+                    </p>
+                </div>
+                <div data-aos="fade-up" data-aos-delay="200"
+                    class="rounded-3xl p-7 bg-verbit-tint border border-verbit-soft/60">
+                    <div
+                        class="w-10 h-10 rounded-full bg-verbit-deep text-white font-extrabold text-sm flex items-center justify-center mb-5">
+                        02</div>
+                    <h3 class="text-lg font-extrabold text-verbit-deep mb-2">Stack Daily Actions</h3>
+                    <p class="text-sm text-verbit-deep/75 leading-relaxed">
+                        Earn $2 per snap, join paid chat threads, deliver $10–$30 tech jobs, and claim your $5 daily
+                        mystery box.
+                    </p>
+                </div>
+                <div data-aos="fade-up" data-aos-delay="300" class="rounded-3xl p-7 bg-verbit-deep text-white">
+                    <div
+                        class="w-10 h-10 rounded-full bg-verbit-primary text-white font-extrabold text-sm flex items-center justify-center mb-5">
+                        03</div>
+                    <h3 class="text-lg font-extrabold mb-2">Climb &amp; Double Up</h3>
+                    <p class="text-sm text-verbit-soft leading-relaxed">
+                        Collect automatic $20 weekly raises, race for 2× payouts at 50k/100k, and chase the $200k weekly
+                        prize.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===================== INTERACTIVE FEATURE SLIDESHOW ===================== -->
+    <section id="features" class="py-24 px-4 bg-verbit-tint border-y border-verbit-soft/60">
+        <div class="max-w-6xl mx-auto">
+            <div class="text-center max-w-2xl mx-auto mb-10" data-aos="fade-up">
+                <span class="text-xs font-bold uppercase tracking-widest text-verbit-primary">Interactive Feature
+                    Deck</span>
+                <h2 class="text-3xl sm:text-4xl font-extrabold text-verbit-deep mt-2 mb-3">7 Core Earning Modules</h2>
+                <p class="text-verbit-deep/75 text-sm sm:text-base">
+                    Tap any module tab, use the arrows, or swipe on mobile to inspect each VERBIT earning mechanic.
+                </p>
+            </div>
+
+            <!-- Jump Tabs -->
+            <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-4 mb-6 md:justify-center"
+                data-aos="fade-up" data-aos-delay="100">
+                <button onclick="goToSlide(0)"
+                    class="tab-btn whitespace-nowrap px-4 py-2 rounded-full text-xs font-bold transition-all bg-verbit-primary text-white shadow-sm">1.
+                    Snaps ($2)</button>
+                <button onclick="goToSlide(1)"
+                    class="tab-btn whitespace-nowrap px-4 py-2 rounded-full text-xs font-bold transition-all bg-verbit-white text-verbit-deep border border-verbit-soft">2.
+                    Chat</button>
+                <button onclick="goToSlide(2)"
+                    class="tab-btn whitespace-nowrap px-4 py-2 rounded-full text-xs font-bold transition-all bg-verbit-white text-verbit-deep border border-verbit-soft">3.
+                    Remote Jobs</button>
+                <button onclick="goToSlide(3)"
+                    class="tab-btn whitespace-nowrap px-4 py-2 rounded-full text-xs font-bold transition-all bg-verbit-white text-verbit-deep border border-verbit-soft">4.
+                    2× Milestones</button>
+                <button onclick="goToSlide(4)"
+                    class="tab-btn whitespace-nowrap px-4 py-2 rounded-full text-xs font-bold transition-all bg-verbit-white text-verbit-deep border border-verbit-soft">5.
+                    $20 Raise</button>
+                <button onclick="goToSlide(5)"
+                    class="tab-btn whitespace-nowrap px-4 py-2 rounded-full text-xs font-bold transition-all bg-verbit-white text-verbit-deep border border-verbit-soft">6.
+                    Leaderboard</button>
+                <button onclick="goToSlide(6)"
+                    class="tab-btn whitespace-nowrap px-4 py-2 rounded-full text-xs font-bold transition-all bg-verbit-white text-verbit-deep border border-verbit-soft">7.
+                    Mystery Box</button>
+            </div>
+
+            <!-- Slideshow Frame -->
+            <div id="slideshowContainer"
+                class="relative bg-verbit-white border border-verbit-soft/70 rounded-3xl p-6 sm:p-10 md:p-12 shadow-xl shadow-verbit-deep/10"
+                data-aos="fade-up" data-aos-delay="150">
+
+                <!-- SLIDE 1 -->
+                <div class="slide-panel active grid-cols-1 md:grid-cols-2 gap-10 items-center">
+                    <div>
+                        <span
+                            class="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-verbit-deep bg-verbit-tint px-3 py-1 rounded-full mb-4">
+                            Module 01 / 07
+                        </span>
+                        <h3 class="text-2xl sm:text-3xl font-extrabold text-verbit-deep mb-4">Upload Snaps — Earn $2
+                            Each</h3>
+                        <p class="text-verbit-deep/75 leading-relaxed mb-6">
+                            Submit crisp visual snaps straight from your phone. Once approved, <strong
+                                class="text-verbit-deep">$2.00</strong> posts to your VERBIT wallet with transparent
+                            review tracking.
+                        </p>
+                        <ul class="space-y-3 text-sm text-verbit-deep font-semibold">
+                            <li class="flex items-center gap-2.5"><i data-lucide="check-circle-2"
+                                    class="w-4 h-4 text-verbit-primary"></i> Fast camera-to-dashboard uploads</li>
+                            <li class="flex items-center gap-2.5"><i data-lucide="check-circle-2"
+                                    class="w-4 h-4 text-verbit-primary"></i> Flat $2 payout per approved snap</li>
+                        </ul>
+                    </div>
+                    <div class="bg-verbit-tint border border-verbit-soft/60 rounded-2xl p-6">
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="text-xs font-bold text-verbit-deep/70 uppercase">Snap Queue</span>
+                            <span
+                                class="text-xs font-bold px-2.5 py-1 rounded-full bg-verbit-primary text-white">Approved</span>
+                        </div>
+                        <div
+                            class="h-40 rounded-xl bg-verbit-deep flex flex-col items-center justify-center text-white mb-4">
+                            <i data-lucide="image" class="w-10 h-10 text-verbit-soft mb-2"></i>
+                            <span class="text-xs font-medium text-verbit-soft">VERBIT_SNAP_042.jpg</span>
+                        </div>
+                        <div
+                            class="flex items-center justify-between bg-verbit-white border border-verbit-soft/60 rounded-xl p-3.5">
+                            <span class="text-sm font-bold text-verbit-deep">Snap Credit</span>
+                            <span class="text-lg font-extrabold text-verbit-primary">+$2.00</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- SLIDE 2 -->
+                <div class="slide-panel grid-cols-1 md:grid-cols-2 gap-10 items-center">
+                    <div>
+                        <span
+                            class="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-verbit-deep bg-verbit-tint px-3 py-1 rounded-full mb-4">
+                            Module 02 / 07
+                        </span>
+                        <h3 class="text-2xl sm:text-3xl font-extrabold text-verbit-deep mb-4">Chat to Earn Active
+                            Rewards</h3>
+                        <p class="text-verbit-deep/75 leading-relaxed mb-6">
+                            Join daily rooms, answer community prompts, and keep your streak alive. Consistent
+                            conversation turns into measurable account credits.
+                        </p>
+                        <ul class="space-y-3 text-sm text-verbit-deep font-semibold">
+                            <li class="flex items-center gap-2.5"><i data-lucide="check-circle-2"
+                                    class="w-4 h-4 text-verbit-primary"></i> Topic-based rooms &amp; streak multipliers
+                            </li>
+                            <li class="flex items-center gap-2.5"><i data-lucide="check-circle-2"
+                                    class="w-4 h-4 text-verbit-primary"></i> Built right into your member portal</li>
+                        </ul>
+                    </div>
+                    <div class="bg-verbit-tint border border-verbit-soft/60 rounded-2xl p-6 space-y-3">
+                        <div class="flex items-center justify-between border-b border-verbit-soft/50 pb-3">
+                            <span class="text-sm font-bold text-verbit-deep">Creators Room</span>
+                            <span class="text-xs font-bold text-verbit-primary">Streak ON</span>
+                        </div>
+                        <div
+                            class="bg-verbit-white border border-verbit-soft/60 rounded-2xl rounded-tl-none p-3 text-xs text-verbit-deep max-w-[85%]">
+                            Wrapped two $20 tech jobs on my phone before lunch.
+                        </div>
+                        <div
+                            class="bg-verbit-primary text-white rounded-2xl rounded-tr-none p-3 text-xs max-w-[85%] ml-auto">
+                            Nice—don’t forget to open the $5 mystery box today.
+                        </div>
+                    </div>
+                </div>
+
+                <!-- SLIDE 3 -->
+                <div class="slide-panel grid-cols-1 md:grid-cols-2 gap-10 items-center">
+                    <div>
+                        <span
+                            class="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-verbit-deep bg-verbit-tint px-3 py-1 rounded-full mb-4">
+                            Module 03 / 07
+                        </span>
+                        <h3 class="text-2xl sm:text-3xl font-extrabold text-verbit-deep mb-4">VERBIT Remote Tech Jobs
+                            ($10, $20, $30)</h3>
+                        <p class="text-verbit-deep/75 leading-relaxed mb-6">
+                            Practical remote tech assignments tailored for <strong class="text-verbit-deep">phone and
+                                data only</strong>—QA checks, tagging, captions, and micro-audits.
+                        </p>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="px-3 py-1.5 rounded-full bg-verbit-tint text-xs font-bold text-verbit-deep">No
+                                Laptop Needed</span>
+                            <span
+                                class="px-3 py-1.5 rounded-full bg-verbit-tint text-xs font-bold text-verbit-deep">Fixed
+                                Payout Tiers</span>
+                        </div>
+                    </div>
+                    <div class="space-y-3">
+                        <div
+                            class="bg-verbit-tint border border-verbit-soft/60 rounded-2xl p-4 flex items-center justify-between">
+                            <div>
+                                <div class="text-sm font-bold text-verbit-deep">Mobile UI Audit</div>
+                                <div class="text-xs text-verbit-deep/65">Data-light • ~20 mins</div>
+                            </div>
+                            <span
+                                class="px-4 py-1.5 rounded-full bg-verbit-primary text-white text-sm font-extrabold">$10</span>
+                        </div>
+                        <div
+                            class="bg-verbit-tint border border-verbit-soft/60 rounded-2xl p-4 flex items-center justify-between">
+                            <div>
+                                <div class="text-sm font-bold text-verbit-deep">Transcript Polish</div>
+                                <div class="text-xs text-verbit-deep/65">Guided mobile brief</div>
+                            </div>
+                            <span
+                                class="px-4 py-1.5 rounded-full bg-verbit-primary text-white text-sm font-extrabold">$20</span>
+                        </div>
+                        <div
+                            class="bg-verbit-white border-2 border-verbit-deep rounded-2xl p-4 flex items-center justify-between">
+                            <div>
+                                <div class="text-sm font-bold text-verbit-deep">Dataset Tagging Sprint</div>
+                                <div class="text-xs text-verbit-deep/65">Priority tech task</div>
+                            </div>
+                            <span
+                                class="px-4 py-1.5 rounded-full bg-verbit-deep text-white text-sm font-extrabold">$30</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- SLIDE 4 -->
+                <div class="slide-panel grid-cols-1 md:grid-cols-2 gap-10 items-center">
+                    <div>
+                        <span
+                            class="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-verbit-primary bg-verbit-tint px-3 py-1 rounded-full mb-4">
+                            Module 04 / 07
+                        </span>
+                        <h3 class="text-2xl sm:text-3xl font-extrabold text-verbit-deep mb-4">Milestone Rewards: 2×
+                            Dashboard Double</h3>
+                        <p class="text-verbit-deep/75 leading-relaxed mb-6">
+                            The first user to reach <strong class="text-verbit-deep">50k</strong> or <strong
+                                class="text-verbit-deep">100k</strong> receives <strong
+                                class="text-verbit-primary">double the amount</strong> on their dashboard ready for
+                            withdrawal.
+                        </p>
+                        <div class="grid grid-cols-2 gap-3">
+                            <div class="p-4 rounded-2xl bg-verbit-tint border border-verbit-soft/60">
+                                <div class="text-xs font-bold text-verbit-deep/65 uppercase">50k First Hit</div>
+                                <div class="text-xl font-extrabold text-verbit-deep mt-1">2× → 100k</div>
+                            </div>
+                            <div class="p-4 rounded-2xl bg-verbit-deep text-white">
+                                <div class="text-xs font-bold text-verbit-soft uppercase">100k First Hit</div>
+                                <div class="text-xl font-extrabold text-gold-400 mt-1">2× → 200k</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="bg-verbit-tint border border-verbit-soft/60 rounded-2xl p-6 space-y-5">
+                        <div>
+                            <div class="flex justify-between text-xs font-bold text-verbit-deep mb-2">
+                                <span>50k Milestone Race</span>
+                                <span class="text-verbit-primary">2× Active</span>
+                            </div>
+                            <div class="w-full h-3.5 bg-verbit-white rounded-full overflow-hidden">
+                                <div class="h-full w-3/4 bg-verbit-primary rounded-full"></div>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="flex justify-between text-xs font-bold text-verbit-deep mb-2">
+                                <span>100k Milestone Race</span>
+                                <span class="text-verbit-deep">2× Active</span>
+                            </div>
+                            <div class="w-full h-3.5 bg-verbit-white rounded-full overflow-hidden">
+                                <div class="h-full w-2/5 bg-verbit-deep rounded-full"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- SLIDE 5 -->
+                <div class="slide-panel grid-cols-1 md:grid-cols-2 gap-10 items-center">
+                    <div>
+                        <span
+                            class="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-verbit-deep bg-verbit-tint px-3 py-1 rounded-full mb-4">
+                            Module 05 / 07
+                        </span>
+                        <h3 class="text-2xl sm:text-3xl font-extrabold text-verbit-deep mb-4">Weekly &amp; Monthly
+                            Automatic Raises</h3>
+                        <p class="text-verbit-deep/75 leading-relaxed mb-6">
+                            Every user gets an automatic <strong class="text-verbit-deep">$20 weekly raise</strong>
+                            posted to their dashboard, paired with recurring monthly reward cycles.
+                        </p>
+                        <ul class="space-y-3 text-sm text-verbit-deep font-semibold">
+                            <li class="flex items-center gap-2.5"><i data-lucide="calendar-check"
+                                    class="w-4 h-4 text-verbit-primary"></i> Zero manual claim needed for weekly raise
+                            </li>
+                            <li class="flex items-center gap-2.5"><i data-lucide="sparkles"
+                                    class="w-4 h-4 text-verbit-primary"></i> Monthly loyalty drops for active accounts
+                            </li>
+                        </ul>
+                    </div>
+                    <div class="bg-verbit-deep text-white rounded-2xl p-7">
+                        <div class="text-xs font-bold uppercase tracking-widest text-verbit-soft mb-2">Auto Dashboard
+                            Raise</div>
+                        <div class="text-5xl font-extrabold mb-2">+$20.00</div>
+                        <div class="text-sm text-verbit-soft mb-6">Applied automatically every week</div>
+                        <div class="flex items-center justify-between pt-4 border-t border-white/15 text-xs">
+                            <span class="text-verbit-soft">Monthly Rewards</span>
+                            <span class="font-bold text-gold-400">Enabled for All Users</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- SLIDE 6 -->
+                <div class="slide-panel grid-cols-1 md:grid-cols-2 gap-10 items-center">
+                    <div>
+                        <span
+                            class="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-verbit-deep bg-verbit-tint px-3 py-1 rounded-full mb-4">
+                            Module 06 / 07
+                        </span>
+                        <h3 class="text-2xl sm:text-3xl font-extrabold text-verbit-deep mb-4">Leaderboard &amp; $200k
+                            Weekly Cash Prize 🏆</h3>
+                        <p class="text-verbit-deep/75 leading-relaxed mb-6">
+                            Track who is ahead of you in real time. The <strong class="text-verbit-deep">first user to
+                                hit $200k weekly</strong> unlocks a cash prize trophy.
+                        </p>
+                        <div
+                            class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-verbit-tint text-xs font-bold text-verbit-deep">
+                            <i data-lucide="trophy" class="w-4 h-4 text-gold-500"></i> Live weekly standings
+                        </div>
+                    </div>
+                    <div class="bg-verbit-tint border border-verbit-soft/60 rounded-2xl p-5 space-y-3">
+                        <div
+                            class="flex items-center justify-between bg-verbit-white border-2 border-verbit-primary rounded-xl p-3.5">
+                            <div class="flex items-center gap-3">
+                                <span
+                                    class="w-8 h-8 rounded-full bg-verbit-primary text-white font-extrabold text-xs flex items-center justify-center">#1</span>
+                                <span class="text-sm font-bold text-verbit-deep">Amina K. 🏆</span>
+                            </div>
+                            <span class="font-extrabold text-verbit-deep">$148,400</span>
+                        </div>
+                        <div
+                            class="flex items-center justify-between bg-verbit-white border border-verbit-soft/60 rounded-xl p-3.5">
+                            <div class="flex items-center gap-3">
+                                <span
+                                    class="w-8 h-8 rounded-full bg-verbit-deep text-white font-bold text-xs flex items-center justify-center">#2</span>
+                                <span class="text-sm font-bold text-verbit-deep">Chidi O.</span>
+                            </div>
+                            <span class="font-bold text-verbit-deep/80">$121,950</span>
+                        </div>
+                        <div
+                            class="flex items-center justify-between bg-verbit-white border border-verbit-soft/60 rounded-xl p-3.5">
+                            <div class="flex items-center gap-3">
+                                <span
+                                    class="w-8 h-8 rounded-full bg-verbit-soft/50 text-verbit-deep font-bold text-xs flex items-center justify-center">#3</span>
+                                <span class="text-sm font-bold text-verbit-deep">David M.</span>
+                            </div>
+                            <span class="font-bold text-verbit-deep/80">$98,200</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- SLIDE 7 -->
+                <div class="slide-panel grid-cols-1 md:grid-cols-2 gap-10 items-center">
+                    <div>
+                        <span
+                            class="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-verbit-deep bg-verbit-tint px-3 py-1 rounded-full mb-4">
+                            Module 07 / 07
+                        </span>
+                        <h3 class="text-2xl sm:text-3xl font-extrabold text-verbit-deep mb-4">Mystery Box — $5 Daily
+                            Claim</h3>
+                        <p class="text-verbit-deep/75 leading-relaxed mb-6">
+                            Open a fresh mystery box every day with a rotating visual reveal and a <strong
+                                class="text-verbit-deep">$5.00 daily claim</strong>.
+                        </p>
+                        <p class="text-xs font-semibold text-verbit-deep/65">Click the button on the card to preview the
+                            claim state.</p>
+                    </div>
+                    <div class="bg-verbit-deep rounded-2xl p-8 text-center text-white">
+                        <div id="mysteryBoxIcon"
+                            class="w-20 h-20 mx-auto mb-4 rounded-2xl bg-verbit-primary/30 border border-verbit-soft/50 flex items-center justify-center text-gold-400 cursor-pointer">
+                            <i data-lucide="gift" class="w-10 h-10"></i>
+                        </div>
+                        <div id="mysteryBoxStatus" class="text-lg font-extrabold mb-1">Daily Box Ready</div>
+                        <p id="mysteryBoxSub" class="text-xs text-verbit-soft mb-5">Tap below to preview your $5 claim
+                        </p>
+                        <button onclick="openMysteryBox()"
+                            class="px-6 py-2.5 rounded-full bg-verbit-primary hover:bg-white hover:text-verbit-deep text-white text-sm font-bold transition-colors shadow-lg">
+                            Preview $5 Claim
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Slideshow Controls -->
+                <div class="flex items-center justify-between mt-10 pt-6 border-t border-verbit-tint">
+                    <button onclick="prevSlide()" aria-label="Previous slide"
+                        class="w-10 h-10 rounded-full border border-verbit-soft flex items-center justify-center text-verbit-deep hover:bg-verbit-primary hover:text-white transition-colors">
+                        <i data-lucide="chevron-left" class="w-5 h-5"></i>
+                    </button>
+                    <div class="flex items-center gap-2" id="slideDots"></div>
+                    <button onclick="nextSlide()" aria-label="Next slide"
+                        class="w-10 h-10 rounded-full border border-verbit-soft flex items-center justify-center text-verbit-deep hover:bg-verbit-primary hover:text-white transition-colors">
+                        <i data-lucide="chevron-right" class="w-5 h-5"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===================== CTA BANNER ===================== -->
+    <section class="py-20 px-4 bg-verbit-white">
+        <div data-aos="fade-up"
+            class="max-w-5xl mx-auto bg-gradient-to-br from-verbit-deep to-verbit-primary rounded-3xl p-10 sm:p-14 text-center text-white relative overflow-hidden shadow-2xl shadow-verbit-deep/20">
+            <div
+                class="pointer-events-none absolute -right-24 -top-24 w-72 h-72 rounded-full border border-verbit-soft/30 border-dashed animate-spin-slow">
+            </div>
+            <div class="relative z-10">
+                <h2 class="text-3xl sm:text-4xl font-extrabold mb-4">Ready to Launch Your VERBIT Account?</h2>
+                <p class="text-verbit-tint max-w-xl mx-auto text-sm sm:text-base mb-8">
+                    Opt into VERBIT Remote Jobs during registration, start uploading snaps, and claim your daily $5
+                    mystery box.
+                </p>
+                <a href="pages/auth/register.html"
+                    class="inline-flex items-center gap-2 px-8 py-4 rounded-full bg-verbit-white text-verbit-deep font-extrabold text-sm hover:bg-verbit-tint hover:-translate-y-0.5 transition-all shadow-lg">
+                    Get Started Free
+                    <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===================== FOOTER ===================== -->
+    <footer class="bg-verbit-tint/60 border-t border-verbit-soft/60 py-12 px-4">
+        <div class="max-w-6xl mx-auto flex flex-col md:flex-row items-center justify-between gap-6">
+            <div class="flex items-center gap-2.5">
+                <div class="w-8 h-8 rounded-full bg-verbit-deep flex items-center justify-center text-white">
+                    <i data-lucide="zap" class="w-4 h-4 fill-white"></i>
+                </div>
+                <span class="text-lg font-extrabold tracking-tight text-verbit-deep">VERBIT</span>
+            </div>
+            <div class="flex flex-wrap justify-center gap-6 text-sm font-semibold text-verbit-deep/75">
+                <a href="#how-it-works" class="hover:text-verbit-primary">How It Works</a>
+                <a href="#features" class="hover:text-verbit-primary">Features</a>
+                <a href="pages/auth/login.html" class="hover:text-verbit-primary">Log In</a>
+                <a href="pages/auth/register.html" class="hover:text-verbit-primary">Register</a>
+            </div>
+            <p class="text-xs text-verbit-deep/60">© 2026 VERBIT. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- ===================== SCRIPTS ===================== -->
+    <script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+    <script>
+        lucide.createIcons();
+        AOS.init({ duration: 800, once: true, offset: 70 });
+
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const mobileMenu = document.getElementById('mobileMenu');
+        mobileMenuBtn.addEventListener('click', () => mobileMenu.classList.toggle('hidden'));
+        document.querySelectorAll('.mobile-link').forEach(link => {
+            link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+        });
+
+        const slides = document.querySelectorAll('.slide-panel');
+        const tabBtns = document.querySelectorAll('.tab-btn');
+        const dotsContainer = document.getElementById('slideDots');
+        const slideshowContainer = document.getElementById('slideshowContainer');
+        let currentSlide = 0;
+        let autoPlayTimer;
+
+        slides.forEach((_, i) => {
+            const dot = document.createElement('button');
+            dot.setAttribute('aria-label', `Go to slide ${i + 1}`);
+            dot.className = `h-2 rounded-full transition-all duration-300 ${i === 0 ? 'w-7 bg-verbit-primary' : 'w-2 bg-verbit-soft'}`;
+            dot.addEventListener('click', () => goToSlide(i));
+            dotsContainer.appendChild(dot);
+        });
+
+        function updateSlideshowUI() {
+            slides.forEach((slide, i) => slide.classList.toggle('active', i === currentSlide));
+            tabBtns.forEach((btn, i) => {
+                btn.className = i === currentSlide
+                    ? 'tab-btn whitespace-nowrap px-4 py-2 rounded-full text-xs font-bold transition-all bg-verbit-primary text-white shadow-sm'
+                    : 'tab-btn whitespace-nowrap px-4 py-2 rounded-full text-xs font-bold transition-all bg-verbit-white text-verbit-deep border border-verbit-soft';
+            });
+            const dots = dotsContainer.querySelectorAll('button');
+            dots.forEach((dot, i) => {
+                dot.className = `h-2 rounded-full transition-all duration-300 ${i === currentSlide ? 'w-7 bg-verbit-primary' : 'w-2 bg-verbit-soft'}`;
+            });
+        }
+
+        function goToSlide(index) {
+            currentSlide = (index + slides.length) % slides.length;
+            updateSlideshowUI();
+            resetAutoPlay();
+        }
+        function nextSlide() { goToSlide(currentSlide + 1); }
+        function prevSlide() { goToSlide(currentSlide - 1); }
+        function startAutoPlay() {
+            autoPlayTimer = setInterval(() => {
+                currentSlide = (currentSlide + 1) % slides.length;
+                updateSlideshowUI();
+            }, 5500);
+        }
+        function resetAutoPlay() { clearInterval(autoPlayTimer); startAutoPlay(); }
+
+        slideshowContainer.addEventListener('mouseenter', () => clearInterval(autoPlayTimer));
+        slideshowContainer.addEventListener('mouseleave', () => startAutoPlay());
+
+        let touchStartX = 0;
+        slideshowContainer.addEventListener('touchstart', e => touchStartX = e.changedTouches[0].screenX, { passive: true });
+        slideshowContainer.addEventListener('touchend', e => {
+            const touchEndX = e.changedTouches[0].screenX;
+            if (touchEndX < touchStartX - 50) nextSlide();
+            if (touchEndX > touchStartX + 50) prevSlide();
+        }, { passive: true });
+
+        startAutoPlay();
+
+        function openMysteryBox() {
+            const box = document.getElementById('mysteryBoxIcon');
+            const status = document.getElementById('mysteryBoxStatus');
+            const sub = document.getElementById('mysteryBoxSub');
+            box.classList.remove('shake-active');
+            void box.offsetWidth;
+            box.classList.add('shake-active');
+            setTimeout(() => {
+                status.textContent = '+$5.00 Claimed!';
+                status.classList.add('text-gold-400');
+                sub.textContent = 'Preview complete — return tomorrow for a new reveal.';
+            }, 450);
+        }
+    </script>
+</body>
+
+</html>

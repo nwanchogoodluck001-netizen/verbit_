@@ -1,0 +1,849 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>VERBIT — Settings &amp; Payout Account</title>
+
+    <!-- Google Fonts: Bold Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap"
+        rel="stylesheet" />
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+                    },
+                    colors: {
+                        verbit: {
+                            primary: '#8055FF',
+                            deep: '#5425B8',
+                            soft: '#C4A7FF',
+                            tint: '#F3EEFF',
+                            white: '#FFFFFF',
+                            darkCanvas: '#0D091A',
+                            darkCard: '#191230',
+                            darkBorder: '#31235A',
+                        },
+                    },
+                },
+            },
+        };
+    </script>
+
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <style>
+        .tabular-nums {
+            font-variant-numeric: tabular-nums;
+        }
+
+        @keyframes toast-in {
+            from {
+                opacity: 0;
+                transform: translateY(-10px) scale(0.98);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        .toast-enter {
+            animation: toast-in 0.25s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .toast-enter {
+                animation: none;
+            }
+        }
+    </style>
+</head>
+
+<body
+    class="bg-verbit-tint dark:bg-verbit-darkCanvas text-verbit-deep dark:text-white font-sans font-semibold antialiased selection:bg-verbit-primary selection:text-white">
+
+    <!-- MOBILE SIDEBAR BACKDROP -->
+    <div id="sidebarBackdrop" class="fixed inset-0 z-40 bg-verbit-darkCanvas/65 backdrop-blur-sm hidden lg:hidden"
+        aria-hidden="true"></div>
+
+    <!-- SIDE NAVBAR -->
+    <aside id="sideNavbar" aria-label="Primary Navigation"
+        class="fixed top-0 left-0 z-50 h-screen w-72 -translate-x-full lg:translate-x-0 transition-transform duration-300 ease-out bg-verbit-white dark:bg-verbit-darkCard border-r border-verbit-soft/50 dark:border-verbit-darkBorder flex flex-col justify-between px-4 py-6">
+        <div>
+            <div class="flex items-center justify-between px-2 mb-7">
+                <a href="./index.html" class="flex items-center gap-3">
+                    <div
+                        class="w-10 h-10 rounded-2xl bg-gradient-to-br from-verbit-primary to-verbit-deep flex items-center justify-center text-white shadow-lg shadow-verbit-primary/25">
+                        <i data-lucide="zap" class="w-5 h-5 fill-white"></i>
+                    </div>
+                    <div>
+                        <span class="text-xl font-extrabold tracking-tight block leading-none">VERBIT</span>
+                        <span class="text-[11px] font-bold text-verbit-primary tracking-wider uppercase">Member
+                            Hub</span>
+                    </div>
+                </a>
+                <button id="closeDrawerBtn" type="button" aria-label="Close navigation menu"
+                    class="lg:hidden p-2 rounded-xl text-verbit-deep dark:text-verbit-soft hover:bg-verbit-tint dark:hover:bg-verbit-darkBorder/60">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+
+            <nav class="space-y-1.5" aria-label="Main menu">
+                <a href="./index.html"
+                    class="flex items-center gap-3 px-3.5 py-3 rounded-2xl text-sm font-bold text-verbit-deep/80 dark:text-verbit-soft hover:bg-verbit-tint dark:hover:bg-verbit-darkBorder/60 transition-colors">
+                    <i data-lucide="layout-dashboard" class="w-4 h-4 shrink-0"></i>
+                    <span>Dashboard</span>
+                </a>
+                <a href="./snaps.html"
+                    class="flex items-center gap-3 px-3.5 py-3 rounded-2xl text-sm font-bold text-verbit-deep/80 dark:text-verbit-soft hover:bg-verbit-tint dark:hover:bg-verbit-darkBorder/60 transition-colors">
+                    <i data-lucide="camera" class="w-4 h-4 shrink-0"></i>
+                    <span>VERBIT Snaps</span>
+                </a>
+                <a href="./jobs.html"
+                    class="flex items-center gap-3 px-3.5 py-3 rounded-2xl text-sm font-bold text-verbit-deep/80 dark:text-verbit-soft hover:bg-verbit-tint dark:hover:bg-verbit-darkBorder/60 transition-colors">
+                    <i data-lucide="laptop" class="w-4 h-4 shrink-0"></i>
+                    <span>VERBIT Remote</span>
+                </a>
+                <a href="./chat.html"
+                    class="flex items-center gap-3 px-3.5 py-3 rounded-2xl text-sm font-bold text-verbit-deep/80 dark:text-verbit-soft hover:bg-verbit-tint dark:hover:bg-verbit-darkBorder/60 transition-colors">
+                    <i data-lucide="message-square-heart" class="w-4 h-4 shrink-0"></i>
+                    <span>Reply Partner</span>
+                </a>
+                <a href="./mystery-box.html"
+                    class="flex items-center gap-3 px-3.5 py-3 rounded-2xl text-sm font-bold text-verbit-deep/80 dark:text-verbit-soft hover:bg-verbit-tint dark:hover:bg-verbit-darkBorder/60 transition-colors">
+                    <i data-lucide="vault" class="w-4 h-4 shrink-0"></i>
+                    <span>Mystery Vault</span>
+                </a>
+                <a href="./leaderboard.html"
+                    class="flex items-center gap-3 px-3.5 py-3 rounded-2xl text-sm font-bold text-verbit-deep/80 dark:text-verbit-soft hover:bg-verbit-tint dark:hover:bg-verbit-darkBorder/60 transition-colors">
+                    <i data-lucide="trophy" class="w-4 h-4 shrink-0"></i>
+                    <span>Leaderboard</span>
+                </a>
+                <a href="./withdrawals.html"
+                    class="flex items-center gap-3 px-3.5 py-3 rounded-2xl text-sm font-bold text-verbit-deep/80 dark:text-verbit-soft hover:bg-verbit-tint dark:hover:bg-verbit-darkBorder/60 transition-colors">
+                    <i data-lucide="wallet" class="w-4 h-4 shrink-0"></i>
+                    <span>Payout</span>
+                </a>
+                <a href="./settings.html" aria-current="page"
+                    class="flex items-center gap-3 px-3.5 py-3 rounded-2xl text-sm font-bold bg-verbit-primary text-white shadow-md shadow-verbit-primary/25">
+                    <i data-lucide="settings" class="w-4 h-4 shrink-0"></i>
+                    <span>Settings</span>
+                </a>
+            </nav>
+        </div>
+
+        <div class="pt-4 border-t border-verbit-soft/40 dark:border-verbit-darkBorder">
+            <button id="logoutBtn" type="button"
+                class="w-full flex items-center gap-3 px-3.5 py-3 rounded-2xl text-sm font-extrabold text-red-600 dark:text-red-400 hover:bg-red-50 dark:hover:bg-red-950/40 transition-colors">
+                <i data-lucide="log-out" class="w-4 h-4 shrink-0"></i>
+                <span>Logout</span>
+            </button>
+        </div>
+    </aside>
+
+    <!-- MAIN SHELL -->
+    <div class="lg:pl-72 min-h-screen flex flex-col">
+
+        <!-- TOP HEADER -->
+        <header
+            class="sticky top-0 z-30 bg-verbit-white/90 dark:bg-verbit-darkCard/90 backdrop-blur-md border-b border-verbit-soft/50 dark:border-verbit-darkBorder px-4 sm:px-6 lg:px-8 py-3.5">
+            <div class="max-w-7xl mx-auto flex items-center justify-between gap-3">
+                <div class="flex items-center gap-3">
+                    <button id="openDrawerBtn" type="button" aria-label="Open side navigation"
+                        class="lg:hidden p-2.5 rounded-2xl bg-verbit-tint dark:bg-verbit-darkBorder/60 text-verbit-deep dark:text-verbit-soft hover:bg-verbit-soft/40 transition-colors">
+                        <i data-lucide="menu" class="w-5 h-5"></i>
+                    </button>
+                    <div>
+                        <p class="text-[11px] font-extrabold uppercase tracking-widest text-verbit-primary">Account
+                            &amp; Payouts</p>
+                        <h2 class="text-base sm:text-lg font-extrabold tracking-tight leading-tight">Settings</h2>
+                    </div>
+                </div>
+
+                <div class="flex items-center gap-2 sm:gap-3">
+                    <div
+                        class="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-verbit-tint dark:bg-verbit-darkBorder/70 border border-verbit-soft/60 dark:border-verbit-darkBorder text-xs font-extrabold tabular-nums">
+                        <span class="w-2 h-2 rounded-full bg-verbit-primary"></span>
+                        <span>$1 = ₦1,000</span>
+                    </div>
+
+                    <button id="feedToggleBtn" type="button" title="Toggle live payout pop-up feed"
+                        class="inline-flex items-center gap-1.5 px-3 py-2 rounded-full bg-verbit-tint dark:bg-verbit-darkBorder/70 border border-verbit-soft/60 dark:border-verbit-darkBorder text-xs font-bold text-verbit-deep dark:text-verbit-soft hover:border-verbit-primary transition-colors">
+                        <i data-lucide="bell-ring" class="w-3.5 h-3.5 text-verbit-primary"></i>
+                        <span id="feedStatusLabel" class="hidden md:inline">Alerts On</span>
+                    </button>
+
+                    <button id="themeToggleBtn" type="button" aria-label="Toggle light or dark mode"
+                        class="p-2.5 rounded-full bg-verbit-tint dark:bg-verbit-darkBorder/70 border border-verbit-soft/60 dark:border-verbit-darkBorder text-verbit-deep dark:text-verbit-soft hover:border-verbit-primary transition-colors">
+                        <i id="themeIcon" data-lucide="moon" class="w-4 h-4"></i>
+                    </button>
+
+                    <div
+                        class="flex items-center gap-2 pl-1.5 pr-3 py-1 rounded-full bg-verbit-deep text-white shadow-sm">
+                        <div class="w-7 h-7 rounded-full bg-verbit-primary flex items-center justify-center text-xs font-extrabold"
+                            id="userAvatarInitials">G</div>
+                        <span id="headerUsername" class="text-xs font-extrabold tracking-tight">Guzy</span>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- PAGE CONTENT -->
+        <main class="flex-1 max-w-5xl w-full mx-auto px-4 sm:px-6 lg:px-8 pt-6 pb-28 lg:pb-12 space-y-7">
+
+            <!-- GREETING & SYNC BAR -->
+            <section class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+                <div>
+                    <h1 id="greetingHeading" class="text-2xl sm:text-3xl lg:text-4xl font-extrabold tracking-tight">
+                        Good evening, Guzy
+                    </h1>
+                    <p class="text-sm font-semibold text-verbit-deep/70 dark:text-verbit-soft/80 mt-1">
+                        Keep your default payout account accurate before requesting Snap, Reply Partner, or Remote Job
+                        withdrawals.
+                    </p>
+                </div>
+                <div
+                    class="inline-flex items-center gap-2 self-start md:self-auto px-4 py-2 rounded-2xl bg-verbit-white dark:bg-verbit-darkCard border border-verbit-soft/60 dark:border-verbit-darkBorder text-xs font-extrabold tabular-nums shadow-sm">
+                    <i data-lucide="refresh-cw" class="w-3.5 h-3.5 text-verbit-primary"></i>
+                    <span id="syncStatusText">Awaiting live sync</span>
+                </div>
+            </section>
+
+            <!-- SECTION ANCHOR PILLS -->
+            <div class="flex flex-wrap items-center gap-2">
+                <a href="#withdrawal-account"
+                    class="px-4 py-2 rounded-full bg-verbit-primary text-white text-xs font-extrabold shadow-sm">Withdrawal
+                    Account</a>
+                <a href="#profile-access"
+                    class="px-4 py-2 rounded-full bg-verbit-white dark:bg-verbit-darkCard border border-verbit-soft/70 dark:border-verbit-darkBorder text-xs font-extrabold hover:border-verbit-primary transition-colors">Profile
+                    &amp; Access</a>
+                <a href="#preferences"
+                    class="px-4 py-2 rounded-full bg-verbit-white dark:bg-verbit-darkCard border border-verbit-soft/70 dark:border-verbit-darkBorder text-xs font-extrabold hover:border-verbit-primary transition-colors">Alerts
+                    &amp; Theme</a>
+                <a href="#security"
+                    class="px-4 py-2 rounded-full bg-verbit-white dark:bg-verbit-darkCard border border-verbit-soft/70 dark:border-verbit-darkBorder text-xs font-extrabold hover:border-verbit-primary transition-colors">Security</a>
+            </div>
+
+            <!-- 1. WITHDRAWAL ACCOUNT DETAILS CARD -->
+            <section id="withdrawal-account"
+                class="rounded-[28px] bg-verbit-white dark:bg-verbit-darkCard border border-verbit-soft/70 dark:border-verbit-darkBorder p-6 sm:p-8 shadow-sm space-y-6">
+                <div
+                    class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-5 border-b border-verbit-soft/40 dark:border-verbit-darkBorder">
+                    <div class="flex items-start gap-3.5">
+                        <div
+                            class="w-12 h-12 rounded-2xl bg-verbit-tint dark:bg-verbit-darkBorder text-verbit-primary flex items-center justify-center shrink-0">
+                            <i data-lucide="landmark" class="w-6 h-6"></i>
+                        </div>
+                        <div>
+                            <h2 class="text-xl font-extrabold tracking-tight">Withdrawal Account Details</h2>
+                            <p
+                                class="text-xs sm:text-sm font-semibold text-verbit-deep/70 dark:text-verbit-soft/75 mt-0.5">
+                                Default destination for Snap Payout, Reply Partner Payout, and Remote Job Payout.
+                            </p>
+                        </div>
+                    </div>
+                    <span id="payoutVerifiedBadge"
+                        class="px-3.5 py-1.5 rounded-full bg-verbit-tint dark:bg-verbit-darkBorder text-verbit-primary text-xs font-extrabold self-start sm:self-auto">
+                        Unverified
+                    </span>
+                </div>
+
+                <div
+                    class="rounded-2xl bg-verbit-tint/80 dark:bg-verbit-darkBorder/40 border border-verbit-soft/50 dark:border-verbit-darkBorder px-4 py-3 flex flex-wrap items-center justify-between gap-2 text-xs font-extrabold">
+                    <span>Payout Currency: USD Base</span>
+                    <span class="text-verbit-primary tabular-nums">Settled at $1 = ₦1,000</span>
+                </div>
+
+                <form id="payoutAccountForm" novalidate class="grid grid-cols-1 md:grid-cols-12 gap-4">
+                    <div class="md:col-span-6">
+                        <label for="bankNameInput"
+                            class="block text-xs font-extrabold uppercase tracking-wider mb-1.5">Bank Name</label>
+                        <input id="bankNameInput" type="text" placeholder="Enter bank name"
+                            class="w-full rounded-2xl px-4 py-3 text-sm font-semibold bg-verbit-tint/60 dark:bg-verbit-darkCanvas border border-verbit-soft/70 dark:border-verbit-darkBorder focus:outline-none focus:border-verbit-primary focus:ring-2 focus:ring-verbit-primary/20" />
+                        <p id="bankNameError" class="hidden mt-1 text-xs font-extrabold text-red-600 dark:text-red-400">
+                        </p>
+                    </div>
+
+                    <div class="md:col-span-6">
+                        <label for="accountNumberInput"
+                            class="block text-xs font-extrabold uppercase tracking-wider mb-1.5">Account Number (10
+                            Digits)</label>
+                        <input id="accountNumberInput" type="text" inputmode="numeric" maxlength="10"
+                            placeholder="0000000000"
+                            class="w-full rounded-2xl px-4 py-3 text-sm font-extrabold tabular-nums bg-verbit-tint/60 dark:bg-verbit-darkCanvas border border-verbit-soft/70 dark:border-verbit-darkBorder focus:outline-none focus:border-verbit-primary focus:ring-2 focus:ring-verbit-primary/20" />
+                        <p id="accountNumberError"
+                            class="hidden mt-1 text-xs font-extrabold text-red-600 dark:text-red-400"></p>
+                    </div>
+
+                    <div class="md:col-span-8">
+                        <label for="accountNameInput"
+                            class="block text-xs font-extrabold uppercase tracking-wider mb-1.5">Account Name (Legal
+                            Name)</label>
+                        <input id="accountNameInput" type="text" placeholder="Enter full legal account name"
+                            class="w-full rounded-2xl px-4 py-3 text-sm font-semibold bg-verbit-tint/60 dark:bg-verbit-darkCanvas border border-verbit-soft/70 dark:border-verbit-darkBorder focus:outline-none focus:border-verbit-primary focus:ring-2 focus:ring-verbit-primary/20" />
+                        <p id="accountNameError"
+                            class="hidden mt-1 text-xs font-extrabold text-red-600 dark:text-red-400"></p>
+                    </div>
+
+                    <div class="md:col-span-4 flex items-end">
+                        <button id="savePayoutBtn" type="submit"
+                            class="w-full py-3.5 px-6 rounded-full bg-verbit-primary text-white text-sm font-extrabold hover:bg-verbit-deep transition-colors shadow-lg shadow-verbit-primary/20 flex items-center justify-center gap-2 disabled:opacity-60 disabled:cursor-not-allowed">
+                            <i data-lucide="save" class="w-4 h-4"></i>
+                            <span id="savePayoutLabel">Save Payout Account</span>
+                        </button>
+                    </div>
+
+                    <div class="md:col-span-12">
+                        <div id="payoutFeedback" class="hidden rounded-2xl px-4 py-3 text-xs font-extrabold"></div>
+                    </div>
+                </form>
+            </section>
+
+            <!-- 2. PROFILE & PROGRAM ACCESS CARD -->
+            <section id="profile-access"
+                class="rounded-[28px] bg-verbit-white dark:bg-verbit-darkCard border border-verbit-soft/70 dark:border-verbit-darkBorder p-6 sm:p-8 shadow-sm space-y-6">
+                <div class="flex items-start gap-3.5 pb-5 border-b border-verbit-soft/40 dark:border-verbit-darkBorder">
+                    <div
+                        class="w-12 h-12 rounded-2xl bg-verbit-tint dark:bg-verbit-darkBorder text-verbit-primary flex items-center justify-center shrink-0">
+                        <i data-lucide="user-check" class="w-6 h-6"></i>
+                    </div>
+                    <div>
+                        <h2 class="text-xl font-extrabold tracking-tight">Profile &amp; Program Access</h2>
+                        <p class="text-xs sm:text-sm font-semibold text-verbit-deep/70 dark:text-verbit-soft/75 mt-0.5">
+                            Identity details and your VERBIT Remote job access opt-in.
+                        </p>
+                    </div>
+                </div>
+
+                <form id="profileForm" novalidate class="space-y-5">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div>
+                            <label for="legalNameInput"
+                                class="block text-xs font-extrabold uppercase tracking-wider mb-1.5">Legal Name</label>
+                            <input id="legalNameInput" type="text" placeholder="Not synced yet"
+                                class="w-full rounded-2xl px-4 py-3 text-sm font-semibold bg-verbit-tint/60 dark:bg-verbit-darkCanvas border border-verbit-soft/70 dark:border-verbit-darkBorder focus:outline-none focus:border-verbit-primary" />
+                        </div>
+                        <div>
+                            <label for="usernameInput"
+                                class="block text-xs font-extrabold uppercase tracking-wider mb-1.5">Username</label>
+                            <input id="usernameInput" type="text" readonly
+                                class="w-full rounded-2xl px-4 py-3 text-sm font-extrabold bg-verbit-tint/40 dark:bg-verbit-darkBorder/40 border border-verbit-soft/60 dark:border-verbit-darkBorder opacity-85 cursor-not-allowed" />
+                        </div>
+                    </div>
+
+                    <label
+                        class="flex items-start justify-between gap-4 p-4 rounded-2xl bg-verbit-tint/70 dark:bg-verbit-darkBorder/40 border border-verbit-soft/60 dark:border-verbit-darkBorder cursor-pointer">
+                        <div>
+                            <p class="text-sm font-extrabold">VERBIT Remote Job Access</p>
+                            <p class="text-xs font-semibold text-verbit-deep/70 dark:text-verbit-soft/75 mt-0.5">
+                                Disabling this may hide $10, $20, and $30 mobile tech jobs from your queue.
+                            </p>
+                        </div>
+                        <input id="remoteAccessToggle" type="checkbox" checked
+                            class="mt-1 w-5 h-5 accent-[#8055FF] cursor-pointer shrink-0" />
+                    </label>
+
+                    <div id="profileFeedback" class="hidden rounded-2xl px-4 py-3 text-xs font-extrabold"></div>
+
+                    <div class="flex justify-end">
+                        <button id="saveProfileBtn" type="submit"
+                            class="py-3 px-6 rounded-full bg-verbit-deep text-white text-xs sm:text-sm font-extrabold hover:bg-verbit-primary transition-colors shadow-md">
+                            Save Profile Settings
+                        </button>
+                    </div>
+                </form>
+            </section>
+
+            <!-- 3. ALERTS & APPEARANCE CARD -->
+            <section id="preferences"
+                class="rounded-[28px] bg-verbit-white dark:bg-verbit-darkCard border border-verbit-soft/70 dark:border-verbit-darkBorder p-6 sm:p-8 shadow-sm space-y-5">
+                <div class="flex items-start gap-3.5 pb-5 border-b border-verbit-soft/40 dark:border-verbit-darkBorder">
+                    <div
+                        class="w-12 h-12 rounded-2xl bg-verbit-tint dark:bg-verbit-darkBorder text-verbit-primary flex items-center justify-center shrink-0">
+                        <i data-lucide="sliders-horizontal" class="w-6 h-6"></i>
+                    </div>
+                    <div>
+                        <h2 class="text-xl font-extrabold tracking-tight">Alerts &amp; Theme</h2>
+                        <p class="text-xs sm:text-sm font-semibold text-verbit-deep/70 dark:text-verbit-soft/75 mt-0.5">
+                            Customize live payout pop-ups, reminders, and light/dark mode.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="space-y-3">
+                    <label
+                        class="flex items-center justify-between gap-4 p-4 rounded-2xl bg-verbit-tint/60 dark:bg-verbit-darkCanvas border border-verbit-soft/60 dark:border-verbit-darkBorder cursor-pointer">
+                        <div>
+                            <p class="text-sm font-extrabold">Live Payout Pop-Up Alerts</p>
+                            <p class="text-xs font-semibold text-verbit-deep/70 dark:text-verbit-soft/75">Show
+                                non-intrusive withdrawal notifications.</p>
+                        </div>
+                        <input id="prefAlertsToggle" type="checkbox" checked
+                            class="w-5 h-5 accent-[#8055FF] cursor-pointer" />
+                    </label>
+
+                    <label
+                        class="flex items-center justify-between gap-4 p-4 rounded-2xl bg-verbit-tint/60 dark:bg-verbit-darkCanvas border border-verbit-soft/60 dark:border-verbit-darkBorder cursor-pointer">
+                        <div>
+                            <p class="text-sm font-extrabold">Snap &amp; Remote Review Alerts</p>
+                            <p class="text-xs font-semibold text-verbit-deep/70 dark:text-verbit-soft/75">Notify when
+                                submitted snaps or jobs change status.</p>
+                        </div>
+                        <input id="prefReviewToggle" type="checkbox" checked
+                            class="w-5 h-5 accent-[#8055FF] cursor-pointer" />
+                    </label>
+
+                    <label
+                        class="flex items-center justify-between gap-4 p-4 rounded-2xl bg-verbit-tint/60 dark:bg-verbit-darkCanvas border border-verbit-soft/60 dark:border-verbit-darkBorder cursor-pointer">
+                        <div>
+                            <p class="text-sm font-extrabold">Weekly $20 Raise &amp; Vault Reminders</p>
+                            <p class="text-xs font-semibold text-verbit-deep/70 dark:text-verbit-soft/75">Remind before
+                                your 24-hour $5 vault cycle resets.</p>
+                        </div>
+                        <input id="prefVaultToggle" type="checkbox" checked
+                            class="w-5 h-5 accent-[#8055FF] cursor-pointer" />
+                    </label>
+
+                    <div
+                        class="flex flex-wrap items-center justify-between gap-3 p-4 rounded-2xl bg-verbit-tint/60 dark:bg-verbit-darkCanvas border border-verbit-soft/60 dark:border-verbit-darkBorder">
+                        <div>
+                            <p class="text-sm font-extrabold">Appearance Mode</p>
+                            <p class="text-xs font-semibold text-verbit-deep/70 dark:text-verbit-soft/75">Synced across
+                                all VERBIT pages.</p>
+                        </div>
+                        <div
+                            class="inline-flex p-1 rounded-full bg-verbit-white dark:bg-verbit-darkCard border border-verbit-soft/60 dark:border-verbit-darkBorder">
+                            <button id="modeLightBtn" type="button"
+                                class="px-4 py-1.5 rounded-full text-xs font-extrabold transition-colors">Light</button>
+                            <button id="modeDarkBtn" type="button"
+                                class="px-4 py-1.5 rounded-full text-xs font-extrabold transition-colors">Dark</button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 4. SECURITY & SESSION CARD -->
+            <section id="security"
+                class="rounded-[28px] bg-verbit-white dark:bg-verbit-darkCard border border-verbit-soft/70 dark:border-verbit-darkBorder p-6 sm:p-8 shadow-sm space-y-6">
+                <div class="flex items-start gap-3.5 pb-5 border-b border-verbit-soft/40 dark:border-verbit-darkBorder">
+                    <div
+                        class="w-12 h-12 rounded-2xl bg-verbit-tint dark:bg-verbit-darkBorder text-verbit-primary flex items-center justify-center shrink-0">
+                        <i data-lucide="shield-check" class="w-6 h-6"></i>
+                    </div>
+                    <div>
+                        <h2 class="text-xl font-extrabold tracking-tight">Security &amp; Session</h2>
+                        <p class="text-xs sm:text-sm font-semibold text-verbit-deep/70 dark:text-verbit-soft/75 mt-0.5">
+                            Update your password or sign out of active sessions.
+                        </p>
+                    </div>
+                </div>
+
+                <form id="passwordForm" novalidate class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                    <div>
+                        <label for="currentPassword"
+                            class="block text-xs font-extrabold uppercase tracking-wider mb-1.5">Current
+                            Password</label>
+                        <input id="currentPassword" type="password" placeholder="Current password"
+                            class="w-full rounded-2xl px-4 py-3 text-sm font-semibold bg-verbit-tint/60 dark:bg-verbit-darkCanvas border border-verbit-soft/70 dark:border-verbit-darkBorder focus:outline-none focus:border-verbit-primary" />
+                    </div>
+                    <div>
+                        <label for="newPassword"
+                            class="block text-xs font-extrabold uppercase tracking-wider mb-1.5">New Password</label>
+                        <input id="newPassword" type="password" placeholder="8+ chars, A-z, 0-9"
+                            class="w-full rounded-2xl px-4 py-3 text-sm font-semibold bg-verbit-tint/60 dark:bg-verbit-darkCanvas border border-verbit-soft/70 dark:border-verbit-darkBorder focus:outline-none focus:border-verbit-primary" />
+                    </div>
+                    <div>
+                        <label for="confirmNewPassword"
+                            class="block text-xs font-extrabold uppercase tracking-wider mb-1.5">Confirm New
+                            Password</label>
+                        <input id="confirmNewPassword" type="password" placeholder="Re-enter new password"
+                            class="w-full rounded-2xl px-4 py-3 text-sm font-semibold bg-verbit-tint/60 dark:bg-verbit-darkCanvas border border-verbit-soft/70 dark:border-verbit-darkBorder focus:outline-none focus:border-verbit-primary" />
+                    </div>
+
+                    <div class="md:col-span-3">
+                        <p id="passwordError" class="hidden text-xs font-extrabold text-red-600 dark:text-red-400 mb-2">
+                        </p>
+                        <div id="passwordFeedback" class="hidden rounded-2xl px-4 py-3 text-xs font-extrabold mb-3">
+                        </div>
+                        <div class="flex flex-wrap items-center justify-between gap-3 pt-1">
+                            <button id="signOutAllBtn" type="button"
+                                class="py-3 px-5 rounded-full border border-red-300 dark:border-red-900 text-red-600 dark:text-red-400 text-xs sm:text-sm font-extrabold hover:bg-red-50 dark:hover:bg-red-950/40 transition-colors">
+                                Sign Out All Devices
+                            </button>
+                            <button id="changePasswordBtn" type="submit"
+                                class="py-3 px-6 rounded-full bg-verbit-primary text-white text-xs sm:text-sm font-extrabold hover:bg-verbit-deep transition-colors shadow-md">
+                                Update Password
+                            </button>
+                        </div>
+                    </div>
+                </form>
+            </section>
+        </main>
+    </div>
+
+    <!-- FIXED BOTTOM NAVBAR (SMALL SCREENS) -->
+    <nav aria-label="Mobile Quick Navigation"
+        class="lg:hidden fixed bottom-0 inset-x-0 z-40 bg-verbit-white/95 dark:bg-verbit-darkCard/95 backdrop-blur-md border-t border-verbit-soft/60 dark:border-verbit-darkBorder px-2 py-2 shadow-2xl">
+        <div class="grid grid-cols-5 gap-1 max-w-xl mx-auto">
+            <a href="./index.html"
+                class="flex flex-col items-center justify-center py-1.5 rounded-2xl text-[11px] font-bold text-verbit-deep/75 dark:text-verbit-soft">
+                <i data-lucide="layout-dashboard" class="w-4 h-4 mb-0.5"></i>
+                <span>Home</span>
+            </a>
+            <a href="./snaps.html"
+                class="flex flex-col items-center justify-center py-1.5 rounded-2xl text-[11px] font-bold text-verbit-deep/75 dark:text-verbit-soft">
+                <i data-lucide="camera" class="w-4 h-4 mb-0.5"></i>
+                <span>Snaps</span>
+            </a>
+            <a href="./jobs.html"
+                class="flex flex-col items-center justify-center py-1.5 rounded-2xl text-[11px] font-bold text-verbit-deep/75 dark:text-verbit-soft">
+                <i data-lucide="laptop" class="w-4 h-4 mb-0.5"></i>
+                <span>Remote</span>
+            </a>
+            <a href="./mystery-box.html"
+                class="flex flex-col items-center justify-center py-1.5 rounded-2xl text-[11px] font-bold text-verbit-deep/75 dark:text-verbit-soft">
+                <i data-lucide="vault" class="w-4 h-4 mb-0.5"></i>
+                <span>Vault</span>
+            </a>
+            <a href="./withdrawals.html"
+                class="flex flex-col items-center justify-center py-1.5 rounded-2xl text-[11px] font-bold text-verbit-deep/75 dark:text-verbit-soft">
+                <i data-lucide="wallet" class="w-4 h-4 mb-0.5"></i>
+                <span>Payout</span>
+            </a>
+        </div>
+    </nav>
+
+    <!-- AUTOMATIC PAYOUT POP-UP HOST -->
+    <div id="payoutToastHost" aria-live="polite" aria-atomic="false"
+        class="fixed top-20 right-4 z-50 w-[calc(100vw-2rem)] max-w-sm space-y-2.5 pointer-events-none"></div>
+
+    <script>
+        const USD_TO_NGN_RATE = 1000;
+
+        // Live-ready state container (no hardcoded demo bank details or figures)
+        window.VERBIT_SETTINGS_STATE = {
+            user: { name: 'Guzy', username: 'guzy', legalName: '', remoteJobAccess: true, synced: false },
+            payoutAccount: { bankName: '', accountNumber: '', accountName: '', verified: 'unverified' },
+            preferences: { alertsEnabled: true, reviewAlerts: true, vaultReminders: true },
+            livePayoutFeed: [],
+        };
+
+        function formatUSD(v) {
+            return new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD', minimumFractionDigits: 2 }).format(Number(v) || 0);
+        }
+
+        function usdToNgn(v) {
+            return '₦' + new Intl.NumberFormat('en-NG', { maximumFractionDigits: 0 }).format((Number(v) || 0) * USD_TO_NGN_RATE);
+        }
+
+        function getGreeting() {
+            const h = new Date().getHours();
+            return h < 12 ? 'Good morning' : h < 18 ? 'Good afternoon' : 'Good evening';
+        }
+
+        function escapeHtml(str) {
+            return String(str ?? '')
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;');
+        }
+
+        function renderSettingsPage(nextState = {}) {
+            const state = window.VERBIT_SETTINGS_STATE;
+            if (nextState.user) Object.assign(state.user, nextState.user);
+            if (nextState.payoutAccount) Object.assign(state.payoutAccount, nextState.payoutAccount);
+            if (nextState.preferences) Object.assign(state.preferences, nextState.preferences);
+
+            const displayName = (state.user.name || 'Guzy').trim();
+            document.getElementById('headerUsername').textContent = displayName;
+            document.getElementById('userAvatarInitials').textContent = displayName.charAt(0).toUpperCase() || 'V';
+            document.getElementById('greetingHeading').textContent = `${getGreeting()}, ${displayName}`;
+            document.getElementById('syncStatusText').textContent = state.user.synced ? 'Live account synced' : 'Awaiting live sync';
+
+            // Payout account inputs
+            document.getElementById('bankNameInput').value = state.payoutAccount.bankName || '';
+            document.getElementById('accountNumberInput').value = state.payoutAccount.accountNumber || '';
+            document.getElementById('accountNameInput').value = state.payoutAccount.accountName || '';
+
+            const badge = document.getElementById('payoutVerifiedBadge');
+            const vStatus = (state.payoutAccount.verified || 'unverified').toLowerCase();
+            if (vStatus === 'verified') {
+                badge.textContent = 'Verified';
+                badge.className = 'px-3.5 py-1.5 rounded-full bg-emerald-100 text-emerald-800 dark:bg-emerald-950/60 dark:text-emerald-300 text-xs font-extrabold self-start sm:self-auto';
+            } else if (vStatus === 'pending') {
+                badge.textContent = 'Pending';
+                badge.className = 'px-3.5 py-1.5 rounded-full bg-amber-100 text-amber-800 dark:bg-amber-950/60 dark:text-amber-300 text-xs font-extrabold self-start sm:self-auto';
+            } else {
+                badge.textContent = 'Unverified';
+                badge.className = 'px-3.5 py-1.5 rounded-full bg-verbit-tint dark:bg-verbit-darkBorder text-verbit-primary text-xs font-extrabold self-start sm:self-auto';
+            }
+
+            // Profile inputs
+            document.getElementById('legalNameInput').value = state.user.legalName || '';
+            document.getElementById('usernameInput').value = state.user.username ? `@${state.user.username}` : '';
+            document.getElementById('remoteAccessToggle').checked = Boolean(state.user.remoteJobAccess);
+
+            // Preferences
+            document.getElementById('prefAlertsToggle').checked = Boolean(state.preferences.alertsEnabled);
+            document.getElementById('prefReviewToggle').checked = Boolean(state.preferences.reviewAlerts);
+            document.getElementById('prefVaultToggle').checked = Boolean(state.preferences.vaultReminders);
+            document.getElementById('feedStatusLabel').textContent = state.preferences.alertsEnabled ? 'Alerts On' : 'Alerts Off';
+
+            syncModeButtons();
+        }
+
+        window.renderSettingsPage = renderSettingsPage;
+
+        // Payout Account Form Validation & Submit
+        const acctNumInput = document.getElementById('accountNumberInput');
+        acctNumInput.addEventListener('input', () => {
+            acctNumInput.value = acctNumInput.value.replace(/\D/g, '').slice(0, 10);
+        });
+
+        document.getElementById('payoutAccountForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const bankName = document.getElementById('bankNameInput').value.trim();
+            const accountNumber = acctNumInput.value.trim();
+            const accountName = document.getElementById('accountNameInput').value.trim();
+
+            const errBank = document.getElementById('bankNameError');
+            const errNum = document.getElementById('accountNumberError');
+            const errName = document.getElementById('accountNameError');
+            const feedback = document.getElementById('payoutFeedback');
+
+            [errBank, errNum, errName, feedback].forEach((el) => el.classList.add('hidden'));
+
+            let ok = true;
+            if (!bankName) { errBank.textContent = 'Bank name is required.'; errBank.classList.remove('hidden'); ok = false; }
+            if (!/^\d{10}$/.test(accountNumber)) { errNum.textContent = 'Account number must be 10 digits.'; errNum.classList.remove('hidden'); ok = false; }
+            if (accountName.length < 3) { errName.textContent = 'Enter the full legal account name.'; errName.classList.remove('hidden'); ok = false; }
+            if (!ok) return;
+
+            const btn = document.getElementById('savePayoutBtn');
+            const label = document.getElementById('savePayoutLabel');
+            btn.disabled = true;
+            label.textContent = 'Saving...';
+
+            try {
+                const payload = { bankName, accountNumber, accountName };
+                if (typeof window.onSavePayoutAccount === 'function') {
+                    await window.onSavePayoutAccount(payload);
+                }
+                window.VERBIT_SETTINGS_STATE.payoutAccount = { ...window.VERBIT_SETTINGS_STATE.payoutAccount, ...payload };
+                feedback.textContent = 'Withdrawal account details saved.';
+                feedback.className = 'rounded-2xl px-4 py-3 text-xs font-extrabold bg-verbit-tint text-verbit-deep dark:bg-verbit-darkBorder dark:text-verbit-soft';
+                feedback.classList.remove('hidden');
+            } catch (err) {
+                feedback.textContent = err?.message || 'Unable to save payout details.';
+                feedback.className = 'rounded-2xl px-4 py-3 text-xs font-extrabold bg-red-50 text-red-700 dark:bg-red-950/60 dark:text-red-300';
+                feedback.classList.remove('hidden');
+            } finally {
+                btn.disabled = false;
+                label.textContent = 'Save Payout Account';
+            }
+        });
+
+        // Profile Form Submit
+        document.getElementById('profileForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const legalName = document.getElementById('legalNameInput').value.trim();
+            const remoteJobAccess = document.getElementById('remoteAccessToggle').checked;
+            const feedback = document.getElementById('profileFeedback');
+
+            try {
+                const payload = { legalName, remoteJobAccess };
+                if (typeof window.onSaveProfileSettings === 'function') {
+                    await window.onSaveProfileSettings(payload);
+                }
+                window.VERBIT_SETTINGS_STATE.user.legalName = legalName;
+                window.VERBIT_SETTINGS_STATE.user.remoteJobAccess = remoteJobAccess;
+                feedback.textContent = 'Profile and access preferences updated.';
+                feedback.className = 'rounded-2xl px-4 py-3 text-xs font-extrabold bg-verbit-tint text-verbit-deep dark:bg-verbit-darkBorder dark:text-verbit-soft';
+                feedback.classList.remove('hidden');
+            } catch (err) {
+                feedback.textContent = err?.message || 'Unable to save profile settings.';
+                feedback.className = 'rounded-2xl px-4 py-3 text-xs font-extrabold bg-red-50 text-red-700 dark:bg-red-950/60 dark:text-red-300';
+                feedback.classList.remove('hidden');
+            }
+        });
+
+        // Preferences toggles
+        document.getElementById('prefAlertsToggle').addEventListener('change', (e) => {
+            window.VERBIT_SETTINGS_STATE.preferences.alertsEnabled = e.target.checked;
+            document.getElementById('feedStatusLabel').textContent = e.target.checked ? 'Alerts On' : 'Alerts Off';
+        });
+        document.getElementById('prefReviewToggle').addEventListener('change', (e) => {
+            window.VERBIT_SETTINGS_STATE.preferences.reviewAlerts = e.target.checked;
+        });
+        document.getElementById('prefVaultToggle').addEventListener('change', (e) => {
+            window.VERBIT_SETTINGS_STATE.preferences.vaultReminders = e.target.checked;
+        });
+
+        // Password Change Form
+        document.getElementById('passwordForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const currentPassword = document.getElementById('currentPassword').value;
+            const newPassword = document.getElementById('newPassword').value;
+            const confirmNewPassword = document.getElementById('confirmNewPassword').value;
+            const errEl = document.getElementById('passwordError');
+            const fbEl = document.getElementById('passwordFeedback');
+
+            errEl.classList.add('hidden');
+            fbEl.classList.add('hidden');
+
+            const strongEnough = newPassword.length >= 8 && /[A-Z]/.test(newPassword) && /[a-z]/.test(newPassword) && /\d/.test(newPassword);
+            if (!currentPassword) {
+                errEl.textContent = 'Enter your current password.';
+                errEl.classList.remove('hidden');
+                return;
+            }
+            if (!strongEnough) {
+                errEl.textContent = 'New password must be 8+ chars with uppercase, lowercase, and a number.';
+                errEl.classList.remove('hidden');
+                return;
+            }
+            if (newPassword !== confirmNewPassword) {
+                errEl.textContent = 'New passwords do not match.';
+                errEl.classList.remove('hidden');
+                return;
+            }
+
+            try {
+                if (typeof window.onChangePassword === 'function') {
+                    await window.onChangePassword({ currentPassword, newPassword });
+                }
+                fbEl.textContent = 'Password update request submitted.';
+                fbEl.className = 'rounded-2xl px-4 py-3 text-xs font-extrabold bg-verbit-tint text-verbit-deep dark:bg-verbit-darkBorder dark:text-verbit-soft';
+                fbEl.classList.remove('hidden');
+                e.target.reset();
+            } catch (err) {
+                errEl.textContent = err?.message || 'Password update failed.';
+                errEl.classList.remove('hidden');
+            }
+        });
+
+        document.getElementById('signOutAllBtn').addEventListener('click', async () => {
+            if (typeof window.onSignOutAllDevices === 'function') {
+                await window.onSignOutAllDevices();
+            }
+            window.location.href = '../auth/login.html';
+        });
+
+        // Payout Pop-Up Toast Feed
+        function pushPayoutToast({ user, amountUsd, wallet }) {
+            if (!window.VERBIT_SETTINGS_STATE.preferences.alertsEnabled || !user || !amountUsd) return;
+            const host = document.getElementById('payoutToastHost');
+            const toast = document.createElement('div');
+            const walletText = wallet ? ` from ${escapeHtml(wallet)}` : '';
+
+            toast.className = 'toast-enter pointer-events-auto rounded-2xl bg-verbit-deep text-white border border-verbit-soft/40 px-4 py-3.5 shadow-2xl flex items-center gap-3';
+            toast.innerHTML = `
+        <div class="w-9 h-9 rounded-xl bg-verbit-primary flex items-center justify-center shrink-0">
+          <i data-lucide="arrow-up-right" class="w-4 h-4 text-white"></i>
+        </div>
+        <div class="min-w-0 flex-1">
+          <p class="text-xs font-extrabold leading-snug truncate">${escapeHtml(user)} withdrew ${formatUSD(amountUsd)}${walletText}</p>
+          <p class="text-[11px] font-bold text-verbit-soft tabular-nums">${usdToNgn(amountUsd)} • Live Payout</p>
+        </div>
+        <button type="button" aria-label="Dismiss notification" class="text-white/70 hover:text-white p-1">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      `;
+
+            const removeToast = () => toast.remove();
+            toast.querySelector('button').addEventListener('click', removeToast);
+            host.prepend(toast);
+            lucide.createIcons();
+
+            let timer = setTimeout(removeToast, 5000);
+            toast.addEventListener('mouseenter', () => clearTimeout(timer));
+            toast.addEventListener('mouseleave', () => { timer = setTimeout(removeToast, 2500); });
+            while (host.children.length > 3) host.lastElementChild.remove();
+        }
+
+        window.pushPayoutToast = pushPayoutToast;
+
+        function consumePayoutQueue() {
+            const queue = window.VERBIT_SETTINGS_STATE.livePayoutFeed;
+            if (!Array.isArray(queue) || !queue.length) return;
+            while (queue.length) pushPayoutToast(queue.shift());
+        }
+
+        // Theme controls
+        const root = document.documentElement;
+        const themeIcon = document.getElementById('themeIcon');
+        const modeLightBtn = document.getElementById('modeLightBtn');
+        const modeDarkBtn = document.getElementById('modeDarkBtn');
+
+        function syncModeButtons() {
+            const isDark = root.classList.contains('dark');
+            modeLightBtn.className = !isDark
+                ? 'px-4 py-1.5 rounded-full text-xs font-extrabold bg-verbit-primary text-white transition-colors'
+                : 'px-4 py-1.5 rounded-full text-xs font-extrabold text-verbit-deep dark:text-verbit-soft transition-colors';
+            modeDarkBtn.className = isDark
+                ? 'px-4 py-1.5 rounded-full text-xs font-extrabold bg-verbit-primary text-white transition-colors'
+                : 'px-4 py-1.5 rounded-full text-xs font-extrabold text-verbit-deep dark:text-verbit-soft transition-colors';
+        }
+
+        function applyTheme(mode) {
+            const isDark = mode === 'dark';
+            root.classList.toggle('dark', isDark);
+            localStorage.setItem('verbit_theme', isDark ? 'dark' : 'light');
+            themeIcon.setAttribute('data-lucide', isDark ? 'sun' : 'moon');
+            lucide.createIcons();
+            syncModeButtons();
+        }
+
+        applyTheme(localStorage.getItem('verbit_theme') || 'light');
+        document.getElementById('themeToggleBtn').addEventListener('click', () => {
+            applyTheme(root.classList.contains('dark') ? 'light' : 'dark');
+        });
+        modeLightBtn.addEventListener('click', () => applyTheme('light'));
+        modeDarkBtn.addEventListener('click', () => applyTheme('dark'));
+
+        // Header alerts toggle
+        document.getElementById('feedToggleBtn').addEventListener('click', () => {
+            const next = !window.VERBIT_SETTINGS_STATE.preferences.alertsEnabled;
+            window.VERBIT_SETTINGS_STATE.preferences.alertsEnabled = next;
+            document.getElementById('prefAlertsToggle').checked = next;
+            document.getElementById('feedStatusLabel').textContent = next ? 'Alerts On' : 'Alerts Off';
+        });
+
+        // Mobile drawer
+        const sideNavbar = document.getElementById('sideNavbar');
+        const sidebarBackdrop = document.getElementById('sidebarBackdrop');
+        document.getElementById('openDrawerBtn').addEventListener('click', () => {
+            sideNavbar.classList.remove('-translate-x-full');
+            sidebarBackdrop.classList.remove('hidden');
+        });
+        const closeDrawer = () => {
+            sideNavbar.classList.add('-translate-x-full');
+            sidebarBackdrop.classList.add('hidden');
+        };
+        document.getElementById('closeDrawerBtn').addEventListener('click', closeDrawer);
+        sidebarBackdrop.addEventListener('click', closeDrawer);
+
+        document.getElementById('logoutBtn').addEventListener('click', () => {
+            window.location.href = '../auth/login.html';
+        });
+
+        lucide.createIcons();
+        renderSettingsPage();
+        setInterval(consumePayoutQueue, 1200);
+    </script>
+</body>
+
+</html>
